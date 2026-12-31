@@ -62,6 +62,7 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 .msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.93rem;white-space:pre-wrap}
 .msg.bot{background:#132f42;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
 .msg.user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{display:flex;gap:5px;align-items:center;width:fit-content}.msg.typing i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:block;animation:chatBounce 1s infinite}.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}@keyframes chatBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
 #chatChips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#0d2231;border-top:1px solid var(--line)}
 #chatChips button{border:1px solid var(--teal);color:var(--teal);background:#0b2e2a;border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.8rem}
 .chatIn{display:flex;gap:8px;padding:12px;background:#0d2231;border-top:1px solid var(--line)}
@@ -344,13 +345,57 @@ var chatOpened=false;
 function toggleChat(){var b=document.getElementById('chatBox'),btn=document.getElementById('chatBtn');var open=b.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'💬';
   if(open){setTimeout(function(){var i=document.getElementById('chatInput');if(i&&window.innerWidth>640)i.focus();},60);}
   if(open&&!chatOpened){chatOpened=true;
-    botSay("Hello! I am the SlopeWatch Assistant. I can help you check landslide risk step by step — tap \"Check risk in my area\" below, or type your area and recent rain, for example: Gilgit risk 120");}}
-function addMsg(text,who){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+    botSay("Hello! I am the SlopeWatch Assistant. Ask me any question about landslides, rain, safety or travel in Pakistan — or tap \"Check risk in my area\" and I will check your risk step by step.");}}
+function addMsg(text,who){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function showTyping(){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg bot typing';d.setAttribute('aria-label','Assistant is typing');d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function hideTyping(d){if(d&&d.parentNode)d.parentNode.removeChild(d);}
 function botSay(t){addMsg(t,'bot');}
 function askChip(btn){document.getElementById('chatInput').value=btn.textContent;sendChat();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.getElementById('chatBox');if(b.classList.contains('open'))toggleChat();}});
-function sendChat(){var inp=document.getElementById('chatInput'),q=inp.value.trim();if(!q)return;addMsg(q,'user');inp.value='';
-  setTimeout(function(){botSay(answer(q));},350);}
+var AI_CONTEXT="You are SlopeWatch Assistant, a helpful English chatbot on the SlopeWatch Pakistan landslide-risk AI project website. Answer the user question correctly, clearly and briefly (under 160 words unless they ask for detail). Always reply in English, even if the user writes Roman Urdu. Real project facts you must not contradict: SlopeWatch predicts Low/Medium/High landslide risk from location, elevation, slope and recent rainfall. Data: 142 real Pakistan landslide events from NASA Global Landslide Catalog (Khyber Pakhtunkhwa 53, Gilgit-Baltistan 41, Azad Kashmir 23, Punjab 10, Balochistan 5, former FATA 4, Sindh 4, Islamabad 2), elevation/slope from SRTM 30m, rainfall from NASA POWER. Highest recorded areas in the dataset: Dasu Kohistan 12 events, Athmuqam Neelum 9, Chitral 9, Muzaffarabad 8, Baffa Mansehra 8, Chilas 7, Skardu 6, Gilgit 6. Models: rain-rule baseline ROC-AUC 0.490, Random Forest 0.682, Gradient Boosting 0.663, spatial split on unseen Gilgit-Baltistan and Azad Kashmir. Rain guide over 3 days: 0-20mm usually low, 20-50 be careful, 50-100 danger rises on steep slopes, 100mm+ very high danger. Emergency in Pakistan: Rescue 1122. This is an AI estimate, not an official warning; for live weather or official warnings tell the user to check Pakistan Meteorological Department and local authorities, do not invent live weather. If the user wants a risk check for an area, ask which area and how much rain fell in the last 3 days. Never invent project numbers, team details or live conditions.";
+function isLocalIntent(q){
+  var s=q.toLowerCase();
+  if(chatFlow)return true;
+  if(/^(cancel|ruko|stop|band karo)$/.test(s.trim()))return true;
+  if(/check risk in my area|how much rain is dangerous|which areas are high risk|can i travel safely|warning signs before a landslide|what should i do if risk is high/.test(s))return true;
+  if(/mere area|mera area|risk check karo|barish kitni|kitni barish|nishaniyan|risk high ho|kya karoon/.test(s))return true;
+  if(/landslide|slopewatch|barish|rain|slope|elevation|monsoon|rescue|1122|emergency|travel safely|warning signs|high.?risk areas|dataset|gradient boosting|random forest/.test(s))return true;
+  var nums=q.match(/-?\d+(\.\d+)?/g);
+  if((s.indexOf('risk')>-1||s.indexOf('check')>-1||s.indexOf('predict')>-1)&&nums&&nums.length>=3)return true;
+  var named=(typeof findArea==='function')?findArea(s):null;
+  if(named&&(/risk|check|predict|barish|rain|khatra|safe|travel|safar/.test(s)))return true;
+  return false;
+}
+function looksLikeAiError(t){
+  if(!t||t.length<2)return true;
+  var x=t.toLowerCase();
+  if(/rate.?limit|limit (reached|exceeded)|too many requests|quota|api key|upgrade (to|your)|pollinations|free (tier|limit)|daily limit|please try again later|service unavailable|internal server error|bad gateway|gateway timeout|\"error\"|'error'|error:/.test(x))return true;
+  if(/^\s*[\{\[]/.test(t)&&/error|message/.test(x))return true;
+  if(/<html|<!doctype/.test(x))return true;
+  return false;
+}
+function askPollinations(q){
+  var prompt=AI_CONTEXT+"\n\nUser question: "+q+"\nAnswer in English:";
+  var url="https://text.pollinations.ai/"+encodeURIComponent(prompt);
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},18000):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("ai_http_"+r.status);
+    return r.text();
+  }).then(function(t){
+    t=(t||"").trim();
+    if(looksLikeAiError(t))throw new Error("ai_limit_or_error");
+    if(t.length>2500)t=t.slice(0,2500).trim()+"…";
+    return t;
+  }).catch(function(e){if(timer)clearTimeout(timer);throw e;});
+}
+var chatBusy=false;
+function sendChat(){var inp=document.getElementById('chatInput'),q=inp.value.trim();if(!q||chatBusy)return;addMsg(q,'user');inp.value='';
+  chatBusy=true;var typing=showTyping();
+  function done(text){hideTyping(typing);chatBusy=false;botSay(text);var i=document.getElementById('chatInput');if(i&&window.innerWidth>640)i.focus();}
+  if(isLocalIntent(q)){setTimeout(function(){done(answer(q));},450);return;}
+  askPollinations(q).then(function(text){done(text);}).catch(function(){done(answer(q));});}
 
 var chatFlow=null;
 function safetyAdvice(label){
@@ -366,9 +411,12 @@ function startGuided(){
   chatFlow={step:"area"};
   return "Of course, let us check step by step.\nStep 1: Which area are you in? Type the area name — for example: Gilgit, Skardu, Hunza, Chitral, Swat, Abbottabad, Mansehra, Muzaffarabad, Murree, Islamabad, Quetta.\n(Type 'cancel' to stop)";
 }
+var AREA_EVENTS={"Dasu, Kohistan":12,"Athmuqam, Neelum":9,"Chitral":9,"Muzaffarabad":8,"Mansehra / Baffa":8,"Chilas":7,"Skardu":6,"Gilgit":6,"Bagh":5,"Alpuri, Shangla":4,"Murree":3,"Gakuch, Ghizer":3,"Khapalu, Ghanche":3};
 function findArea(s){
+  var aliases={mingora:"Swat (Mingora)",neelum:"Athmuqam, Neelum",kohistan:"Dasu, Kohistan",ghizer:"Gakuch, Ghizer",ghanche:"Khapalu, Ghanche",shangla:"Alpuri, Shangla",baffa:"Mansehra / Baffa",aliabad:"Hunza (Aliabad)",hunza:"Hunza (Aliabad)",swat:"Swat (Mingora)",dasu:"Dasu, Kohistan",athmuqam:"Athmuqam, Neelum",alpuri:"Alpuri, Shangla",gakuch:"Gakuch, Ghizer",khapalu:"Khapalu, Ghanche",mansehra:"Mansehra / Baffa"};
+  for(var k in aliases){if(new RegExp('\\b'+k+'\\b').test(s)){for(var i=0;i<AREAS.length;i++){if(AREAS[i].name===aliases[k])return AREAS[i];}}}
   var found=null;
-  AREAS.forEach(function(a){var key=a.name.toLowerCase().split(' ')[0].replace(/[^a-z]/g,'');if(key&&s.indexOf(key)>-1)found=a;});
+  AREAS.forEach(function(a){var key=a.name.toLowerCase().split(' ')[0].replace(/[^a-z]/g,'');if(key&&new RegExp('\\b'+key+'\\b').test(s))found=a;});
   return found;
 }
 function answer(q){
@@ -386,6 +434,34 @@ function answer(q){
     var garea=chatFlow.area;chatFlow=null;
     return guidedResult(garea,grain);
   }
+  if(/^(hi|hello|hey|salam|assalam|aoa)\b/.test(s.trim())||/\b(good morning|good evening|good afternoon)\b/.test(s))return "Hello! I am the SlopeWatch Assistant. Ask me anything about landslides, rain, safety or travel in Pakistan — or type 'Check risk in my area' and I will check your risk step by step.";
+  if(/thank|shukriya|shukria|thanks|great|nice|good job|well done/.test(s))return "You are welcome! Stay safe. If you want, I can check the landslide risk in your area — just type: Check risk in my area";
+  if(/^(bye|goodbye|allah hafiz|khuda hafiz)\b/.test(s.trim()))return "Goodbye, and stay safe on mountain roads, especially during heavy rain.";
+  if(/who are you|your name|tum kon|aap kon|what are you/.test(s))return "I am the SlopeWatch Assistant, the AI chatbot of SlopeWatch Pakistan — a landslide-risk prediction project. I help people check risk in their area, understand dangerous rain and warning signs, and travel safely in the mountains of Pakistan.";
+  if(/what can you do|help me|madad|your (features|abilities)|options|menu/.test(s))return "I can help you with:\n• Checking landslide risk in your area, step by step\n• How much rain is dangerous\n• Which areas in Pakistan are high risk\n• Safe travel on mountain roads\n• Warning signs before a landslide\n• What to do during and after a landslide\n• Causes, prevention and safety tips\nJust ask in English or Roman Urdu — for example: 'Is Abbottabad safe after 80 mm rain?'";
+  if(/what is the (date|day)|today'?s date|aaj (ki )?date|what time|time kya/.test(s)){var now=new Date();return "Today is "+now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+", and the time on your device is "+now.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'})+".";}
+  var mathExpr=s.replace(/what is|calculate|solve|equals?|\?/g,'').trim();
+  if(/^[\d\s\.\+\-\*\/\(\)%x×÷]+$/.test(mathExpr)&&/\d/.test(mathExpr)&&/[\+\-\*\/x×÷]/.test(mathExpr)){try{var mv=Function('"use strict";return ('+mathExpr.replace(/x|×/g,'*').replace(/÷/g,'/')+')')();if(isFinite(mv))return mathExpr.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+" = "+(Math.round(mv*10000)/10000);}catch(e){}}
+  if(/emergency (number|contact)|rescue (number|1122)|1122|helpline|ambulance|police number/.test(s))return "Emergency numbers in Pakistan:\n• Rescue 1122 — rescue and ambulance (free, 24/7 in most provinces)\n• Police: 15\n• Edhi ambulance: 115\nIn a landslide emergency, call 1122 first and move away from the slope if it is safe to do so.";
+  if(/during a landslide|landslide (is )?happening|slide (is )?happening|abhi (landslide|slide)|phans gaya|trapped|stuck (in|under)/.test(s))return "If a landslide is happening now:\n1. Move sideways away from the path of the slide — do not run downhill in front of it\n2. Get to high, stable ground away from the slope and stream banks\n3. If you cannot escape, curl into a tight ball and protect your head\n4. Stay away from the area — more slides often follow\n5. Call Rescue 1122 and warn others nearby\nDo not go back for belongings until officials say it is safe.";
+  if(/after a landslide|landslide ke baad|slide ke baad|road (is )?blocked|road band|rasta band|debris/.test(s))return "After a landslide:\n• Stay away from the slide area — the slope can move again\n• Do not try to cross debris or a blocked road; wait for the road department / FWO / local administration to clear it\n• Check on neighbours only if it is safe, and call Rescue 1122 for anyone trapped or injured\n• Watch for flooding if debris has blocked a stream — a sudden release of water is dangerous\n• Check local administration and road updates before travelling again";
+  if(/what is a landslide|landslide (kya|kia) (hai|hota)|define landslide|meaning of landslide|landslide meaning/.test(s))return "A landslide is the movement of rock, soil and debris down a slope under gravity. In northern Pakistan it is most often triggered when heavy rain soaks into steep mountain slopes and makes them too weak to hold. Landslides can block roads and rivers, damage homes and are a serious danger during the monsoon and after earthquakes.";
+  if(/cause|wajah|kyun hota|why (do|does) landslide|reasons? (for|of) landslide|trigger/.test(s))return "Main causes of landslides in Pakistan:\n• Heavy or long rainfall soaking into the slope (the biggest trigger)\n• Steep slopes and loose soil or broken rock\n• Earthquakes shaking slopes loose\n• Road cutting and construction that undercuts a hillside\n• Deforestation — tree roots hold soil together\n• Snowmelt and leaking water pipes or poor drainage\nSlopeWatch focuses on rain + slope + elevation, because rain is the trigger people can watch.";
+  if(/prevent|rokna|stop landslide|reduce risk|mitigat|protect (my|our|the) (home|house|village|area)|retaining wall|drainage|trees|deforest|plant/.test(s))return "How landslide risk can be reduced:\n• Plant and protect trees — roots bind the soil\n• Keep drainage channels clear so rainwater flows away, not into the slope\n• Build retaining walls and avoid cutting into the base of a slope\n• Do not build homes directly below steep slopes or on old slide debris\n• Fix leaking water pipes and tanks on hillsides\n• Local administration can install warning signs and monitor cracks after heavy rain\nThese steps reduce risk but cannot remove it completely in steep mountains.";
+  if(/when (do|are) landslide|season|monsoon|kis (season|mausam)|kab hota|most dangerous (month|time)/.test(s))return "In Pakistan, landslides are most common during the monsoon (roughly July to September) and during heavy winter/spring rain and snowmelt in the north. Risk is highest after several days of continuous rain, because the soil becomes fully saturated — that is why SlopeWatch looks at rain over the last 3 days.";
+  if(/weather|forecast|mausam|barish (hogi|ho gi)|rain (today|tomorrow)|aaj barish/.test(s))return "I do not have live weather data, so I cannot tell you today's forecast. Please check the Pakistan Meteorological Department (PMD) or a weather app for your area. If you tell me how much rain has already fallen in the last 3 days, I can check your landslide risk right now — type: Check risk in my area";
+  if(/difference|flood|glof|glacier|avalanche|mudslide|rockfall/.test(s))return "Related hazards, briefly:\n• Landslide: soil and rock sliding down a slope\n• Mudslide/debris flow: wet soil and debris flowing like a river, often in a stream channel\n• Rockfall: individual rocks falling from a cliff\n• Avalanche: snow sliding down a mountain\n• Flood: water overflowing rivers and low land\n• GLOF: a glacial lake bursting and flooding downstream (a risk in Gilgit-Baltistan and Chitral)\nSlopeWatch predicts rain-triggered landslide risk.";
+  if(/earthquake|zalzala|bhuchal/.test(s))return "Earthquakes can shake loose slopes and trigger landslides immediately, and cracked slopes may slide later when rain comes. After an earthquake in the mountains, avoid steep slopes and road cuts, watch for new cracks and falling stones, and be extra careful in the next rainfall.";
+  if(/slope (mean|meaning|is)|what is (a )?slope|dhalaan|dhalan/.test(s))return "Slope means how steep the ground is, measured in degrees. A gentle slope might be 5–10°, while mountain slopes above 25–30° are steep and much more likely to slide when wet. In SlopeWatch, slope is one of the most important features — its importance score is 0.22, second only to elevation (0.32).";
+  if(/elevation|altitude|height above|unchai/.test(s))return "Elevation is the height of a place above sea level, in metres — for example Gilgit is about 1,500 m and Skardu about 2,228 m. In the SlopeWatch data, higher mountain areas recorded more landslides, so elevation is the model's most important feature (importance 0.32).";
+  if(/how (does|do) (slopewatch|it|the model|prediction) work|predict (kaise|how)|prediction (kaise|how)|kaise (predict|kaam)/.test(s))return "How SlopeWatch predicts:\n1. You give the area (or latitude/longitude) and rain in the last 3 days\n2. The model combines rain with elevation, slope and location — learned from 142 real NASA-recorded landslides in Pakistan\n3. It outputs LOW, MEDIUM or HIGH risk with a probability and the top reasons\nTry it: tap 'Check risk in my area' and I will guide you step by step.";
+  if(/my (home|house)|ghar safe|house safe|home safe|build (a )?house|ghar banana|safe place to live/.test(s))return "For home safety in the mountains:\n• Avoid building directly below a steep slope, at the mouth of a stream channel, or on old landslide debris\n• Keep drainage away from the slope behind your home\n• Watch for new cracks in walls or ground, leaning trees and muddy spring water after rain\n• If risk is HIGH or you see warning signs, move to a safer place and inform the local administration / Rescue 1122\nTell me your area and recent rain and I will check the risk for you.";
+  if(/children|school|bachay|bachon|students/.test(s))return "For children and schools in mountain areas: teach children the warning signs (cracks, falling stones, muddy water, strange sounds), agree a safe meeting point away from slopes, and keep children away from road cuts and stream banks during and after heavy rain. Schools below steep slopes should have an evacuation plan with the local administration.";
+  if(/night|raat|dark|sleep|sone/.test(s))return "Landslides at night are especially dangerous because warning signs are hard to see. If heavy rain is falling and your home is below a steep slope, consider staying with relatives in a safer place that night, keep a torch and phone charged, and listen for rumbling sounds or falling stones.";
+  if(/data/.test(s)&&/model/.test(s))return "Data: 142 real Pakistan events from the NASA Global Landslide Catalog, elevation/slope from SRTM 30m, rainfall from NASA POWER, 284 rows plus an SQLite database.\nModel: Random Forest first, then Gradient Boosting (scikit-learn), compared with a simple rain-rule baseline.\nAccuracy on unseen regions: baseline ROC-AUC 0.490, Random Forest 0.682, Gradient Boosting 0.663.";
+  if(/accurate|accuracy|sahi hai|reliable|trust|galat|wrong/.test(s))return "Honest accuracy: on unseen regions (Gilgit-Baltistan + Azad Kashmir held out), Random Forest scored ROC-AUC 0.682 and Gradient Boosting 0.663, beating the simple rain-rule baseline (0.490). It is a useful estimate, not a guarantee — always combine it with official warnings from PMD and local authorities.";
+  if(/map|naksha/.test(s))return "The interactive risk map on this page shows the real locations of recorded landslides in Pakistan — every point is a real NASA-catalog event, concentrated around Dasu, Athmuqam, Chitral, Muzaffarabad and Chilas. Scroll to the Map section to open it.";
+  if(/pakistan.*(region|province|area)|which province|safest|safe (city|area|place) in pakistan/.test(s))return "In the real dataset, recorded landslides by region: Khyber Pakhtunkhwa 53, Gilgit-Baltistan 41, Azad Kashmir 23, Punjab 10, Balochistan 5, former FATA 4, Sindh 4, Islamabad 2. Flat areas like the Punjab and Sindh plains have very low landslide risk; the northern mountains have the highest. No mountain area can be guaranteed safe after heavy rain.";
   if(/check risk in my area|mere area|mera area|my area|risk check karo|check my|predict karo|mera risk/.test(s)&&!/which areas|high risk areas|areas are high/.test(s))return startGuided();
   if(/how much rain|barish kitni|kitni barish|rain.*danger|danger.*rain|khatra.*barish/.test(s))return "Rain and danger (total rain over 3 days):\n• 0–20 mm: usually low danger\n• 20–50 mm: be careful, wet slopes become weaker\n• 50–100 mm: danger rises, especially on steep slopes\n• 100 mm or more: very high danger, a landslide can be triggered\nTo check the exact risk for your area, type: Check risk in my area";
   if(/warning signs|nishaniyan|nishani|signs|before a landslide|pehle.*pata|early warning/.test(s))return "Warning signs before a landslide:\n• New cracks in the ground or walls\n• Doors or windows sticking, trees or poles leaning\n• Small rocks falling or soil flowing down\n• Spring or stream water suddenly becoming muddy or increasing\n• Strange sounds from the ground (rumbling or cracking)\nIf you see these signs, move away from the slope and inform the local administration.";
@@ -393,6 +469,7 @@ function answer(q){
   if(/travel|safar|ja sakta|ja sakti|road.*safe|safe.*road/.test(s)){
     var ta=findArea(s);
     if(ta&&nums)return guidedResult(ta,Math.min(600,Math.max(0,+nums[nums.length-1])))+"\nBase your travel decision on this risk — if it is HIGH, postpone your journey.";
+    if(ta){chatFlow={step:"rain",area:ta};return "Safe travel to "+ta.name+", "+ta.region+" depends on the recent rain there. About how much rain has fallen in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
     return "Safe travel depends on your area and the recent rain. I will check it step by step — first, tell me your area.\n"+startGuided();
   }
   if((s.indexOf('risk')>-1||s.indexOf('check')>-1||s.indexOf('predict')>-1)&&nums&&nums.length>=3){
@@ -402,27 +479,29 @@ function answer(q){
     return "Risk check — "+na.area.name+", "+na.area.region+" ("+na.distance.toFixed(1)+" km from the nearest area):\n"+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)\nTop reasons: "+r.reasons.join(", ");
   }
   var named=findArea(s);
+  if(named&&/safe|travel|safar/.test(s)&&!(nums&&nums.length)){chatFlow={step:"rain",area:named};return "I can check that for "+named.name+", "+named.region+". About how much rain has fallen there in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
+  if(named&&(/risk|check|predict|barish|rain|khatra/.test(s))&&!(nums&&nums.length)){chatFlow={step:"rain",area:named};return "Let us check "+named.name+", "+named.region+". About how much rain has fallen in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
   if(named&&(/risk|check|predict|barish|rain|khatra/.test(s)||nums)){
     var nrain=(nums&&nums.length)?+nums[nums.length-1]:120;if(!(nrain>=0&&nrain<=600))nrain=120;
     var nr=predictRisk(named.lat,named.lon,nrain,named.elev,named.slope);
     return "Risk check — "+named.name+", "+named.region+" (rain "+nrain+" mm):\n"+nr.label+"  p = "+nr.p.toFixed(2)+" ("+Math.round(nr.p*100)+"%)\nTop reasons: "+nr.reasons.join(", ");
   }
-  if(named)return named.name+", "+named.region+" — location "+named.lat+", "+named.lon+". To check the risk, type: "+named.name.split(' ')[0]+" risk 120 (120 = rain in mm), or select the area in the predictor above.";
+  if(named){var ev=AREA_EVENTS[named.name];return named.name+", "+named.region+" — location "+named.lat+", "+named.lon+", elevation about "+named.elev+" m, slope about "+named.slope+"°."+(ev?" In the real NASA dataset, "+ev+" landslide event(s) were recorded near this area.":"")+" To check the current risk, type: "+named.name.split(' ')[0]+" risk 120 (120 = rain in mm in the last 3 days).";}
   if(/which areas|high.?risk areas|areas are high|location|where.*(risk|landslide|high)|jagah|place|city|region/.test(s))return "High-risk areas (real NASA dataset, 142 events):\n• Dasu, Kohistan (KP) — 12 events, the most\n• Athmuqam, Neelum (AJK) — 9\n• Chitral (KP) — 9\n• Muzaffarabad (AJK) — 8\n• Baffa, Mansehra (KP) — 8\n• Chilas (GB) — 7\n• Skardu and Gilgit (GB) — 6 each\nRegion totals: KP 53, Gilgit-Baltistan 41, Azad Kashmir 23. Select your area in the predictor — Gilgit, Skardu, Hunza, Swat, Abbottabad, Muzaffarabad and more — and the location fills in automatically. Every point on the map is a real landslide location.";
   if(/data|dataset|nasa|srtm|chirps|power|source|come from/.test(s))return "The data is real: 142 Pakistan events from the NASA Global Landslide Catalog (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). Elevation and slope come from SRTM 30m, and rainfall from NASA POWER (a free point-based alternative to CHIRPS, honestly stated in the datasheet). In total there are 284 rows plus an SQLite database.";
   if(/model|gradient|random forest|technique|algorithm|scikit/.test(s))return "Technique: first a random forest, then gradient boosting (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, latitude and longitude. The baseline is a rain rule: warn when 3-day rain crosses a limit.";
   if(/metric|auc|recall|f1|accuracy|result|performance/.test(s))return "Spatial split (Gilgit-Baltistan + Azad Kashmir held out as unseen, 128 rows):\n• Rain baseline: ROC-AUC 0.490, Recall 0.906, F1 0.648\n• Random Forest: ROC-AUC 0.682, Recall 0.281, F1 0.404\n• Gradient Boosting: ROC-AUC 0.663, Recall 0.359, F1 0.474\nThe ML models beat the baseline on ROC-AUC.";
-  if(/team|member|zaneera|sana|imdad|who/.test(s))return "Team:\nM1 Zaneera Shah (B24S0371CS020) — Data Engineer\nM2 Sana Khan (B24S0972CS009) — Model Developer\nM3 Imdad Ullah (B24S0743CS051) — Evaluation & Maps";
+  if(/team|member|zaneera|sana khan|imdad|made (this|it)|developer|creator|owner/.test(s))return "Team:\nM1 Zaneera Shah (B24S0371CS020) — Data Engineer\nM2 Sana Khan (B24S0972CS009) — Model Developer\nM3 Imdad Ullah (B24S0743CS051) — Evaluation & Maps";
   if(/limit|kamzor|weak|honest/.test(s))return "Honest limitations: the NASA catalog is media-reported (location accuracy 5–25 km), NASA POWER rainfall is coarse so ML recall is lower, and the negative points are sampled background points. Live sensors/SMS alerts and whole-world coverage are out of scope (WON'T).";
-  if(/problem|kyun|why|purpose/.test(s))return "Problem: mountain road users and hill villages get no warning for a specific slope; forecasts only say 'heavy rain'. How Might We: warn people before heavy rain which slopes are most likely to slide?";
-  if(/how.*use|use|kaise|predictor|cli|run|chalao/.test(s))return "How to use it: in the Risk Predictor, enter latitude, longitude and rain, then press Predict. The example result is MEDIUM, 62% chance. You can also type in chat: risk 35.90 74.30 120";
-  if(/low|medium|high|level|band/.test(s))return "Risk levels: LOW p < 0.40, MEDIUM 0.40–0.66, HIGH p ≥ 0.66. The sample (35.90, 74.30, 120 mm) is MEDIUM p = 0.62 on the real model. HIGH 0.82 on the poster was illustrative.";
-  if(/feature|importance|elevation|slope/.test(s))return "Feature importance: elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain_7d 0.10, rain_3d 0.03. Terrain matters most.";
-  if(/idea|winner|24/.test(s))return "Out of 10 ideas, SlopeWatch was the winner with 24/25 — top score, public data, real safety impact, and demo-able within the project timeline.";
+  if(/problem|purpose of (this|the) project|why (was|did you) (make|build|create)/.test(s))return "Problem: mountain road users and hill villages get no warning for a specific slope; forecasts only say 'heavy rain'. How Might We: warn people before heavy rain which slopes are most likely to slide?";
+  if(/how (to|do i) use|use (the|this) (predictor|website|tool)|predictor (kaise|how)|chalao/.test(s))return "How to use it: in the Risk Predictor, enter latitude, longitude and rain, then press Predict. The example result is MEDIUM, 62% chance. You can also type in chat: risk 35.90 74.30 120";
+  if(/risk levels?|what does (low|medium|high)|low medium high|level (mean|kya)/.test(s))return "Risk levels: LOW p < 0.40, MEDIUM 0.40–0.66, HIGH p ≥ 0.66. The sample (35.90, 74.30, 120 mm) is MEDIUM p = 0.62 on the real model. HIGH 0.82 on the poster was illustrative.";
+  if(/feature|importance|most important/.test(s))return "Feature importance: elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain_7d 0.10, rain_3d 0.03. Terrain matters most.";
+  if(/ideas?|winner/.test(s))return "Out of 10 ideas, SlopeWatch was the winner with 24/25 — top score, public data, real safety impact, and demo-able within the project timeline.";
   if(/moscow|scope/.test(s))return "MoSCoW: all MUST items are built, the SHOULD map and chart are built too, and WON'T items are live sensors / SMS alerts.";
-  if(/viva|exam|question|sawal/.test(s))return "Viva tip: Why a spatial split? To test on unseen regions without leakage. Why a baseline? To compare against the simple rain rule. Why is recall lower? Coarse rainfall plus sampled negatives.";
-  if(/salam|hello|hi|hey/.test(s))return "Hello! I can help you check landslide risk in your area. Tap 'Check risk in my area', or type your area and recent rain, for example: Gilgit risk 120";
-  return "I can help you check landslide risk, understand dangerous rain, see high-risk areas, travel safely and know the warning signs. Type: Check risk in my area";
+  if(/viva|exam/.test(s))return "Viva tip: Why a spatial split? To test on unseen regions without leakage. Why a baseline? To compare against the simple rain rule. Why is recall lower? Coarse rainfall plus sampled negatives.";
+  if(/^(salam|hello|hi|hey)\b/.test(s.trim()))return "Hello! I can help you check landslide risk in your area. Tap 'Check risk in my area', or type your area and recent rain, for example: Gilgit risk 120";
+  return "I want to answer that correctly, but I could not find a reliable answer in my SlopeWatch knowledge right now. I am best at landslide questions — for example:\n• 'Check risk in my area'\n• 'Why do landslides happen?'\n• 'Is Abbottabad safe after 80 mm rain?'\n• 'What are the warning signs?'\nPlease rephrase your question, or ask me one of these.";
 }
 </script>
 </body>
