@@ -110,12 +110,43 @@ footer{border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}
 
+
+/* ===== 3D animation layer (CSS/JS only, no library) ===== */
+.hero{perspective:1200px;overflow:hidden}
+.hero .wrap{transform-style:preserve-3d;will-change:transform}
+.heroScene{position:absolute;right:4%;top:16%;width:340px;height:340px;z-index:0;pointer-events:none;perspective:900px}
+.orb3d{position:absolute;inset:55px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(125,211,216,.95),rgba(20,184,166,.55) 42%,rgba(8,51,68,.9) 78%);box-shadow:inset -28px -24px 60px rgba(0,0,0,.55),0 30px 70px rgba(0,0,0,.5);animation:orbFloat 6s ease-in-out infinite}
+.orb3d:before,.orb3d:after{content:"";position:absolute;inset:-26px;border:2px solid rgba(45,212,191,.55);border-radius:50%;transform:rotateX(72deg);animation:ringSpin 9s linear infinite}
+.orb3d:after{inset:-44px;border-color:rgba(251,191,36,.45);animation-duration:14s;animation-direction:reverse}
+@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes ringSpin{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+.floatCard{position:absolute;background:rgba(13,34,49,.78);border:1px solid rgba(45,212,191,.5);backdrop-filter:blur(12px);border-radius:16px;padding:12px 16px;color:#e8f3f1;box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:.85rem;transform-style:preserve-3d;animation:cardFloat 5s ease-in-out infinite}
+.floatCard b{display:block;font-size:1.15rem;color:#fff}.floatCard small{color:#a9c2cc}
+.fc1{left:-30px;top:18px}.fc2{right:-24px;top:120px;animation-delay:1.2s}.fc3{left:6px;bottom:6px;animation-delay:2.1s}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:translateY(-14px) rotateY(8deg) rotateX(-4deg)}}
+.mtnLayer{position:absolute;left:-5%;right:-5%;bottom:0;height:190px;pointer-events:none;z-index:0;will-change:transform}
+.mtnBack{background:linear-gradient(180deg,rgba(14,124,134,.35),rgba(7,20,29,.15));clip-path:polygon(0 78%,12% 42%,24% 66%,38% 28%,52% 60%,66% 34%,80% 62%,92% 40%,100% 70%,100% 100%,0 100%)}
+.mtnFront{background:linear-gradient(180deg,rgba(5,25,34,.55),var(--bg));clip-path:polygon(0 88%,16% 58%,30% 80%,46% 48%,62% 78%,78% 54%,90% 76%,100% 62%,100% 100%,0 100%)}
+.stat,.card,.result{transform-style:preserve-3d}
+.tilt{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;will-change:transform}
+.tilt .shine{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 55%);pointer-events:none;opacity:0;transition:opacity .3s}
+.tilt:hover .shine{opacity:1}.stat,.card,.result{position:relative}
+.gaugeWrap{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
+.gauge{position:relative;width:150px;height:82px;flex:none;overflow:hidden}
+.gaugeArc{position:absolute;inset:0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#34d399 0deg 60deg,#fbbf24 60deg 120deg,#ef4444 120deg 180deg,transparent 180deg);-webkit-mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%);mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%)}
+.gaugeNeedle{position:absolute;left:calc(50% - 2px);bottom:0;width:4px;height:66px;border-radius:4px;background:#fff;transform-origin:50% 100%;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.22,1.4,.36,1);box-shadow:0 0 10px rgba(0,0,0,.5)}
+.gaugeHub{position:absolute;left:calc(50% - 9px);bottom:-2px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #083344}
+.gaugeLab{font-size:.85rem;color:#cfe6e2}.gaugeLab b{color:#fff;font-size:1.05rem}
+@media(max-width:1100px){.heroScene{opacity:.55;right:-70px}}
+@media(max-width:860px){.heroScene{display:none}.mtnLayer{height:120px}.gaugeWrap{flex-direction:column;align-items:flex-start;gap:8px}}
+@media(hover:none){.tilt{transition:none}}
+@media(prefers-reduced-motion:reduce){.orb3d,.orb3d:before,.orb3d:after,.floatCard{animation:none!important}.gaugeNeedle{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
 <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#team">Team</a></div></div></nav>
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="heroScene" aria-hidden="true"><div class="orb3d"></div><div class="floatCard fc1"><b>MEDIUM · 62%</b><small>Gilgit · 120 mm rain</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
 <div class="eyebrow">AI Lab Course Project · Python + Machine Learning</div>
 <h1>Which slope will slide after heavy rain?</h1>
 <p>SlopeWatch predicts landslide risk — <b>Low, Medium or High</b> — for a specific location in Pakistan's mountain areas, using real NASA landslide records, SRTM terrain and rainfall data. Built from our A4 poster proposal, now a real working project.</p>
@@ -187,7 +218,7 @@ footer{border-top:1px solid var(--line)}
 <div class="kicker" style="color:#7dd3d8">Predicted landslide risk</div>
 <div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Press Predict risk</div>
 <div class="prob" id="riskArea" style="font-weight:700;margin-top:8px"></div>
-<div class="bar"><i id="riskBar"></i></div>
+<div class="bar"><i id="riskBar"></i></div><div class="gaugeWrap"><div class="gauge" aria-hidden="true"><div class="gaugeArc"></div><div class="gaugeNeedle" id="gaugeNeedle"></div><div class="gaugeHub"></div></div><div class="gaugeLab">Risk gauge<br><b id="gaugeVal">—</b><br>Low · Medium · High</div></div>
 <div><b>Top reasons</b><div class="chips" id="riskReasons"></div></div>
 <p class="note">Sample result: MEDIUM risk, 62% chance for the Gilgit area example above.</p>
 </div></div></div></section>
@@ -503,6 +534,33 @@ function answer(q){
   if(/^(salam|hello|hi|hey)\b/.test(s.trim()))return "Hello! I can help you check landslide risk in your area. Tap 'Check risk in my area', or type your area and recent rain, for example: Gilgit risk 120";
   return "I want to answer that correctly, but I could not find a reliable answer in my SlopeWatch knowledge right now. I am best at landslide questions — for example:\n• 'Check risk in my area'\n• 'Why do landslides happen?'\n• 'Is Abbottabad safe after 80 mm rain?'\n• 'What are the warning signs?'\nPlease rephrase your question, or ask me one of these.";
 }
+</script>
+
+<script>
+(function(){
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ /* animated risk gauge follows predictor result */
+ var needle=document.getElementById('gaugeNeedle'),gval=document.getElementById('gaugeVal'),bar=document.getElementById('riskBar'),lab=document.getElementById('riskLabel');
+ function syncGauge(){if(!needle||!bar)return;var pct=parseFloat(bar.style.width)||0;needle.style.transform='rotate('+(-90+pct*1.8)+'deg)';if(gval)gval.textContent=pct?Math.round(pct)+'% chance':'—';}
+ if(bar&&window.MutationObserver){new MutationObserver(syncGauge).observe(bar,{attributes:true,attributeFilter:['style']});}
+ if(lab&&window.MutationObserver){new MutationObserver(syncGauge).observe(lab,{childList:true,characterData:true,subtree:true});}
+ syncGauge();
+ if(reduced||!fine)return;
+ /* hero parallax: mouse move tilts content, layers drift opposite */
+ var hero=document.querySelector('.hero'),wrap=document.getElementById('heroWrap'),scene=document.querySelector('.heroScene'),back=document.querySelector('.mtnBack'),front=document.querySelector('.mtnFront');
+ if(hero&&wrap){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   wrap.style.transform='rotateY('+(x*4)+'deg) rotateX('+(-y*3)+'deg)';
+   if(scene)scene.style.transform='translate('+(x*-22)+'px,'+(y*-16)+'px)';
+   if(back)back.style.transform='translateX('+(x*14)+'px)';if(front)front.style.transform='translateX('+(x*-10)+'px)';});
+  hero.addEventListener('pointerleave',function(){wrap.style.transform='';if(scene)scene.style.transform='';if(back)back.style.transform='';if(front)front.style.transform='';});}
+ /* 3D tilt + shine on cards */
+ document.querySelectorAll('.stat,.card,.result').forEach(function(el){el.classList.add('tilt');var sh=document.createElement('span');sh.className='shine';el.appendChild(sh);
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.transform='perspective(900px) rotateY('+((x-.5)*10)+'deg) rotateX('+((.5-y)*8)+'deg) translateY(-4px)';
+   el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');});
+  el.addEventListener('pointerleave',function(){el.style.transform='';});});
+})();
 </script>
 </body>
 </html>
