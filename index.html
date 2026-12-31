@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;margin-top:20px;background:#0d2231;bor
 th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:#083344;color:#fff}tr.best td{background:#0b2e2a;font-weight:700}
 .pred{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:32px;align-items:start}
 label{font-weight:700;font-size:.92rem;display:block;margin:14px 0 6px}
-input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;background:#07141d;color:#e8f3f1}
+input,select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;background:#07141d;color:#e8f3f1}
 .result{border-radius:var(--r);padding:30px;color:#fff;background:linear-gradient(140deg,#083344,#0e7c86);min-height:340px}
 .risk{font-family:Fraunces,serif;font-size:3rem;line-height:1}.prob{font-size:1.2rem;opacity:.92}
 .bar{height:14px;background:rgba(255,255,255,.25);border-radius:999px;margin:20px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444);transition:width .8s}
@@ -64,12 +64,12 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 #chatChips button{border:1px solid var(--teal);color:var(--teal);background:#0b2e2a;border-radius:999px;padding:6px 11px;cursor:pointer;font-weight:700;font-size:.8rem}
 .chatIn{display:flex;gap:8px;padding:12px;background:#0d2231;border-top:1px solid var(--line)}
 .chatIn input{flex:1}.chatIn button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:800;cursor:pointer}
-@media(max-width:860px){nav .links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.g3,.g2,.pred,.ideas{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}section{padding:54px 0}}
+@media(max-width:860px){table{display:block;overflow-x:auto;white-space:nowrap}nav .links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.g3,.g2,.pred,.ideas{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}section{padding:54px 0}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
-<div class="links"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#team">Team</a></div></div></nav>
+<div class="links"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#team">Team</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <div class="eyebrow">AI Lab Course Project · Python + Machine Learning</div>
 <h1>Which slope will slide after heavy rain?</h1>
@@ -124,9 +124,12 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 </div></section>
 <section class="alt" id="predictor"><div class="wrap reveal">
 <div class="kicker">6 · How It Works — Live Demo</div><h2>Check a slope's risk now</h2>
-<p class="lead">Enter a location and recent 3-day rainfall. Safe on bad input — wrong values show a clear message.</p>
+<p class="lead">Select your area (Gilgit, Skardu, Swat, Abbottabad, Muzaffarabad…) or enter latitude/longitude — the result shows the nearest area name, its region and distance, plus recent 3-day rainfall risk. Safe on bad input — wrong values show a clear message.</p>
 <div class="pred">
 <div class="card">
+<label>Area / location — select your area</label>
+<select id="areaSelect" onchange="fillArea()"><option value="">Select area (auto-fills location)…</option></select>
+<p class="note" id="areaHint">Or type latitude/longitude below — SlopeWatch will tell you the nearest area name automatically.</p>
 <label>Latitude (Pakistan: 23–38)</label><input id="lat" type="number" step="0.01" value="35.90">
 <label>Longitude (Pakistan: 60–78)</label><input id="lon" type="number" step="0.01" value="74.30">
 <label>Rain last 3 days (mm)</label><input id="rain" type="number" step="1" value="120">
@@ -138,6 +141,7 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 <div class="result">
 <div class="kicker" style="color:#7dd3d8">Predicted landslide risk</div>
 <div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Press Predict risk</div>
+<div class="prob" id="riskArea" style="font-weight:700;margin-top:8px"></div>
 <div class="bar"><i id="riskBar"></i></div>
 <div><b>Top reasons</b><div class="chips" id="riskReasons"></div></div>
 <p class="note">Sample result: MEDIUM risk, 62% chance for the Gilgit area example above.</p>
@@ -159,14 +163,36 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 </div></div></section>
 <section class="alt" id="map"><div class="wrap reveal">
 <div class="kicker">Interactive Risk Map</div><h2>Pakistan's mountain areas</h2>
-<p class="lead">Real events concentrate in Khyber Pakhtunkhwa, Gilgit-Baltistan and Azad Kashmir. Open the folium map for coloured risk points.</p>
+<p class="lead">Every point on the folium map is a <b>real landslide location</b> from the NASA catalog in Pakistan — coloured by risk. Real events concentrate in Khyber Pakhtunkhwa, Gilgit-Baltistan and Azad Kashmir. Open the map and click a point to see where it happened.</p>
 <div class="grid g2">
 <div class="mapimg"><img src="assets/pakistan-map.webp" alt="Map of Pakistan showing mountain regions"></div>
 <div class="card"><h3>Explore the data</h3><p>142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
+<p style="margin-top:12px"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
 <div class="btns"><a class="btn" href="risk_map.html">Open folium risk map</a></div>
 <img style="border-radius:14px;margin-top:20px" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80" alt="Snowy mountain peak above clouds"></div>
 </div></div></section>
-<section><div class="wrap reveal">
+<section id="areas"><div class="wrap reveal">
+<div class="kicker">High-Risk Areas in Pakistan</div><h2>Where is landslide risk high?</h2>
+<p class="lead">These are the real areas with the most recorded landslides in our NASA dataset (142 Pakistan events). If you live or travel near these areas, check the predictor above after heavy rain — select your area name and SlopeWatch fills its location for you.</p>
+<table><tr><th>Area</th><th>Region</th><th>Recorded events</th><th>Why it matters</th></tr>
+<tr><td><b>Dasu, Kohistan</b></td><td>Khyber Pakhtunkhwa</td><td>12</td><td>Most events in dataset — steep Karakoram Highway slopes</td></tr>
+<tr><td><b>Athmuqam, Neelum Valley</b></td><td>Azad Kashmir</td><td>9</td><td>Neelum valley road slides after rain</td></tr>
+<tr><td><b>Chitral</b></td><td>Khyber Pakhtunkhwa</td><td>9</td><td>Mountain valleys, rain + snowmelt triggers</td></tr>
+<tr><td><b>Muzaffarabad</b></td><td>Azad Kashmir</td><td>8</td><td>Capital AJK, Neelum/Jhelum valley roads</td></tr>
+<tr><td><b>Baffa, Mansehra</b></td><td>Khyber Pakhtunkhwa</td><td>8</td><td>Hazara hills, monsoon rain slides</td></tr>
+<tr><td><b>Chilas</b></td><td>Gilgit-Baltistan</td><td>7</td><td>Karakoram Highway, dry steep slopes</td></tr>
+<tr><td><b>Skardu</b></td><td>Gilgit-Baltistan</td><td>6</td><td>Baltistan mountain roads</td></tr>
+<tr><td><b>Gilgit</b></td><td>Gilgit-Baltistan</td><td>6</td><td>Regional hub, surrounding hill slopes</td></tr>
+<tr><td><b>Bagh</b></td><td>Azad Kashmir</td><td>5</td><td>Hill district, rain-triggered slides</td></tr>
+<tr><td><b>Alpuri, Shangla</b></td><td>Khyber Pakhtunkhwa</td><td>4</td><td>Shangla mountain roads</td></tr>
+<tr><td><b>Murree</b></td><td>Punjab</td><td>3</td><td>Hill station, heavy rain/snow</td></tr>
+<tr><td><b>Gakuch, Ghizer</b></td><td>Gilgit-Baltistan</td><td>3</td><td>Ghizer valley slopes</td></tr>
+<tr><td><b>Khapalu</b></td><td>Gilgit-Baltistan</td><td>3</td><td>Ghanche valley roads</td></tr>
+</table>
+<p class="note">Counts are nearest named places (gazetteer) for the 142 NASA catalog events in our dataset — media-reported records, so an area with fewer recorded events is not guaranteed safe. Region totals: Khyber Pakhtunkhwa 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2. See every real location on the <a href="risk_map.html">interactive risk map</a>.</p>
+<div class="btns"><a class="btn" href="#predictor">Check my area's risk</a><a class="btn ghost" href="risk_map.html">See real locations on map</a></div>
+</div></section>
+<section class="alt"><div class="wrap reveal">
 <div class="kicker">7 · Scope (MoSCoW)</div><h2>What we built — and what we won't</h2>
 <div class="grid g3 moscow">
 <div class="card must"><h3>MUST ✓</h3><ul><li>Labelled landslide data</li><li>Elevation, slope, rain features</li><li>Rain-rule baseline</li><li>Gradient boosting classifier</li><li>ROC-AUC, recall, F1</li><li>Command-line tool, safe on bad input</li></ul></div>
@@ -176,13 +202,13 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 <div class="grid g2">
 <div class="card"><h3>How to use SlopeWatch</h3><ol class="plan">
 <li>Open the <b>Risk Predictor</b> above.</li>
-<li>Enter the location (latitude and longitude) of the slope or road.</li>
+<li>Select your <b>area name</b> (e.g. Gilgit, Swat, Abbottabad) — or enter latitude/longitude and SlopeWatch finds the nearest area for you.</li>
 <li>Enter how much rain fell in the last 3 days.</li>
 <li>Press <b>Predict risk</b> — you get Low, Medium or High risk, the chance, and the top reasons.</li>
 <li>Open the <b>risk map</b> to see real landslide points, or ask the <b>AI assistant</b> (bottom-right) any question.</li></ol>
 <p class="note">Example: Gilgit area, heavy rain — result <b>MEDIUM risk, 62% chance</b>, because of very heavy rain and a moderate slope. Wrong values are safely rejected with a clear message.</p></div>
 </div></div></section>
-<section class="alt" id="team"><div class="wrap reveal">
+<section id="team"><div class="wrap reveal">
 <div class="kicker">Team</div><h2>AI Lab course project team</h2>
 <div class="grid g3">
 <div class="card team"><div class="avatar">ZS</div><h3>Zaneera Shah</h3><div class="role">M1 · Data Engineer</div><div class="reg">B24S0371CS020</div></div>
@@ -200,6 +226,7 @@ Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations do
 <button onclick="askChip(this)">Model konsa hai?</button>
 <button onclick="askChip(this)">Metrics batao</button>
 <button onclick="askChip(this)">Risk check: 35.90 74.30 120</button>
+<button onclick="askChip(this)">High risk areas konse hain?</button>
 <button onclick="askChip(this)">Team kon hai?</button>
 <button onclick="askChip(this)">Limitations?</button>
 </div>
@@ -208,6 +235,39 @@ Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations do
 <script>
 document.body.classList.add('js');
 function sigmoid(z){return 1/(1+Math.exp(-z));}
+var AREAS=[
+{name:"Gilgit",region:"Gilgit-Baltistan",lat:35.92,lon:74.31,elev:1500,slope:24},
+{name:"Skardu",region:"Gilgit-Baltistan",lat:35.30,lon:75.63,elev:2228,slope:26},
+{name:"Hunza (Aliabad)",region:"Gilgit-Baltistan",lat:36.32,lon:74.65,elev:2200,slope:28},
+{name:"Chilas",region:"Gilgit-Baltistan",lat:35.42,lon:74.10,elev:1265,slope:27},
+{name:"Gakuch, Ghizer",region:"Gilgit-Baltistan",lat:36.18,lon:73.77,elev:1900,slope:25},
+{name:"Khapalu, Ghanche",region:"Gilgit-Baltistan",lat:35.16,lon:76.33,elev:2600,slope:26},
+{name:"Dasu, Kohistan",region:"Khyber Pakhtunkhwa",lat:35.31,lon:73.22,elev:900,slope:30},
+{name:"Chitral",region:"Khyber Pakhtunkhwa",lat:35.85,lon:71.79,elev:1494,slope:27},
+{name:"Swat (Mingora)",region:"Khyber Pakhtunkhwa",lat:34.77,lon:72.36,elev:984,slope:22},
+{name:"Alpuri, Shangla",region:"Khyber Pakhtunkhwa",lat:34.90,lon:72.65,elev:1600,slope:26},
+{name:"Abbottabad",region:"Khyber Pakhtunkhwa",lat:34.15,lon:73.22,elev:1260,slope:20},
+{name:"Mansehra / Baffa",region:"Khyber Pakhtunkhwa",lat:34.37,lon:73.20,elev:1088,slope:21},
+{name:"Peshawar",region:"Khyber Pakhtunkhwa",lat:34.01,lon:71.58,elev:331,slope:5},
+{name:"Muzaffarabad",region:"Azad Kashmir",lat:34.37,lon:73.47,elev:737,slope:24},
+{name:"Athmuqam, Neelum",region:"Azad Kashmir",lat:34.58,lon:73.77,elev:1400,slope:27},
+{name:"Bagh",region:"Azad Kashmir",lat:33.98,lon:73.78,elev:1300,slope:23},
+{name:"Rawalakot",region:"Azad Kashmir",lat:33.86,lon:73.76,elev:1638,slope:21},
+{name:"Murree",region:"Punjab",lat:33.91,lon:73.39,elev:2291,slope:22},
+{name:"Islamabad",region:"Islamabad Capital Territory",lat:33.73,lon:73.09,elev:540,slope:10},
+{name:"Quetta",region:"Balochistan",lat:30.18,lon:66.99,elev:1680,slope:14}];
+function distKm(lat1,lon1,lat2,lon2){var R=6371,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180,
+a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+function nearestArea(lat,lon){var best=null,bd=1e9;AREAS.forEach(function(a){var d=distKm(lat,lon,a.lat,a.lon);if(d<bd){bd=d;best=a;}});
+return {area:best,distance:bd};}
+function fillArea(){var sel=document.getElementById('areaSelect'),a=AREAS[+sel.value];if(!a)return;
+document.getElementById('lat').value=a.lat;document.getElementById('lon').value=a.lon;
+document.getElementById('elev').value=a.elev;document.getElementById('slope').value=a.slope;
+document.getElementById('areaHint').textContent="Selected area: "+a.name+", "+a.region+" ("+a.lat+", "+a.lon+")";
+runPredict();}
+(function(){var sel=document.getElementById('areaSelect');if(!sel)return;
+AREAS.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a.name+" — "+a.region;sel.appendChild(o);});})();
 function predictRisk(lat,lon,rain,elev,slope){
   elev=(elev==null||isNaN(elev))?2000:elev; slope=(slope==null||isNaN(slope))?24:slope;
   var z=-2.54+(Math.min(rain,300)/120)*1.40+(Math.min(slope,60)/30)*0.90+(Math.min(elev,3500)/2500)*0.80+Math.max(0,(lat-32))*0.06;
@@ -221,10 +281,12 @@ function predictRisk(lat,lon,rain,elev,slope){
 function runPredict(){
   var lat=+document.getElementById('lat').value,lon=+document.getElementById('lon').value,rain=+document.getElementById('rain').value,
       elev=+document.getElementById('elev').value,slope=+document.getElementById('slope').value;
-  var lab=document.getElementById('riskLabel'),prob=document.getElementById('riskProb'),bar=document.getElementById('riskBar'),rs=document.getElementById('riskReasons');
-  if(!(lat>=23&&lat<=38&&lon>=60&&lon<=78&&rain>=0&&rain<=600)){lab.textContent="Invalid input";prob.textContent="Pakistan lat 23–38, lon 60–78, rain 0–600 mm dein.";bar.style.width="0";rs.innerHTML="";return;}
+  var lab=document.getElementById('riskLabel'),prob=document.getElementById('riskProb'),bar=document.getElementById('riskBar'),rs=document.getElementById('riskReasons'),ar=document.getElementById('riskArea');
+  if(!(lat>=23&&lat<=38&&lon>=60&&lon<=78&&rain>=0&&rain<=600)){lab.textContent="Invalid input";prob.textContent="Pakistan lat 23–38, lon 60–78, rain 0–600 mm dein.";bar.style.width="0";rs.innerHTML="";if(ar)ar.textContent="";return;}
   var r=predictRisk(lat,lon,rain,elev,slope);
   lab.textContent=r.label;prob.textContent="Chance p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%) · lat "+lat+", lon "+lon;
+var na=nearestArea(lat,lon);
+if(ar)ar.textContent="📍 Nearest area: "+na.area.name+", "+na.area.region+" — "+na.distance.toFixed(1)+" km away";
   bar.style.width=Math.round(r.p*100)+"%";
   rs.innerHTML=r.reasons.map(function(x){return '<span class="chip">'+x+'</span>';}).join('');
 }
@@ -245,9 +307,10 @@ function answer(q){
   if((s.indexOf('risk')>-1||s.indexOf('check')>-1||s.indexOf('predict')>-1)&&nums&&nums.length>=3){
     var lat=+nums[0],lon=+nums[1],rain=+nums[2];
     if(!(lat>=23&&lat<=38&&lon>=60&&lon<=78))return "Ye coordinates Pakistan range se bahar hain. Lat 23–38, lon 60–78 dein, maslan: risk 35.90 74.30 120";
-    var r=predictRisk(lat,lon,rain,2126,23.8);
-    return "Risk check:\n"+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)\nTop reasons: "+r.reasons.join(", ");
+    var r=predictRisk(lat,lon,rain,2126,23.8),na=nearestArea(lat,lon);
+    return "Risk check — "+na.area.name+", "+na.area.region+" ("+na.distance.toFixed(1)+" km from nearest area):\n"+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)\nTop reasons: "+r.reasons.join(", ");
   }
+  if(/area|location|where|kahan|konse|high.?risk area|jagah|place|city|region/.test(s))return "High-risk areas (real NASA dataset, 142 events):\n• Dasu, Kohistan (KP) — 12 events, sab se zyada\n• Athmuqam, Neelum (AJK) — 9\n• Chitral (KP) — 9\n• Muzaffarabad (AJK) — 8\n• Baffa, Mansehra (KP) — 8\n• Chilas (GB) — 7\n• Skardu aur Gilgit (GB) — 6, 6\nRegion totals: KP 53, Gilgit-Baltistan 41, Azad Kashmir 23. Predictor mein apna area select karein — Gilgit, Skardu, Hunza, Swat, Abbottabad, Muzaffarabad waghera — location khud fill ho jayegi. Map par har point real landslide location hai.";
   if(/data|dataset|nasa|srtm|chirps|power|source/.test(s))return "Data real hai: NASA Global Landslide Catalog se 142 Pakistan events (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). Elevation/slope SRTM 30m se, rainfall NASA POWER se (CHIRPS ka free point alternative, datasheet mein honestly likha hai). Total 284 rows + SQLite database.";
   if(/model|gradient|random forest|technique|algorithm|scikit/.test(s))return "Technique: pehle random forest, phir gradient boosting (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, lat, lon. Baseline rain-rule hai: 3-day rain limit cross ho to warn karo.";
   if(/metric|auc|recall|f1|accuracy|result|performance/.test(s))return "Spatial split (Gilgit-Baltistan + Azad Kashmir unseen, 128 rows):\n• Rain baseline: ROC-AUC 0.490, Recall 0.906, F1 0.648\n• Random Forest: ROC-AUC 0.682, Recall 0.281, F1 0.404\n• Gradient Boosting: ROC-AUC 0.663, Recall 0.359, F1 0.474\nML ROC-AUC mein baseline ko beat karta hai.";
