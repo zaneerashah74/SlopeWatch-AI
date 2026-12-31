@@ -174,11 +174,6 @@ footer{background:#07202b;color:#cfe6e2;padding:44px 0;text-align:center}
 <div class="card wont"><h3>WON'T</h3><ul><li>Live sensors or SMS alerts</li><li>Whole-world coverage</li></ul></div>
 </div>
 <div class="grid g2">
-<div class="card"><h3>8 · 8-Week Plan (who does what)</h3><ul class="plan">
-<li><b>W1</b> Pitch, ideas, approval (All)</li><li><b>W2</b> Data and design (M1 M2 M3)</li>
-<li><b>W3</b> Clean data, baseline (M1 M3)</li><li><b>W4</b> Core AI build (M2)</li>
-<li><b>W5</b> MVP and code review (All)</li><li><b>W6</b> Evaluate and improve (M2 M3)</li>
-<li><b>W7</b> Robust and polish (M1 M3)</li><li><b>W8</b> Final and Viva (All)</li></ul></div>
 <div class="card"><h3>How to use SlopeWatch</h3><ol class="plan">
 <li>Open the <b>Risk Predictor</b> above.</li>
 <li>Enter the location (latitude and longitude) of the slope or road.</li>
@@ -263,7 +258,7 @@ function answer(q){
   if(/low|medium|high|level|band/.test(s))return "Risk levels: LOW p < 0.40, MEDIUM 0.40–0.66, HIGH p ≥ 0.66. Sample (35.90, 74.30, 120mm) real model par MEDIUM p = 0.62 hai. Poster par HIGH 0.82 illustrative tha.";
   if(/feature|importance|elevation|slope/.test(s))return "Feature importance: elevation 0.32, slope 0.22, lat 0.17, lon 0.16, rain_7d 0.10, rain_3d 0.03. Terrain sab se zyada matter karta hai.";
   if(/idea|winner|24/.test(s))return "10 ideas mein SlopeWatch winner tha 24/25 — top score, public data, real safety impact, 8 weeks mein demo-able.";
-  if(/plan|week|schedule|moscow|scope/.test(s))return "8-week plan: W1 pitch, W2 data/design, W3 clean+baseline, W4 core AI, W5 MVP review, W6 evaluate, W7 polish, W8 final+viva. MoSCoW MUST sab built hai, SHOULD map+chart bhi, WON'T live sensors/SMS.";
+  if(/moscow|scope/.test(s))return "MoSCoW MUST sab built hai, SHOULD map+chart bhi, WON'T live sensors/SMS alerts.";
   if(/viva|exam|question|sawal/.test(s))return "Viva tip: spatial split kyun? Unseen regions par test, leakage na ho. Baseline kyun? Rain-rule se compare. Recall kam kyun? Coarse rainfall + sampled negatives.";
   if(/salam|hello|hi|hey/.test(s))return "Wa alaikum assalam! SlopeWatch ke baare mein poochein: data, model, metrics, team — ya risk check: risk 35.90 74.30 120";
   return "Main SlopeWatch ke baare mein jawab de sakta hoon: data, model, metrics, team, limitations, viva — ya risk check karein maslan: risk 35.90 74.30 120";
