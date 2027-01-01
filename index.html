@@ -651,7 +651,7 @@ body:before{display:none!important}
 <li>You get <b>Low, Medium or High</b> risk, the chance, top reasons and safety advice.</li>
 <li>Or ask the <b>AI assistant</b> (bottom-right) — just type your area name.</li></ol></div>
 <div class="card"><h3 id="howUpdatedTitle">How SlopeWatch stays updated</h3><ol class="plan">
-<li><b>Live weather, automatically:</b> every day, when you open this page or select an area, SlopeWatch fetches fresh weather and recent rainfall for that area (current temperature from wttr.in at the area's real coordinates, real rain of the last 7 completed days from the Open-Meteo ERA5 archive, next-24-hours hourly forecast from Open-Meteo with wttr.in hourly as backup) — no manual data entry.</li>
+<li><b>Live weather, automatically:</b> every day, when you open this page or select an area, SlopeWatch fetches fresh weather and recent rainfall for that area (current temperature, hourly forecast and recent rain from the Open-Meteo API at the area's real coordinates, with wttr.in and MET Norway (api.met.no) as automatic backups and the Open-Meteo ERA5 archive for rain history) — no manual data entry.</li>
 <li><b>Trained on real data:</b> the model was trained on 142 real NASA-recorded Pakistan landslide events, SRTM elevation/slope and rainfall data.</li>
 <li><b>Model updates:</b> when new landslide records are added to the dataset, the training script (<b>train.py</b>) retrains the model and updates its metrics. The website risk score uses the same trained features (elevation, slope, rain_3d, rain_7d, latitude) in a calibrated browser formula; predict.py runs the full Python gradient-boosting model.</li>
 <li><b>Honest limit:</b> this page fetches live weather daily; it does not retrain the machine-learning model inside your browser. Retraining happens with the project training script when new data is added.</li></ol></div>
@@ -1020,8 +1020,9 @@ setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){
 
 /* ===== Live weather: wttr.in CURRENT temp/condition primary + Open-Meteo rain history. Current temp is NEVER daily max/min. ===== */
 var WMO={0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light rain showers",81:"Rain showers",82:"Violent rain showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"};
-function openMeteoUrl(a){return "https://api.open-meteo.com/v1/forecast?latitude="+a.lat+"&longitude="+a.lon+"&current=temperature_2m,weather_code,precipitation&hourly=temperature_2m,precipitation,weather_code,precipitation_probability&daily=precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min&past_days=7&forecast_days=3&timezone=Asia%2FKarachi";}
+function openMeteoUrl(a){return "https://api.open-meteo.com/v1/forecast?latitude="+a.lat+"&longitude="+a.lon+"&current=temperature_2m,weather_code,precipitation,apparent_temperature,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,precipitation,weather_code,precipitation_probability&daily=precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min&past_days=7&forecast_days=3&timezone=Asia%2FKarachi";}
 function wttrUrl(a){return "https://wttr.in/"+a.lat+","+a.lon+"?format=j1";}
+function metUrl(a){return "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+a.lat+"&lon="+a.lon;}
 function karachiDateStr(offsetDays){var o=karachiNowParts();var d=new Date(Date.parse(o.year+"-"+o.month+"-"+o.day+"T00:00:00Z")+(offsetDays||0)*86400000);return d.toISOString().slice(0,10);}
 /* Real past-days rain: Open-Meteo ERA5 archive, last 7 COMPLETED days (ends yesterday, Pakistan time).
    Separate archive host, so it still works when the forecast API daily limit is hit. */
@@ -1121,18 +1122,20 @@ function renderHourly(a,w){
 }
 
 function parseOpenMeteo(j){
-  if(!j||j.error||!j.daily||!j.daily.precipitation_sum)throw new Error("openmeteo_error");
-  var d=j.daily.precipitation_sum,times=j.daily.time||[],today=times.indexOf(karachiDateStr(0));
-  if(today<7||d.length<today+2)throw new Error("openmeteo_short");
+  if(!j||j.error||!j.current||j.current.temperature_2m==null)throw new Error("openmeteo_error");
+  var d=(j.daily&&j.daily.precipitation_sum)||[],times=(j.daily&&j.daily.time)||[],today=times.indexOf(karachiDateStr(0));
+  var rainOk=today>=7&&d.length>=today+2;
   var cur=j.current||{};
   /* rain3/rain7 = last 3/7 COMPLETED days before today (never today's forecast mixed in) */
-  return {source:"Open-Meteo current weather + rain history",temp:(cur.temperature_2m!=null?Math.round(cur.temperature_2m):null),
-    feels:null,station:null,observed:null,
-    condition:WMO[cur.weather_code]||"—",rainKnown:true,
-    rain3:sumRange(d,today-3,today-1),rain7:sumRange(d,today-7,today-1),
-    rainPeriod:times[today-7]+" to "+times[today-1]+" (last 7 completed days)",
-    rainSource:"Open-Meteo past-days rain history",
-    todayRain:Math.round((parseFloat(d[today])||0)*10)/10,tomorrowRain:Math.round((parseFloat(d[today+1])||0)*10)/10,rainyDays3:rainyDaysCount(d,today-3,today-1),rainyDays7:rainyDaysCount(d,today-7,today-1),
+  return {source:"Open-Meteo current weather + rain history",temp:Math.round(cur.temperature_2m),
+    feels:(cur.apparent_temperature!=null?Math.round(cur.apparent_temperature):null),station:null,observed:null,
+    humidity:(cur.relative_humidity_2m!=null?Math.round(cur.relative_humidity_2m):null),
+    windKmph:(cur.wind_speed_10m!=null?Math.round(cur.wind_speed_10m):null),
+    condition:WMO[cur.weather_code]||"—",rainKnown:rainOk,
+    rain3:rainOk?sumRange(d,today-3,today-1):null,rain7:rainOk?sumRange(d,today-7,today-1):null,
+    rainPeriod:rainOk?times[today-7]+" to "+times[today-1]+" (last 7 completed days)":null,
+    rainSource:rainOk?"Open-Meteo past-days rain history":null,
+    todayRain:today>=0?Math.round((parseFloat(d[today])||0)*10)/10:0,tomorrowRain:today>=0&&d[today+1]!=null?Math.round((parseFloat(d[today+1])||0)*10)/10:0,rainyDays3:rainOk?rainyDaysCount(d,today-3,today-1):null,rainyDays7:rainOk?rainyDaysCount(d,today-7,today-1):null,
     hourly:parseOpenMeteoHourly(j),hourlySource:"Open-Meteo hourly forecast",hourlyStep:null,
     updated:new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
 }
@@ -1154,56 +1157,96 @@ function parseWttr(j){
     note:"Past-days rain history was unavailable, so rain last 3/7 days is shown as Unavailable and the risk is provisional (today's forecast rain only) — never a fake 0 mm.",
     updated:new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
 }
+var MET_SYMBOL={clearsky_day:"Clear sky",clearsky_night:"Clear sky",fair_day:"Mostly clear",fair_night:"Mostly clear",partlycloudy_day:"Partly cloudy",partlycloudy_night:"Partly cloudy",cloudy:"Overcast",fog:"Fog",lightrain:"Light rain",rain:"Rain",heavyrain:"Heavy rain",lightrainshowers_day:"Light rain showers",lightrainshowers_night:"Light rain showers",rainshowers_day:"Rain showers",rainshowers_night:"Rain showers",heavyrainshowers_day:"Heavy rain showers",heavyrainshowers_night:"Heavy rain showers",lightsnow:"Light snow",snow:"Snow",heavysnow:"Heavy snow",lightsnowshowers_day:"Light snow showers",lightsnowshowers_night:"Light snow showers",snowshowers_day:"Snow showers",snowshowers_night:"Snow showers",heavysnowshowers_day:"Heavy snow showers",heavysnowshowers_night:"Heavy snow showers",thunderstorm:"Thunderstorm",rainandthunder:"Rain and thunder",lightrainandthunder:"Light rain and thunder",heavyrainandthunder:"Heavy rain and thunder",sleet:"Sleet",lightsleet:"Light sleet",heavysleet:"Heavy sleet"};
+function metCondition(sym){if(!sym)return "—";if(MET_SYMBOL[sym])return MET_SYMBOL[sym];
+  var base=sym.replace(/_(day|night|polartwilight)$/,"");
+  return base.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/showers/g," showers").replace(/rain/g," rain").replace(/snow/g," snow").replace(/thunder/g," thunder").replace(/\s+/g," ").trim().replace(/^./,function(c){return c.toUpperCase();});}
+function parseMet(j){
+  var ts=j&&j.properties&&j.properties.timeseries;
+  if(!ts||!ts.length)throw new Error("met_error");
+  var now=Date.now(),idx=0;
+  for(var i=0;i<ts.length;i++){if(Date.parse(ts[i].time)<=now)idx=i;else break;}
+  var cur=ts[idx],det=cur.data&&cur.data.instant&&cur.data.instant.details;
+  if(!det||det.air_temperature==null)throw new Error("met_error");
+  var sym=cur.data.next_1_hours&&cur.data.next_1_hours.summary&&cur.data.next_1_hours.summary.symbol_code;
+  var hourly=[],todayRain=0,tomorrowRain=0,todayStr=karachiDateStr(0),tomStr=karachiDateStr(1);
+  ts.forEach(function(x){
+    var pkt=new Date(Date.parse(x.time)+5*3600000),iso=pkt.toISOString().slice(0,13)+":00";
+    var rain=x.data.next_1_hours&&x.data.next_1_hours.details?parseFloat(x.data.next_1_hours.details.precipitation_amount):NaN;
+    if(isFinite(rain)){if(iso.slice(0,10)===todayStr)todayRain+=rain;if(iso.slice(0,10)===tomStr)tomorrowRain+=rain;}
+    if(Date.parse(x.time)>=now-3600000&&hourly.length<24){
+      var d2=x.data.instant.details,s2=x.data.next_1_hours&&x.data.next_1_hours.summary&&x.data.next_1_hours.summary.symbol_code;
+      hourly.push({time:iso,temp:Math.round(d2.air_temperature),rain:isFinite(rain)?Math.round(rain*10)/10:0,
+        condition:metCondition(s2),chance:null});}
+  });
+  return {source:"MET Norway (api.met.no) live weather",temp:Math.round(det.air_temperature),feels:null,
+    station:null,observed:null,humidity:(det.relative_humidity!=null?Math.round(det.relative_humidity):null),
+    windKmph:(det.wind_speed!=null?Math.round(det.wind_speed*3.6):null),
+    condition:metCondition(sym),rainKnown:false,rain3:null,rain7:null,rainPeriod:null,rainSource:null,
+    todayRain:Math.round(todayRain*10)/10,tomorrowRain:Math.round(tomorrowRain*10)/10,rainyDays3:null,rainyDays7:null,
+    hourly:hourly.length?hourly:null,hourlySource:"MET Norway hourly forecast",hourlyStep:null,
+    note:"Past-days rain history was unavailable, so rain last 3/7 days is shown as Unavailable and the risk is provisional (today's forecast rain only) — never a fake 0 mm.",
+    updated:new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+}
 function fetchJsonTimeout(url,ms){
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},ms||12000):null;
-  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+  return fetch(url,Object.assign({mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'},ctrl?{signal:ctrl.signal}:{})).then(function(r){
     if(timer)clearTimeout(timer);if(!r.ok)throw new Error("http_"+r.status);return r.json();
   }).catch(function(e){if(timer)clearTimeout(timer);throw e;});
 }
-function weatherCacheKey(a){return "sw_weather_v6_"+a.name+"|"+a.lat+","+a.lon;}
-function weatherCacheGet(a){try{["v2","v3","v4","v5"].forEach(function(v){localStorage.removeItem("sw_weather_"+v+"_"+a.name);});
+function fetchJsonRetry(url,ms,delays){
+  delays=delays||[0,1500];
+  function attempt(i){return new Promise(function(res){setTimeout(res,delays[i]);})
+    .then(function(){return fetchJsonTimeout(url,ms);})
+    .catch(function(e){if(i+1<delays.length)return attempt(i+1);throw e;});}
+  return attempt(0);
+}
+function weatherCacheKey(a){return "sw_weather_v7_"+a.name+"|"+a.lat+","+a.lon;}
+function weatherCacheGet(a){try{["v2","v3","v4","v5","v6"].forEach(function(v){localStorage.removeItem("sw_weather_"+v+"_"+a.name);localStorage.removeItem("sw_weather_"+v+"_"+a.name+"|"+a.lat+","+a.lon);});
   var raw=localStorage.getItem(weatherCacheKey(a));if(!raw)return null;var o=JSON.parse(raw);
   if(Date.now()-o.at<900000&&o.w&&o.w.rainKnown)return o.w;localStorage.removeItem(weatherCacheKey(a));}catch(e){}return null;}
 function weatherCacheSet(a,w){try{if(w&&w.rainKnown&&w.temp!=null)localStorage.setItem(weatherCacheKey(a),JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
 function fetchArchive(a){
   /* Archive host rate-limits bursts (429): retry with backoff instead of giving up. */
-  var delays=[0,1800,4500];
-  function attempt(i){
-    return new Promise(function(res){setTimeout(res,delays[i]);})
-      .then(function(){return fetchJsonTimeout(archiveUrl(a),9000);}).then(parseArchive)
-      .catch(function(e){if(i+1<delays.length)return attempt(i+1);throw e;});
-  }
-  return attempt(0).catch(function(){return null;});
+  return fetchJsonRetry(archiveUrl(a),9000,[0,1800,4500]).then(parseArchive).catch(function(){return null;});
 }
 function fetchWttr(a){
-  return fetchJsonTimeout(wttrUrl(a)).then(parseWttr).catch(function(){
+  return fetchJsonRetry(wttrUrl(a),10000,[0,1200]).then(parseWttr).catch(function(){
     /* Coordinates query can fail/be blocked: retry by encoded place name (e.g. Murree,Pakistan). */
     var place=a.name.replace(/\s*\(.*\)\s*/g,'').split(',')[0].trim();
     if(a.name.indexOf('Mingora')>-1)place='Mingora';
-    return fetchJsonTimeout("https://wttr.in/"+encodeURIComponent(place+",Pakistan")+"?format=j1").then(parseWttr);
+    return fetchJsonRetry("https://wttr.in/"+encodeURIComponent(place+",Pakistan")+"?format=j1",10000,[0]).then(parseWttr);
   }).catch(function(){return null;});
 }
+function fetchMet(a){return fetchJsonRetry(metUrl(a),10000,[0,1500]).then(parseMet).catch(function(){return null;});}
 function fetchWeather(a){
   var cached=weatherCacheGet(a);if(cached)return Promise.resolve(cached);
-  /* Three real sources, each used only for what it actually measures:
-     wttr.in = live CURRENT temperature/condition at the area coordinates
-       (encoded place-name query as backup, e.g. Murree,Pakistan).
-     Open-Meteo forecast = hourly + today/tomorrow rain + past-days rain.
-     Open-Meteo ERA5 archive = real rain of the last 7 completed days,
-       fetched only if the forecast rain history is missing (avoids parallel
-       burst rate-limiting), with backoff retries. */
-  var wttrP=fetchWttr(a);
-  var omP=fetchJsonTimeout(openMeteoUrl(a)).then(parseOpenMeteo).catch(function(){return null;});
-  return Promise.all([wttrP,omP]).then(function(res){
-    var cur=res[0],fc=res[1];
-    if(fc&&fc.rainKnown)var w0=mergeWeather(cur,fc,null);weatherCacheSet(a,w0);return w0;
-    return fetchArchive(a).then(function(arch){var w1=mergeWeather(cur,fc,arch);weatherCacheSet(a,w1);return w1;});
+  /* Sequential multi-API fallback (never a parallel burst, so no rate-limit storms):
+     1) wttr.in live station current + hourly at the area coordinates.
+     2) Open-Meteo forecast: current + hourly + past-days rain (also fills
+        rain history/hourly when wttr.in supplied the current reading).
+     3) Open-Meteo ERA5 archive rain history if still missing.
+     4) MET Norway api.met.no current + hourly if both above fail.
+     Risk is calculated from whichever source succeeds; it is provisional
+     only when past-days rain history is genuinely unavailable. */
+  return fetchWttr(a).then(function(cur){
+    return fetchJsonRetry(openMeteoUrl(a),10000,[0,1500]).then(parseOpenMeteo).catch(function(){return null;})
+    .then(function(fc){
+      if(cur||fc){
+        if(fc&&fc.rainKnown){var w0=mergeWeather(cur,fc,null);weatherCacheSet(a,w0);return w0;}
+        return fetchArchive(a).then(function(arch){var w1=mergeWeather(cur,fc,arch);weatherCacheSet(a,w1);return w1;});
+      }
+      return fetchMet(a).then(function(met){
+        if(!met)throw new Error("weather_unavailable");
+        return fetchArchive(a).then(function(arch){var w2=mergeWeather(met,null,arch);weatherCacheSet(a,w2);return w2;});
+      });
+    });
   });
 }
 function mergeWeather(cur,fc,arch){
     var w,parts=[];
-    if(cur){w=cur;parts.push("wttr.in live current weather"+(cur.station?" ("+cur.station+(cur.observed?", observed "+cur.observed:"")+")":""));}
+    if(cur){w=cur;parts.push(cur.source+(cur.station?" ("+cur.station+(cur.observed?", observed "+cur.observed:"")+")":""));}
     else if(fc){w=fc;parts.push("Open-Meteo current weather");}
     else throw new Error("weather_unavailable");
     if(arch){w.rainKnown=true;w.rain3=arch.rain3;w.rain7=arch.rain7;w.rainyDays3=arch.rainyDays3;
