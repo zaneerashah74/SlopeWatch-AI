@@ -312,6 +312,49 @@ section{background-size:cover;background-position:center}
 .slopePhoto:hover{transform:perspective(900px) rotateX(3deg) scale(1.02)}
 @media(max-width:860px){.slopeScene{height:130px}.slopeSign{width:58px;height:58px;bottom:44px;font-size:1.3rem}.slopeHill{width:100%}}
 @media(prefers-reduced-motion:reduce){.slopeSign,.slopeRocks i{animation:none!important}.mapimg:hover,.mapFrame:hover{transform:none}}
+/* ===== First-page direct weather + landslide risk checker ===== */
+.heroSub{font-size:1.18rem!important}
+.heroChecker{position:relative;z-index:2;max-width:900px;margin-top:30px;padding:22px;border-radius:24px;color:#eef4ff;background:linear-gradient(150deg,rgba(7,17,43,.92),rgba(2,4,10,.88));backdrop-filter:blur(14px);border:1px solid rgba(96,165,250,.45);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(37,99,235,.22);animation:heroCheckerIn .9s ease both}
+.heroChecker:before{content:"";position:absolute;inset:0;border-radius:24px;padding:1.5px;pointer-events:none;background:linear-gradient(120deg,#2563eb,#60a5fa,#d4af37,#2563eb);background-size:300% 300%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:heroBorderFlow 6s linear infinite}
+@keyframes heroBorderFlow{to{background-position:300% 0}}
+@keyframes heroCheckerIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.heroChecker h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 4px;color:#fff}
+.heroChecker .hcSub{color:#aebbd6;font-size:.95rem;margin-bottom:16px}
+.hcRow{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.hcRow label{margin:0 0 6px;color:#cfe0ff}
+.hcRow input,.hcRow select{width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid rgba(96,165,250,.5);background:#030712;color:#eef4ff;font-size:1rem;font-family:inherit}
+.hcRow input:focus,.hcRow select:focus{outline:2px solid #60a5fa;outline-offset:1px}
+#heroCheckBtn{white-space:nowrap;padding:16px 24px;border-radius:14px;border:0;cursor:pointer;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(120deg,#1d4ed8,#2563eb,#0ea5e9);box-shadow:0 14px 34px rgba(37,99,235,.45);transition:.25s}
+#heroCheckBtn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(37,99,235,.6)}
+#heroCheckBtn:disabled{opacity:.6;cursor:wait;transform:none}
+#heroHint{color:#93c5fd;font-size:.88rem;margin-top:10px;min-height:1.2em}
+.heroResult{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:16px;padding:18px;border-radius:18px;background:rgba(5,11,29,.85);border:1px solid rgba(96,165,250,.35);cursor:pointer;transition:.25s}
+.heroResult:hover{border-color:rgba(212,175,55,.65);transform:translateY(-2px)}
+.heroResult.low{border-color:rgba(52,211,153,.6)}.heroResult.med{border-color:rgba(251,191,36,.65)}.heroResult.high{border-color:rgba(248,113,113,.7)}
+.hcIconWrap{position:relative;width:74px;height:74px;display:grid;place-items:center}
+#heroWxIcon{font-size:3.2rem;line-height:1;animation:hcBob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+@keyframes hcBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.heroRain{position:absolute;inset:auto 0 -4px;height:26px;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
+.heroResult.rainy .heroRain{opacity:1}
+.heroRain i{position:absolute;top:-8px;width:2px;height:11px;border-radius:2px;background:linear-gradient(#93c5fd,transparent);animation:hcRain .8s linear infinite}
+@keyframes hcRain{to{transform:translateY(34px)}}
+#heroWxText{font-size:1.12rem;font-weight:700;color:#fff}
+#heroWxSub{color:#aebbd6;font-size:.9rem;margin-top:2px}
+.hcGaugeWrap{text-align:center}
+.hcGauge{--pct:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative;background:conic-gradient(#2563eb calc(var(--pct)*1%),rgba(96,165,250,.16) 0)}
+.hcGauge:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#050b1d}
+.hcGauge b{position:relative;font-size:1.25rem;color:#fff}
+.heroResult.low .hcGauge{background:conic-gradient(#34d399 calc(var(--pct)*1%),rgba(52,211,153,.15) 0)}
+.heroResult.med .hcGauge{background:conic-gradient(#fbbf24 calc(var(--pct)*1%),rgba(251,191,36,.15) 0)}
+.heroResult.high .hcGauge{background:conic-gradient(#f87171 calc(var(--pct)*1%),rgba(248,113,113,.15) 0)}
+#heroRiskVal{font-weight:800;letter-spacing:.06em;margin-top:8px;color:#fff;animation:hcPulse 2s ease-in-out infinite}
+.heroResult.low #heroRiskVal{color:#34d399}.heroResult.med #heroRiskVal{color:#fbbf24}.heroResult.high #heroRiskVal{color:#f87171}
+@keyframes hcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hcFull{display:inline-block;margin-top:12px;color:#93c5fd;font-weight:700;text-decoration:none}
+.hcFull:hover{color:#d4af37}
+@media(max-width:860px){.hcRow{grid-template-columns:1fr}#heroCheckBtn{width:100%}.heroResult{grid-template-columns:auto 1fr;gap:14px}.hcGaugeWrap{grid-column:1/-1;display:flex;align-items:center;gap:14px;justify-content:center}.hcGauge{width:76px;height:76px;margin:0}#heroWxIcon{font-size:2.6rem}.hcIconWrap{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.heroChecker,.heroChecker:before,#heroWxIcon,.heroRain i,#heroRiskVal{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -319,9 +362,29 @@ section{background-size:cover;background-position:center}
 <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#datasources">Data Sources</a><a href="#team">Team</a></div></div></nav>
 <header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1"><b>MEDIUM · 62%</b><small>Gilgit · 120 mm rain</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
 <div class="eyebrow">⚠ Landslide Risk Predictor · Pakistan Mountain Areas</div>
-<h1>Which slope will slide after heavy rain?</h1>
-<p>SlopeWatch predicts landslide risk — <b>Low, Medium or High</b> — for a specific location in Pakistan's mountain areas, using real NASA landslide records, SRTM terrain and rainfall data. Built from our A4 poster proposal, now a real working project.</p>
+<h1>SlopeWatch — Landslide Risk Predictor</h1>
+<p class="heroSub">Check today's weather and landslide risk in your area before you travel. Just select your area — SlopeWatch fetches live weather and recent rain itself, then tells you <b>Low, Medium or High</b> risk with the main reasons.</p>
 <div class="btns"><a class="btn" href="#predictor">Check landslide risk</a><a class="btn ghost" href="risk_map.html">Open interactive risk map</a></div>
+<div class="heroChecker" id="heroChecker">
+<h2>🌦️ Check Weather &amp; Landslide Risk — Right Here</h2>
+<p class="hcSub">Search or select your area. SlopeWatch itself fetches today's live weather, recent rain and terrain — you enter nothing else.</p>
+<div class="hcRow">
+<div><label for="heroAreaSearch">Search your area</label>
+<input id="heroAreaSearch" type="search" placeholder="Type area… e.g. Abbottabad" list="heroAreaList" autocomplete="off" oninput="heroFilterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();heroCheck();}">
+<datalist id="heroAreaList"></datalist></div>
+<div><label for="heroAreaSelect">Or select your area</label>
+<select id="heroAreaSelect" onchange="heroFillArea()"></select></div>
+<button type="button" id="heroCheckBtn" onclick="heroCheck()">Check Weather &amp; Landslide Risk</button>
+</div>
+<p id="heroHint" aria-live="polite">Live weather loads automatically for the selected area.</p>
+<div class="heroResult" id="heroResult" role="button" tabindex="0" title="Open full predictor" onclick="document.getElementById('predictor').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'){document.getElementById('predictor').scrollIntoView({behavior:'smooth'});}">
+<div class="hcIconWrap"><span id="heroWxIcon">🌦️</span><span class="heroRain" aria-hidden="true"><i style="left:18%"></i><i style="left:38%;animation-delay:.2s"></i><i style="left:58%;animation-delay:.45s"></i><i style="left:78%;animation-delay:.1s"></i></span></div>
+<div><div id="heroWxText">Loading live weather…</div><div id="heroWxSub">Weather, rain and risk will appear here.</div></div>
+<div class="hcGaugeWrap"><div class="hcGauge" id="heroGauge"><b id="heroGaugeVal">—</b></div><div id="heroRiskVal">CHECKING…</div></div>
+</div>
+<a class="hcFull" href="#predictor">See full details, terrain and safety advice ↓</a>
+</div>
+
 <div class="stats">
 <div class="stat"><b>142</b><small>real Pakistan landslide events (NASA catalog)</small></div>
 <div class="stat"><b>284</b><small>labelled dataset rows + SQLite database</small></div>
@@ -544,6 +607,7 @@ function findAreaBySearch(q){q=(q||'').trim().toLowerCase();if(!q)return null;
     else if(n.indexOf(q)>-1||r.indexOf(q)>-1)contains=contains||a;});
   return exact||starts||contains;}
 function selectSearchedArea(a){if(!a)return false;buildAreaOptions('');var sel=document.getElementById('areaSelect');
+  var hs2=document.getElementById('heroAreaSearch');if(hs2&&document.activeElement!==hs2)hs2.value='';
   if(sel)sel.value=AREAS.indexOf(a);setAreaFields(a);checkToday();return true;}
 function searchAreaNow(){var q=document.getElementById('areaSearch').value;var a=findAreaBySearch(q);
   if(a){selectSearchedArea(a);}else{document.getElementById('areaHint').textContent='Area not found — try Gilgit, Swat, Abbottabad, Murree or Skardu.';}}
@@ -576,7 +640,7 @@ function renderAutoPanel(a,w){
 }
 function setAreaFields(a){currentArea=a;document.getElementById('lat').value=a.lat;document.getElementById('lon').value=a.lon;
 document.getElementById('elev').value=a.elev;document.getElementById('slope').value=a.slope;
-document.getElementById('areaHint').textContent="Selected area: "+a.name+", "+a.region+" — live weather loads automatically.";renderAutoPanel(a,null);}
+document.getElementById('areaHint').textContent="Selected area: "+a.name+", "+a.region+" — live weather loads automatically.";renderAutoPanel(a,null);if(typeof syncHeroChecker==='function')syncHeroChecker(a,null,null);}
 function fillArea(){var sel=document.getElementById('areaSelect'),a=AREAS[+sel.value];if(!a)return;setAreaFields(a);checkToday();}
 buildAreaOptions('');
 (function(){var dl=document.getElementById('areaList');if(dl)dl.innerHTML=AREAS.map(function(a){return '<option value="'+a.name+'">';}).join('');})();
@@ -684,16 +748,23 @@ function applyWeather(a,w){
   document.getElementById('rain').value=w.rain3;
   var box=document.getElementById('weatherBox');if(box)box.innerHTML=weatherHtml(a,w);renderAutoPanel(a,w);
   runPredict();
-  updateWeatherBanner(a,w,predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope));
+  var hr=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
+  updateWeatherBanner(a,w,hr);
+  if(typeof syncHeroChecker==='function')syncHeroChecker(a,w,hr);
   var ar=document.getElementById('riskArea');
   if(ar)ar.textContent="📍 "+a.name+", "+a.region+" — live weather, rain last 3 days "+w.rain3+" mm";
 }
 function checkToday(){
-  var a=currentArea||AREAS[0],box=document.getElementById('weatherBox'),btn=document.getElementById('checkBtn');
+  var a=currentArea||AREAS[0],box=document.getElementById('weatherBox'),btn=document.getElementById('checkBtn'),hbtn=document.getElementById('heroCheckBtn');
   if(box)box.innerHTML="<span class=\"spin\"></span>Fetching live weather for "+a.name+"…";
-  if(btn)btn.disabled=true;
-  return fetchWeather(a).then(function(w){if(btn)btn.disabled=false;applyWeather(a,w);return w;})
-  .catch(function(){if(btn)btn.disabled=false;
+  if(btn)btn.disabled=true;if(hbtn)hbtn.disabled=true;
+  if(typeof syncHeroChecker==='function')syncHeroChecker(a,null,null);
+  return fetchWeather(a).then(function(w){if(btn)btn.disabled=false;if(hbtn)hbtn.disabled=false;applyWeather(a,w);return w;})
+  .catch(function(){if(btn)btn.disabled=false;if(hbtn)hbtn.disabled=false;
+    var htxt=document.getElementById('heroWxText'),hsub=document.getElementById('heroWxSub'),hrv=document.getElementById('heroRiskVal');
+    if(htxt)htxt.textContent="Live weather could not be loaded for "+a.name;
+    if(hsub)hsub.textContent="Check your internet and press Check again — SlopeWatch never invents weather.";
+    if(hrv)hrv.textContent="TRY AGAIN";
     if(box)box.innerHTML="<b>Live weather could not be loaded right now</b> for "+a.name+". Please check your internet and press the button again — or open <b>Advanced (optional)</b> below and enter the recent rain manually. SlopeWatch will never invent weather data.";
     var adv=document.getElementById('advancedBox');if(adv)adv.open=true;
     var prob=document.getElementById('riskProb');if(prob)prob.textContent="Waiting for live weather or manual rain";
@@ -718,6 +789,63 @@ function loadTodayDashboard(){
   }
   next(0);
 }
+/* ===== First-page direct checker (reuses fetchWeather / predictRisk / checkToday) ===== */
+var heroSearchTimer=null;
+function buildHeroAreaOptions(filter){var sel=document.getElementById('heroAreaSelect');if(!sel)return;
+  var keep=currentArea?AREAS.indexOf(currentArea):0;sel.innerHTML='';
+  AREAS.forEach(function(a,i){if(filter&&a.name.toLowerCase().indexOf(filter)===-1&&a.region.toLowerCase().indexOf(filter)===-1)return;
+    var o=document.createElement('option');o.value=i;o.textContent=a.name+" — "+a.region;sel.appendChild(o);});
+  if(sel.options.length){var found=false;for(var j=0;j<sel.options.length;j++){if(+sel.options[j].value===keep){sel.selectedIndex=j;found=true;break;}}if(!found)sel.selectedIndex=0;}}
+function syncHeroSelect(a){if(!a)return;buildHeroAreaOptions('');
+  var sel=document.getElementById('heroAreaSelect');if(sel)sel.value=AREAS.indexOf(a);
+  var dl=document.getElementById('heroAreaList');
+  if(dl&&!dl.innerHTML)dl.innerHTML=AREAS.map(function(x){return '<option value="'+x.name+'">';}).join('');}
+function syncHeroChecker(a,w,r){
+  var box=document.getElementById('heroResult');if(!box||!a)return;
+  var icon=document.getElementById('heroWxIcon'),txt=document.getElementById('heroWxText'),
+      sub=document.getElementById('heroWxSub'),gauge=document.getElementById('heroGauge'),
+      gv=document.getElementById('heroGaugeVal'),rv=document.getElementById('heroRiskVal'),
+      hint=document.getElementById('heroHint');
+  syncHeroSelect(a);
+  if(hint)hint.textContent="Selected area: "+a.name+", "+a.region+" — location, terrain and weather taken automatically.";
+  if(!w){box.className='heroResult';
+    if(txt)txt.textContent="Loading live weather for "+a.name+"…";
+    if(sub)sub.textContent="Fetching today's weather and recent rain…";
+    if(rv)rv.textContent="CHECKING…";if(gv)gv.textContent="—";
+    if(gauge)gauge.style.setProperty('--pct',0);return;}
+  r=r||predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
+  var pct=Math.round(r.p*100);
+  var rainy=/rain|drizzle|shower|thunderstorm/i.test(w.condition||"")||w.todayRain>0;
+  box.className='heroResult '+(r.label==='HIGH'?'high':(r.label==='MEDIUM'?'med':'low'))+(rainy?' rainy':'');
+  if(icon)icon.textContent=weatherIcon(w.condition);
+  if(txt)txt.textContent=a.name+": "+w.condition+(w.temp!=null?" · "+w.temp+"°C":"");
+  if(sub)sub.textContent="Rain last 3 days: "+w.rain3+" mm · Rain last 7 days: "+w.rain7+" mm · Rainy days: "+
+    (w.rainyDays7!=null?w.rainyDays7+" of last 7":"past-days unavailable (backup)")+
+    " · Rain expected today: "+w.todayRain+" mm · Updated "+w.updated;
+  if(gauge)gauge.style.setProperty('--pct',pct);
+  if(gv)gv.textContent=pct+"%";
+  if(rv)rv.textContent=r.label+" RISK · "+pct+"%";}
+function heroFilterAreas(){var q=document.getElementById('heroAreaSearch').value.trim().toLowerCase();
+  buildHeroAreaOptions(q);
+  if(q.length>=4){var a=findAreaBySearch(q);if(a&&a!==currentArea){clearTimeout(heroSearchTimer);
+    heroSearchTimer=setTimeout(function(){selectSearchedArea(a);},550);}}}
+function heroFillArea(){var sel=document.getElementById('heroAreaSelect'),a=AREAS[+sel.value];if(!a)return;
+  var hs=document.getElementById('heroAreaSearch');if(hs)hs.value='';
+  var ms=document.getElementById('areaSearch');if(ms)ms.value='';
+  buildAreaOptions('');var main=document.getElementById('areaSelect');if(main)main.value=AREAS.indexOf(a);
+  setAreaFields(a);checkToday();}
+function heroCheck(){
+  var q=document.getElementById('heroAreaSearch').value.trim();
+  if(q){var a=findAreaBySearch(q);
+    if(a){selectSearchedArea(a);return;}
+    var hint=document.getElementById('heroHint');
+    if(hint)hint.textContent='Area not found — try Gilgit, Swat, Abbottabad, Murree or Skardu.';
+    return;}
+  var sel=document.getElementById('heroAreaSelect'),b=AREAS[+sel.value];
+  if(b&&b!==currentArea){heroFillArea();return;}
+  checkToday();}
+
+buildHeroAreaOptions('');syncHeroSelect(AREAS[0]);
 setAreaFields(AREAS[0]);checkToday();loadTodayDashboard();
 function selectTodayArea(idx){var a=AREAS[idx];if(!a)return;buildAreaOptions('');var s=document.getElementById('areaSearch');if(s)s.value='';
   var sel=document.getElementById('areaSelect');if(sel)sel.value=idx;setAreaFields(a);
