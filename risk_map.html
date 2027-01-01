@@ -260,6 +260,48 @@
     
             <div class="folium-map" id="map_02cc83bde5ba42b2f3ac7ff54e70e169" ></div>
         
+
+<style id="slopewatch-pulse">
+.leaflet-interactive{animation:swMarkerPulse 2.2s ease-in-out infinite}
+@keyframes swMarkerPulse{0%,100%{opacity:.82}50%{opacity:1}}
+.swLegend{position:fixed;left:14px;bottom:26px;z-index:1000;background:rgba(4,20,34,.92);color:#eef7f2;border:1px solid rgba(52,211,153,.65);border-radius:18px;padding:14px 18px;font-family:system-ui,sans-serif;box-shadow:0 20px 46px rgba(0,0,0,.45);backdrop-filter:blur(8px);max-width:min(340px,86vw)}
+.swLegend b{font-size:1rem}.swLegend div{margin-top:7px;font-size:.9rem}
+.swDot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px;animation:swDotPulse 1.6s ease-in-out infinite}
+.swDot.red{background:#e74c3c;box-shadow:0 0 0 0 rgba(231,76,60,.65)}
+.swDot.blue{background:#2e86c1;box-shadow:0 0 0 0 rgba(46,134,193,.55);animation-delay:.5s}
+@keyframes swDotPulse{0%{box-shadow:0 0 0 0 rgba(231,76,60,.55)}70%{box-shadow:0 0 0 11px rgba(231,76,60,0)}100%{box-shadow:0 0 0 0 rgba(231,76,60,0)}}
+.swTitle{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;background:linear-gradient(120deg,rgba(6,44,54,.94),rgba(8,32,56,.94));color:#fff;border:1px solid rgba(245,196,81,.7);border-radius:999px;padding:10px 22px;font-family:system-ui,sans-serif;font-weight:800;box-shadow:0 18px 42px rgba(0,0,0,.45);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.swTitle{font-size:.85rem;padding:8px 14px}.swLegend{bottom:14px;padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){.leaflet-interactive,.swDot{animation:none!important}}
+</style>
+<div class="swTitle">🗺️ SlopeWatch — Real NASA Landslide Locations, Pakistan</div>
+<div class="swLegend"><b>Map Legend</b>
+<div><span class="swDot red"></span>Real recorded landslide (142 NASA events)</div>
+<div><span class="swDot blue"></span>Sampled comparison point (142)</div>
+<div>Click any pulsing point to see area, date &amp; model risk.</div></div>
+<script>
+(function(){
+  function pulse(){
+    var map=null;
+    Object.keys(window).forEach(function(k){if(k.indexOf('map_')===0&&window[k]&&window[k].eachLayer)map=window[k];});
+    if(!map)return;
+    var markers=[];
+    map.eachLayer(function(l){if(l&&l.setRadius&&l.options&&l.options.color)markers.push(l);});
+    var t0=Date.now();
+    (function frame(){
+      var t=(Date.now()-t0)/1000;
+      markers.forEach(function(m,i){
+        var red=(m.options.color||'').toLowerCase().indexOf('c0392b')>-1;
+        var base=red?6:4.5, amp=red?2.4:1.2;
+        m.setRadius(base+Math.sin(t*2.6+i*0.35)*amp);
+      });
+      requestAnimationFrame(frame);
+    })();
+  }
+  if(document.readyState==='complete')setTimeout(pulse,350);
+  else window.addEventListener('load',function(){setTimeout(pulse,350);});
+})();
+</script>
 </body>
 <script>
     
