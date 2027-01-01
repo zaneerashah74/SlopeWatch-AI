@@ -276,13 +276,49 @@ footer{background:#010208;color:#aebbd6}
 .avatar{background:linear-gradient(140deg,#2563eb,#1e40af)}.role,.who{color:#93c5fd}
 ::selection{background:#2563eb;color:#fff}
 @media(max-width:860px){nav .links{background:rgba(2,4,10,.98)}nav .links a:hover{background:rgba(37,99,235,.18)}}
+
+/* ===== People-facing visual refresh: sharp hero, slope scene, navy maps, section photo backgrounds ===== */
+.hero{background:radial-gradient(900px 500px at 85% 15%,rgba(37,99,235,.22),transparent 60%),linear-gradient(100deg,rgba(2,4,10,.88) 28%,rgba(3,7,20,.38) 62%,rgba(2,4,10,.18)),url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=88') center/cover}
+.eyebrow{display:inline-block;padding:9px 16px;border:1px solid rgba(212,175,55,.65);border-radius:999px;background:rgba(2,4,10,.55);color:#f5d67b;backdrop-filter:blur(8px)}
+/* landslide slope scene replacing plain trees/mountains decor */
+.slopeScene{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:0;pointer-events:none;overflow:hidden}
+.slopeHill{position:absolute;left:-6%;bottom:-70px;width:72%;height:230px;background:linear-gradient(160deg,#12315e,#050b1d 72%);clip-path:polygon(0 100%,0 62%,38% 18%,62% 42%,100% 100%);opacity:.92}
+.slopeRoad{position:absolute;left:-4%;bottom:18px;width:78%;height:26px;background:linear-gradient(90deg,#0b1226,#1e3a8a,#0b1226);transform:rotate(-4deg);border-top:3px dashed rgba(245,214,123,.85);box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.slopeSign{position:absolute;left:6%;bottom:64px;width:74px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f5d67b,#d4af37);color:#111827;font-size:1.7rem;font-weight:900;line-height:.95;border:4px solid #111827;border-radius:14px;transform:rotate(-5deg);box-shadow:0 20px 42px rgba(0,0,0,.6);animation:signSway 5s ease-in-out infinite}
+.slopeSign small{font-size:.52rem;letter-spacing:.08em;text-align:center}
+@keyframes signSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-1deg) translateY(-4px)}}
+.slopeRocks i{position:absolute;border-radius:38% 62% 55% 45%;background:linear-gradient(145deg,#64748b,#1e293b);box-shadow:0 12px 24px rgba(0,0,0,.55);animation:rockFloat 6s ease-in-out infinite}
+.slopeRocks i:nth-child(1){left:24%;bottom:52px;width:34px;height:26px}
+.slopeRocks i:nth-child(2){left:31%;bottom:34px;width:22px;height:18px;animation-delay:1.2s}
+.slopeRocks i:nth-child(3){left:18%;bottom:30px;width:18px;height:15px;animation-delay:2s}
+@keyframes rockFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(5deg)}}
+/* blurred real mountain photo backgrounds per section, dark overlay keeps text readable */
+section{background-size:cover;background-position:center}
+#problem{background-image:linear-gradient(rgba(2,4,10,.93),rgba(3,7,20,.90)),url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1600&q=70')}
+#solution{background-image:linear-gradient(rgba(2,4,10,.92),rgba(5,11,29,.90)),url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=70')}
+#predictor{background-image:linear-gradient(rgba(2,4,10,.94),rgba(3,7,20,.92)),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=70')}
+#today{background-image:linear-gradient(rgba(2,4,10,.93),rgba(5,11,29,.90)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=70')}
+#results{background-image:linear-gradient(rgba(2,4,10,.94),rgba(3,7,20,.92)),url('https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1600&q=70')}
+#map{background-image:linear-gradient(rgba(2,4,10,.94),rgba(5,11,29,.92)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=70')}
+#areas{background-image:linear-gradient(rgba(2,4,10,.93),rgba(3,7,20,.91)),url('https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&w=1600&q=70')}
+#datasources{background-image:linear-gradient(rgba(2,4,10,.94),rgba(5,11,29,.92)),url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=70')}
+#team{background-image:linear-gradient(rgba(2,4,10,.94),rgba(3,7,20,.92)),url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1600&q=70')}
+/* clean big map title, navy duotone maps, animated 3D frames */
+.mapBigTitle{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0 28px}
+.mapimg,.mapFrame{transform-style:preserve-3d;transition:transform .55s ease,box-shadow .55s ease}
+.mapimg:hover,.mapFrame:hover{transform:perspective(1100px) rotateX(2deg) rotateY(-2deg) translateY(-6px);box-shadow:0 42px 90px rgba(0,0,0,.68),0 0 44px rgba(37,99,235,.28)}
+.mapimg img{filter:hue-rotate(168deg) saturate(.72) brightness(.82) contrast(1.08)}
+.slopePhoto{filter:saturate(.85) hue-rotate(12deg) brightness(.88);border:1px solid rgba(96,165,250,.45);box-shadow:0 24px 52px rgba(0,0,0,.5);transition:transform .7s ease}
+.slopePhoto:hover{transform:perspective(900px) rotateX(3deg) scale(1.02)}
+@media(max-width:860px){.slopeScene{height:130px}.slopeSign{width:58px;height:58px;bottom:44px;font-size:1.3rem}.slopeHill{width:100%}}
+@media(prefers-reduced-motion:reduce){.slopeSign,.slopeRocks i{animation:none!important}.mapimg:hover,.mapFrame:hover{transform:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
 <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#datasources">Data Sources</a><a href="#team">Team</a></div></div></nav>
-<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1"><b>MEDIUM · 62%</b><small>Gilgit · 120 mm rain</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="mtnLayer<div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
-<div class="eyebrow">AI Lab Course Project · Python + Machine Learning</div>
+<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1"><b>MEDIUM · 62%</b><small>Gilgit · 120 mm rain</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
+<div class="eyebrow">⚠ Landslide Risk Predictor · Pakistan Mountain Areas</div>
 <h1>Which slope will slide after heavy rain?</h1>
 <p>SlopeWatch predicts landslide risk — <b>Low, Medium or High</b> — for a specific location in Pakistan's mountain areas, using real NASA landslide records, SRTM terrain and rainfall data. Built from our A4 poster proposal, now a real working project.</p>
 <div class="btns"><a class="btn" href="#predictor">Check landslide risk</a><a class="btn ghost" href="risk_map.html">Open interactive risk map</a></div>
@@ -306,8 +342,8 @@ footer{background:#010208;color:#aebbd6}
 <p>How might we warn mountain road users which slopes are most likely to slide after heavy rain, <b>before it happens?</b></p></div>
 </div></section>
 <section id="solution"><div class="wrap reveal">
-<div class="kicker">3 · Proposed Solution + AI Approach</div><h2>A Python tool that predicts risk with reasons</h2>
-<p class="lead">It takes a location and recent rainfall and predicts landslide risk (Low / Medium / High) with the top reasons — and beats a simple rain-rule baseline on ROC-AUC.</p>
+<div class="kicker">3 · How SlopeWatch Helps You</div><h2>Know your area's landslide risk before you travel</h2>
+<p class="lead">Select your area and SlopeWatch checks the terrain and recent rain for you, then tells you the landslide risk — Low, Medium or High — with the main reasons in simple words.</p>
 <div class="grid g3">
 <div class="card"><h3>Technique</h3><p>Random forest, then <b>gradient boosting</b> (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, latitude, longitude.</p></div>
 <div class="card"><h3>Real data</h3><p><b>NASA Global Landslide Catalog</b> — 142 Pakistan events (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). <b>SRTM</b> elevation/slope. Rainfall: CHIRPS alternative <b>NASA POWER</b> (named honestly in datasheet).</p></div>
@@ -375,16 +411,15 @@ footer{background:#010208;color:#aebbd6}
 <li>Interactive risk map (folium)</li><li>Feature-importance chart</li><li>AI chatbot assistant (bottom-right)</li></ul></div>
 </div></div></section>
 <section class="alt" id="map"><div class="wrap reveal">
-<div class="kicker">Interactive Risk Map</div><h2>Pakistan's mountain areas</h2>
-<p class="lead">Every point on the folium map is a <b>real landslide location</b> from the NASA catalog in Pakistan — coloured by risk. Real events concentrate in Khyber Pakhtunkhwa, Gilgit-Baltistan and Azad Kashmir. Open the map and click a point to see where it happened.</p>
+<div class="kicker">Interactive Risk Map</div><h2 class="mapBigTitle">Where landslides have happened</h2>
 <div class="grid g2">
 <div class="mapimg"><img loading="lazy" src="assets/pakistan-map.webp" alt="Map of Pakistan showing mountain regions"></div>
 <div class="card"><h3>Explore the data</h3><p>142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
 <p style="margin-top:12px"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
 <div class="btns"><a class="btn" href="risk_map.html">Open folium risk map</a></div>
-<img loading="lazy" style="border-radius:14px;margin-top:20px" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80" alt="Snowy mountain peak above clouds"></div>
+<img style="border-radius:14px;margin-top:20px" class="slopePhoto" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=85" alt="Steep green mountain slope above a valley" loading="lazy"></div>
 </div></div>
-<div class="mapFrame"><div class="mapFrameHead"><b>🗺️ Live Interactive Risk Map — real NASA landslide locations</b><span>Red points = 142 real recorded landslides · Blue points = sampled comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
+<div class="mapFrame"><div class="mapFrameHead"><b>🗺️ Live Risk Map</b><span>Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
 <div class="btns"><a class="btn" href="risk_map.html" target="_blank" rel="noopener">Open full-screen risk map ↗</a></div>
 </div></section>
 <section id="areas"><div class="wrap reveal">
