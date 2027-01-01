@@ -44,7 +44,7 @@ label{font-weight:700;font-size:.92rem;display:block;margin:14px 0 6px}
 input,select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;background:#07141d;color:#e8f3f1}
 .result{border-radius:var(--r);padding:30px;color:#fff;background:linear-gradient(140deg,#083344,#0e7c86);min-height:340px}
 .risk{font-family:Fraunces,serif;font-size:3rem;line-height:1}.prob{font-size:1.2rem;opacity:.92}
-.bar{height:14px;background:rgba(255,255,255,.25);border-radius:999px;margin:20px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444);transition:width .8s}
+.bar{height:14px;background:rgba(255,255,255,.25);border-radius:999px;margin:20px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#fbbf24,#ef4444);transition:width .8s}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:.85rem}
 .note{font-size:.88rem;color:var(--mut);margin-top:14px}.result .note{color:#cfe6e2}
 .mapimg{border-radius:var(--r);overflow:hidden;box-shadow:0 20px 44px rgba(11,29,38,.16)}
@@ -79,7 +79,7 @@ html,body{overflow-x:hidden;max-width:100%}body{background:radial-gradient(900px
 #menuBtn{display:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;width:46px;height:42px;font-size:1.25rem;cursor:pointer;flex:none}
 .tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;margin-top:20px;border:1px solid var(--line)}.tableWrap table{margin-top:0;min-width:560px}
 .result{box-shadow:0 26px 56px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);transition:background .5s}
-.result.low{background:linear-gradient(140deg,#064e3b,#059669)}.result.med{background:linear-gradient(140deg,#78350f,#d97706)}.result.high{background:linear-gradient(140deg,#7f1d1d,#dc2626)}
+.result.low{background:linear-gradient(140deg,#050b1d,#1d4ed8)}.result.med{background:linear-gradient(140deg,#78350f,#d97706)}.result.high{background:linear-gradient(140deg,#7f1d1d,#dc2626)}
 .risk{font-size:clamp(2.4rem,7vw,3.4rem);letter-spacing:.02em}.prob{overflow-wrap:anywhere}
 input,select{min-height:50px}input:focus,select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(45,212,191,.25)}
 .mapimg img,.card img{width:100%;height:auto;border-radius:14px}
@@ -133,7 +133,7 @@ footer{border-top:1px solid var(--line)}
 .tilt:hover .shine{opacity:1}.stat,.card,.result{position:relative}
 .gaugeWrap{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
 .gauge{position:relative;width:150px;height:82px;flex:none;overflow:hidden}
-.gaugeArc{position:absolute;inset:0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#34d399 0deg 60deg,#fbbf24 60deg 120deg,#ef4444 120deg 180deg,transparent 180deg);-webkit-mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%);mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%)}
+.gaugeArc{position:absolute;inset:0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#2563eb 0deg 60deg,#fbbf24 60deg 120deg,#ef4444 120deg 180deg,transparent 180deg);-webkit-mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%);mask:radial-gradient(circle at 50% 100%,transparent 58%,#000 59%)}
 .gaugeNeedle{position:absolute;left:calc(50% - 2px);bottom:0;width:4px;height:66px;border-radius:4px;background:#fff;transform-origin:50% 100%;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.22,1.4,.36,1);box-shadow:0 0 10px rgba(0,0,0,.5)}
 .gaugeHub{position:absolute;left:calc(50% - 9px);bottom:-2px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #083344}
 .gaugeLab{font-size:.85rem;color:#cfe6e2}.gaugeLab b{color:#fff;font-size:1.05rem}
@@ -171,7 +171,7 @@ details.advanced{margin-top:18px;border:1px dashed var(--line);border-radius:14p
 .autoGrid div:hover{transform:translateY(-3px) rotateX(4deg);border-color:rgba(45,212,191,.55)}
 .autoGrid small{display:block;opacity:.74;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
 .autoGrid b{color:#a5f3fc;font-size:1rem;word-break:break-word}
-.terrainBar{height:10px;border-radius:999px;background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444);margin:12px 0 5px;position:relative;box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+.terrainBar{height:10px;border-radius:999px;background:linear-gradient(90deg,#2563eb,#fbbf24,#ef4444);margin:12px 0 5px;position:relative;box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
 .terrainBar i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #083344;transform:translate(-50%,-50%);transition:left 1s cubic-bezier(.22,1.4,.36,1);box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .weatherBox{position:relative;overflow:hidden;box-shadow:0 20px 46px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
 .rainFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -187,7 +187,7 @@ details.advanced{margin-top:18px;border:1px dashed var(--line);border-radius:14p
 @media(prefers-reduced-motion:reduce){.particles i,.rainFx i,.rainFx:before{animation:none!important}.rainFx{display:none}}
 
 /* ===== Premium unique theme v2: midnight navy + emerald + gold, real Earth globe ===== */
-:root{--ink:#eef7f2;--teal:#34d399;--teal2:#10b981;--amber:#f5c451;--bg:#04101e;--card:#0a1f33;--mut:#b7cdd6;--line:rgba(52,211,153,.28);--r:24px}
+:root{--ink:#eef7f2;--teal:#2563eb;--teal2:#1e40af;--amber:#f5c451;--bg:#04101e;--card:#0a1f33;--mut:#b7cdd6;--line:rgba(52,211,153,.28);--r:24px}
 body{background:radial-gradient(1000px 560px at 88% -6%,rgba(16,185,129,.22),transparent 60%),radial-gradient(820px 500px at -12% 34%,rgba(245,196,81,.10),transparent 58%),radial-gradient(760px 520px at 55% 110%,rgba(14,116,233,.14),transparent 60%),#04101e}
 .alt{background:linear-gradient(180deg,rgba(6,24,42,.72),rgba(4,16,30,.35))}
 section{position:relative}section:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.65),rgba(245,196,81,.65),transparent)}
@@ -195,8 +195,8 @@ section{position:relative}section:before{content:"";position:absolute;top:0;left
 .card,.stat{border:1px solid transparent;background:linear-gradient(160deg,rgba(13,42,66,.92),rgba(7,26,43,.88)) padding-box,linear-gradient(120deg,rgba(52,211,153,.75),rgba(245,196,81,.55),rgba(56,189,248,.65),rgba(52,211,153,.75)) border-box;background-size:auto,260% 260%;animation:borderFlow 9s ease infinite;backdrop-filter:blur(10px)}
 @keyframes borderFlow{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
 .card:hover{transform:translateY(-6px)}
-.btn{background:linear-gradient(120deg,#34d399,#10b981 55%,#0ea5a4);color:#03251c;border-radius:999px;box-shadow:0 16px 36px rgba(16,185,129,.35)}
-.kicker{color:#5eead4}.logo span{color:#34d399}
+.btn{background:linear-gradient(120deg,#2563eb,#1e40af 55%,#2563eb);color:#03251c;border-radius:999px;box-shadow:0 16px 36px rgba(16,185,129,.35)}
+.kicker{color:#5eead4}.logo span{color:#2563eb}
 input,select{border-radius:16px}
 /* real Earth globe */
 .heroScene{width:380px;height:380px;top:13%;right:3%}
@@ -213,7 +213,7 @@ input,select{border-radius:16px}
 .floatCard{border-radius:20px;border-color:rgba(94,234,212,.55);background:rgba(5,28,42,.82)}
 /* big weather banner */
 .weatherBanner{position:relative;z-index:2;padding:26px 0 6px;background:transparent}
-.wbInner{display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:28px;border:1px solid transparent;background:linear-gradient(120deg,rgba(6,44,54,.94),rgba(8,32,56,.92)) padding-box,linear-gradient(110deg,#34d399,#f5c451,#38bdf8,#34d399) border-box;background-size:auto,280% 280%;animation:borderFlow 8s ease infinite;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.wbInner{display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:28px;border:1px solid transparent;background:linear-gradient(120deg,rgba(6,44,54,.94),rgba(8,32,56,.92)) padding-box,linear-gradient(110deg,#2563eb,#f5c451,#38bdf8,#2563eb) border-box;background-size:auto,280% 280%;animation:borderFlow 8s ease infinite;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .wbIcon{font-size:4.2rem;line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));animation:cloudDrift 5s ease-in-out infinite}
 .wbMain{flex:1;min-width:0}.wbTitle{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#5eead4;font-size:.85rem}
 .wbBig{font-family:Fraunces,serif;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;color:#fff;margin:4px 0}
@@ -225,7 +225,7 @@ input,select{border-radius:16px}
 .weatherBox{font-size:1.05rem;padding:22px;border:1px solid rgba(94,234,212,.5);background:linear-gradient(140deg,rgba(6,60,66,.55),rgba(8,32,56,.65))}
 .weatherBigLine{font-size:1.45rem;font-weight:800;color:#fff;margin:4px 0 10px}
 /* animated map frames */
-.mapimg,.mapFrame{border-radius:28px;padding:3px;background:linear-gradient(120deg,#34d399,#f5c451,#38bdf8,#34d399);background-size:280% 280%;animation:borderFlow 8s ease infinite;box-shadow:0 32px 76px rgba(0,0,0,.52);overflow:hidden}
+.mapimg,.mapFrame{border-radius:28px;padding:3px;background:linear-gradient(120deg,#2563eb,#f5c451,#38bdf8,#2563eb);background-size:280% 280%;animation:borderFlow 8s ease infinite;box-shadow:0 32px 76px rgba(0,0,0,.52);overflow:hidden}
 .mapimg img{border-radius:25px;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.mapimg:hover img{transform:scale(1.045)}
 .mapFrame{margin-top:28px}.mapFrameHead{background:rgba(4,20,34,.94);border-radius:25px 25px 0 0;padding:18px 22px;display:flex;flex-direction:column;gap:3px}
 .mapFrameHead b{font-size:1.18rem;color:#fff}.mapFrameHead span{color:#b7cdd6}
@@ -344,11 +344,11 @@ section{background-size:cover;background-position:center}
 .hcGauge{--pct:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative;background:conic-gradient(#2563eb calc(var(--pct)*1%),rgba(96,165,250,.16) 0)}
 .hcGauge:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#050b1d}
 .hcGauge b{position:relative;font-size:1.25rem;color:#fff}
-.heroResult.low .hcGauge{background:conic-gradient(#34d399 calc(var(--pct)*1%),rgba(52,211,153,.15) 0)}
+.heroResult.low .hcGauge{background:conic-gradient(#2563eb calc(var(--pct)*1%),rgba(52,211,153,.15) 0)}
 .heroResult.med .hcGauge{background:conic-gradient(#fbbf24 calc(var(--pct)*1%),rgba(251,191,36,.15) 0)}
 .heroResult.high .hcGauge{background:conic-gradient(#f87171 calc(var(--pct)*1%),rgba(248,113,113,.15) 0)}
 #heroRiskVal{font-weight:800;letter-spacing:.06em;margin-top:8px;color:#fff;animation:hcPulse 2s ease-in-out infinite}
-.heroResult.low #heroRiskVal{color:#34d399}.heroResult.med #heroRiskVal{color:#fbbf24}.heroResult.high #heroRiskVal{color:#f87171}
+.heroResult.low #heroRiskVal{color:#2563eb}.heroResult.med #heroRiskVal{color:#fbbf24}.heroResult.high #heroRiskVal{color:#f87171}
 @keyframes hcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .hcFull{display:inline-block;margin-top:12px;color:#93c5fd;font-weight:700;text-decoration:none}
 .hcFull:hover{color:#d4af37}
@@ -449,6 +449,12 @@ nav{position:fixed;z-index:50}
 body{background:linear-gradient(180deg,#02040a,#050b1d 45%,#02040a)!important}
 body:before{display:none!important}
 .hero,section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#datasources,#team,footer{background:radial-gradient(900px 500px at 85% 0%,rgba(37,99,235,.16),transparent 60%),radial-gradient(700px 420px at 5% 100%,rgba(30,64,175,.12),transparent 60%),linear-gradient(180deg,#02040a,#050b1d 55%,#02040a)!important;background-image:radial-gradient(900px 500px at 85% 0%,rgba(37,99,235,.16),transparent 60%),radial-gradient(700px 420px at 5% 100%,rgba(30,64,175,.12),transparent 60%),linear-gradient(180deg,#02040a,#050b1d 55%,#02040a)!important}
+</style>
+
+<style>
+/* Zaneera: green risk card -> dark navy black slight transparent */
+.result,.result.low,.result.med,.result.high,#result,.riskCard,.predictorResult{background:linear-gradient(160deg,rgba(5,11,29,.88),rgba(2,4,10,.92))!important;border:1px solid rgba(96,165,250,.45)!important;color:#eef4ff!important;backdrop-filter:blur(8px)}
+.result.low{box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(37,99,235,.25)!important}
 </style>
 </head>
 <body>
