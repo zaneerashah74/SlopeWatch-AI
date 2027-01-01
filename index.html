@@ -483,15 +483,15 @@ body:before{display:none!important}
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
-<button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#datasources">Data Sources</a><a href="#team">Team</a></div></div></nav>
-<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1" id="floatRisk"><b>Search your area</b><small>weather &amp; risk will appear here</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
-<div class="eyebrow">⚠ Landslide Risk Predictor · Pakistan Mountain Areas</div>
-<h1>SlopeWatch — Landslide Risk Predictor</h1>
+<button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor" id="navPredictor">Risk Predictor</a><a href="#results">Results</a><a href="#map" id="navMap">Map</a><a href="#areas" id="navAreas">High-Risk Areas</a><a href="#datasources">Data Sources</a><a href="#team">Team</a></div></div></nav>
+<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1" id="floatRisk"><b>Search your area</b><small>weather &amp; risk will appear here</small></div><div class="floatCard fc2" id="floatEvents"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3" id="floatArea"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
+<div class="eyebrow" id="heroEyebrow">⚠ Landslide Risk Predictor · Pakistan Mountain Areas</div>
+<h1 id="heroTitle">SlopeWatch — Landslide Risk Predictor</h1>
 <p class="heroSub" id="heroSub">Check today's weather and landslide risk in your area before you travel. Just select your area — SlopeWatch fetches live weather and recent rain itself, then tells you <b>Low, Medium or High</b> risk with the main reasons.</p>
-<div class="btns"><a class="btn" href="#predictor">Check landslide risk</a><a class="btn ghost" href="risk_map.html">Open interactive risk map</a></div>
+<div class="btns"><a class="btn" href="#predictor" id="heroMainBtn">Check landslide risk</a><a class="btn ghost" href="risk_map.html">Open interactive risk map</a></div>
 <div class="heroChecker" id="heroChecker">
-<h2>🌦️ Check Weather &amp; Landslide Risk — Right Here</h2>
-<p class="hcSub">Search or select your area. SlopeWatch itself fetches today's live weather, recent rain and terrain — you enter nothing else.</p>
+<h2 id="heroCheckerTitle">🌦️ Check Weather &amp; Landslide Risk — Right Here</h2>
+<p class="hcSub" id="heroCheckerSub">Search or select your area. SlopeWatch itself fetches today's live weather, recent rain and terrain — you enter nothing else.</p>
 <div class="hcRow">
 <div><label for="heroAreaSearch">Search your area</label>
 <input id="heroAreaSearch" type="search" placeholder="Search your area" list="heroAreaList" autocomplete="off" oninput="heroFilterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();heroCheck();}">
@@ -506,52 +506,52 @@ body:before{display:none!important}
 <div><div id="heroWxText">Search your area</div><div id="heroWxSub">Search your area to see weather and landslide risk.</div></div>
 <div class="hcGaugeWrap"><div class="hcGauge" id="heroGauge"><b id="heroGaugeVal">—</b></div><div id="heroRiskVal">SEARCH AREA</div></div>
 </div>
-<a class="hcFull" href="#predictor">See full details, terrain and safety advice ↓</a> · <a class="hcFull" href="#hourlyForecast">🕐 Next 24 hours: weather &amp; risk every hour ↓</a>
+<a class="hcFull" id="heroFullLink" href="#predictor">See full details, terrain and safety advice ↓</a> · <a class="hcFull" id="heroHourlyLink" href="#hourlyForecast">🕐 Next 24 hours: weather &amp; risk every hour ↓</a>
 </div>
 
 <div class="stats">
-<div class="stat"><b>142</b><small>real Pakistan landslide events (NASA catalog)</small></div>
-<div class="stat"><b>284</b><small>labelled dataset rows + SQLite database</small></div>
-<div class="stat"><b>0.682</b><small>Random Forest ROC-AUC (unseen regions)</small></div>
-<div class="stat"><b>3</b><small>models compared vs rain-rule baseline</small></div>
+<div class="stat"><b id="statEventsVal">142</b><small id="statEventsLab">real Pakistan landslide events (NASA catalog)</small></div>
+<div class="stat"><b id="statRowsVal">284</b><small id="statRowsLab">labelled dataset rows + SQLite database</small></div>
+<div class="stat"><b id="statAucVal">0.682</b><small id="statAucLab">Random Forest ROC-AUC (unseen regions)</small></div>
+<div class="stat"><b id="statRiskVal">3</b><small id="statRiskLab">models compared vs rain-rule baseline</small></div>
 </div></div></header>
 <div class="weatherBanner" id="weatherBanner" aria-live="polite"><div class="wrap"><div class="wbInner"><div class="wbIcon" id="wbIcon">🌦️</div><div class="wbMain"><div class="wbTitle" id="wbTitle">Today's Weather</div><div class="wbBig" id="wbBig">Search your area</div><div class="wbSub" id="wbSub">Search your area to see weather and landslide risk.</div></div><div class="wbRisk" id="wbRisk"><small>Today's landslide risk</small><b id="wbRiskVal">—</b></div></div></div></div>
 
 <section id="problem"><div class="wrap reveal">
-<div class="kicker">1 · The Problem</div><h2>No warning for a specific slope</h2>
-<p class="lead">Mountain road users and hill villages get no warning for a specific slope. Forecasts only say “heavy rain”.</p>
+<div class="kicker" id="problemKicker">1 · The Problem</div><h2 id="problemTitle">No warning for a specific slope</h2>
+<p class="lead" id="problemLead">Mountain road users and hill villages get no warning for a specific slope. Forecasts only say “heavy rain”.</p>
 <div class="grid g3">
-<div class="card"><h3>⚠ No early warning</h3><p>Mountain slopes can become risky after heavy rain, but travellers often get no warning before they start their journey.</p></div>
-<div class="card"><h3>🌧 Rain makes slopes weak</h3><p>Steep slopes, loose soil and several days of rain together increase the chance of a landslide.</p></div>
-<div class="card"><h3>📍 Risk by area</h3><p>SlopeWatch lets anyone select an area and check today's weather, recent rain and landslide risk in simple words.</p></div>
+<div class="card"><h3 id="probCard1Title">⚠ No early warning</h3><p id="probCard1Text">Mountain slopes can become risky after heavy rain, but travellers often get no warning before they start their journey.</p></div>
+<div class="card"><h3 id="probCard2Title">🌧 Rain makes slopes weak</h3><p id="probCard2Text">Steep slopes, loose soil and several days of rain together increase the chance of a landslide.</p></div>
+<div class="card"><h3 id="probCard3Title">📍 Risk by area</h3><p id="probCard3Text">SlopeWatch lets anyone select an area and check today's weather, recent rain and landslide risk in simple words.</p></div>
 </div>
 <div class="hmw" style="margin-top:34px"><div class="kicker" style="color:#93c5fd">2 · How Might We…?</div>
-<p>How might we warn mountain road users which slopes are most likely to slide after heavy rain, <b>before it happens?</b></p></div>
+<p id="hmwText">How might we warn mountain road users which slopes are most likely to slide after heavy rain, <b>before it happens?</b></p></div>
 </div></section>
 <section id="solution"><div class="wrap reveal">
-<div class="kicker">3 · How SlopeWatch Helps You</div><h2>Know your area's landslide risk before you travel</h2>
-<p class="lead">Select your area and SlopeWatch checks the terrain and recent rain for you, then tells you the landslide risk — Low, Medium or High — with the main reasons in simple words.</p>
+<div class="kicker" id="solutionKicker">3 · How SlopeWatch Helps You</div><h2 id="solutionTitle">Know your area's landslide risk before you travel</h2>
+<p class="lead" id="solutionLead">Select your area and SlopeWatch checks the terrain and recent rain for you, then tells you the landslide risk — Low, Medium or High — with the main reasons in simple words.</p>
 <div class="grid g3">
-<div class="card"><h3>Technique</h3><p>Random forest, then <b>gradient boosting</b> (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, latitude, longitude.</p></div>
-<div class="card"><h3>Real data</h3><p><b>NASA Global Landslide Catalog</b> — 142 Pakistan events (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). <b>SRTM</b> elevation/slope. Rainfall: CHIRPS alternative <b>NASA POWER</b> (named honestly in datasheet).</p></div>
-<div class="card"><h3>Honest evaluation</h3><p>ROC-AUC, recall and F1 on a <b>spatial split</b> — Gilgit-Baltistan + Azad Kashmir held out as unseen regions. Baseline: warn if 3-day rain passes a limit.</p></div>
+<div class="card"><h3 id="solCard1Title">Technique</h3><p id="solCard1Text">Random forest, then <b>gradient boosting</b> (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, latitude, longitude.</p></div>
+<div class="card"><h3 id="solCard2Title">Real data</h3><p id="solCard2Text"><b>NASA Global Landslide Catalog</b> — 142 Pakistan events (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). <b>SRTM</b> elevation/slope. Rainfall: CHIRPS alternative <b>NASA POWER</b> (named honestly in datasheet).</p></div>
+<div class="card"><h3 id="solCard3Title">Honest evaluation</h3><p id="solCard3Text">ROC-AUC, recall and F1 on a <b>spatial split</b> — Gilgit-Baltistan + Azad Kashmir held out as unseen regions. Baseline: warn if 3-day rain passes a limit.</p></div>
 </div>
 <div class="flow">
-<div class="card"><h3>INPUT</h3><p>lat, lon, rain<br><small>Sample: 35.90, 74.30, rain3d 120 mm</small></p></div><div class="arrow">→</div>
-<div class="card"><h3>AI</h3><p>Gradient boosting<br><small>+ random forest comparison</small></p></div><div class="arrow">→</div>
-<div class="card"><h3>OUTPUT</h3><p>risk + chance + top reasons<br><small>Real CLI run: MEDIUM, p = 0.62</small></p></div>
+<div class="card"><h3 id="flowInputTitle">INPUT</h3><p id="flowInputText">lat, lon, rain<br><small>Sample: 35.90, 74.30, rain3d 120 mm</small></p></div><div class="arrow">→</div>
+<div class="card"><h3 id="flowAiTitle">AI</h3><p id="flowAiText">Gradient boosting<br><small>+ random forest comparison</small></p></div><div class="arrow">→</div>
+<div class="card"><h3 id="flowOutputTitle">OUTPUT</h3><p id="flowOutputText">risk + chance + top reasons<br><small>Real CLI run: MEDIUM, p = 0.62</small></p></div>
 </div>
-<p class="note">Poster sample was illustrative (HIGH, p = 0.82). The real trained model gives <b>MEDIUM, p = 0.62</b> for the same input — we show the real result, not the poster number.</p>
+<p class="note" id="solutionNote">Poster sample was illustrative (HIGH, p = 0.82). The real trained model gives <b>MEDIUM, p = 0.62</b> for the same input — we show the real result, not the poster number.</p>
 </div></section>
 <section class="alt" id="predictor"><div class="wrap reveal">
-<div class="kicker">4 · How It Works — Live Demo</div><h2 id="predictorTitle">Check today's landslide risk in your area</h2>
-<p class="lead">Just <b>select your area name</b> — you do not need latitude, longitude or rain numbers. SlopeWatch automatically fetches today's live weather for that area, checks the recent rain, and tells you the landslide risk.</p>
+<div class="kicker" id="predictorKicker">4 · How It Works — Live Demo</div><h2 id="predictorTitle">Check today's landslide risk in your area</h2>
+<p class="lead" id="predictorLead">Just <b>select your area name</b> — you do not need latitude, longitude or rain numbers. SlopeWatch automatically fetches today's live weather for that area, checks the recent rain, and tells you the landslide risk.</p>
 <div class="pred">
 <div class="card">
-<label for="areaSearch">Search your area</label>
+<label for="areaSearch" id="areaSearchLabel">Search your area</label>
 <input id="areaSearch" class="areaSearch" type="search" placeholder="Search your area" oninput="filterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAreaNow();}" list="areaList" autocomplete="off">
 <datalist id="areaList"></datalist>
-<label for="areaSelect">Select your area</label>
+<label for="areaSelect" id="areaSelectLabel">Select your area</label>
 <select id="areaSelect" onchange="fillArea()"></select>
 <p class="note" id="areaHint">Search your area to see weather and landslide risk.</p>
 <div class="weatherBox" id="weatherBox"><div class="weatherTitle">🌦️ Today's Weather</div><div class="weatherBigLine">Search your area</div><small>Search your area to see weather and landslide risk.</small></div>
@@ -565,59 +565,59 @@ body:before{display:none!important}
 <label for="slope">Slope (degrees)</label><input id="slope" type="number" step="0.1" placeholder="Search your area first">
 <button type="button" class="btn ghost" style="margin-top:16px;width:100%" onclick="runPredict()">Predict with manual values</button>
 </details>
-<p class="note">Try it in chat too — just type your area name and ask if it is safe today.</p>
+<p class="note" id="chatNote">Try it in chat too — just type your area name and ask if it is safe today.</p>
 </div>
 <div class="result" id="resultCard">
-<div class="kicker" style="color:#93c5fd">Today's predicted landslide risk</div>
+<div class="kicker" id="resultKicker" style="color:#93c5fd">Today's predicted landslide risk</div>
 <div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Search your area to see weather and landslide risk.</div>
 <div class="prob" id="riskArea" style="font-weight:700;margin-top:8px"></div>
 <div class="bar"><i id="riskBar"></i></div><div class="gaugeWrap"><div class="gauge" aria-hidden="true"><div class="gaugeArc"></div><div class="gaugeNeedle" id="gaugeNeedle"></div><div class="gaugeHub"></div></div><div class="gaugeLab">Risk gauge<br><b id="gaugeVal">—</b><br>Low · Medium · High</div></div>
 <div><b>Top reasons</b><div class="chips" id="riskReasons"></div></div>
 <p class="note" id="riskSafety"></p>
-<p class="note">AI estimate from live weather + terrain — not an official warning. In an emergency call Rescue 1122 and follow local authorities.</p>
+<p class="note" id="resultNote">AI estimate from live weather + terrain — not an official warning. In an emergency call Rescue 1122 and follow local authorities.</p>
 </div></div>
 <div class="hourlyPanel" id="hourlyForecast" aria-live="polite">
 <h3 id="hourlyTitle">🕐 Next 24 Hours — Weather &amp; Landslide Risk Every Hour</h3>
-<p class="hourlySub">Har ghante ka real weather: temperature (°C), rain (mm), condition — aur us ghante ka landslide risk. Risk har ghante barhti hui (cumulative) forecast rain + aap ke area ki terrain (slope/elevation) se calculate hota hai.</p>
+<p class="hourlySub" id="hourlySub">Search your area to see real hourly weather — temperature (°C), rain (mm), condition — and the landslide risk for every hour.</p>
 <div class="hourlyScroll" id="hourlyScroll"><div class="hourCard"><div class="hTime">Search your area</div><div class="hCond">Search your area to see hourly weather and landslide risk.</div></div></div>
 <p class="hourlyMeta" id="hourlyMeta">Search your area to see hourly weather and landslide risk.</p>
 </div></div></section>
 <section id="today"><div class="wrap reveal">
-<div class="kicker">Daily Auto Dashboard</div><h2 id="todayTitle">Today's risk in your area</h2>
+<div class="kicker" id="todayKicker">Daily Auto Dashboard</div><h2 id="todayTitle">Today's risk in your area</h2>
 <p class="lead" id="todayLead">Search your area above — this dashboard, the predictor, hourly forecast and map will all change to your area.</p>
 <div class="todayGrid" id="todayGrid"><div class="card todayCard"><b>Search your area</b><br><small>Search your area to see weather and landslide risk.</small></div></div>
 <p class="note" id="todayNote">No area selected yet.</p>
 </div></section>
 <section id="results"><div class="wrap reveal">
-<div class="kicker">Results · Spatial Split (128 unseen-region rows)</div><h2>ML beats the rain rule on ROC-AUC</h2>
+<div class="kicker" id="resultsKicker">Results · Spatial Split (128 unseen-region rows)</div><h2 id="resultsTitle">ML beats the rain rule on ROC-AUC</h2><p class="lead" id="resultsLead">Search your area and this section will explain what the model results mean for that area.</p>
 <div class="tableWrap"><table><tr><th>Model</th><th>ROC-AUC</th><th>Recall</th><th>F1</th></tr>
 <tr><td>Rain-rule baseline</td><td>0.490</td><td>0.906</td><td>0.648</td></tr>
 <tr class="best"><td>Random Forest</td><td>0.682</td><td>0.281</td><td>0.404</td></tr>
 <tr><td>Gradient Boosting</td><td>0.663</td><td>0.359</td><td>0.474</td></tr></table></div>
-<p class="note"><b>Honest limitation:</b> ML recall/F1 are lower than the always-warn baseline because NASA POWER rainfall is coarse and negative points are sampled background points, not verified “never slides” locations. Numbers are real run results — not inflated. Full detail is in the project datasheet.</p>
+<p class="note" id="resultsNote"><b>Honest limitation:</b> ML recall/F1 are lower than the always-warn baseline because NASA POWER rainfall is coarse and negative points are sampled background points, not verified “never slides” locations. Numbers are real run results — not inflated. Full detail is in the project datasheet.</p>
 <div class="grid g2">
-<div class="card"><h3>Feature importance</h3><img loading="lazy" src="model/feature_importance.png" alt="Feature importance chart: elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain 7d 0.10, rain 3d 0.03"><p class="note">Elevation (0.32) and slope (0.22) matter most, then location and 7-day rain.</p></div>
-<div class="card"><h3>What is in the project</h3><ul class="plan">
+<div class="card"><h3 id="featureTitle">Feature importance</h3><img loading="lazy" src="model/feature_importance.png" alt="Feature importance chart: elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain 7d 0.10, rain 3d 0.03"><p class="note" id="featureNote">Elevation (0.32) and slope (0.22) matter most, then location and 7-day rain.</p></div>
+<div class="card"><h3 id="projectTitle">What is in the project</h3><ul class="plan">
 <li>Labelled landslide dataset (284 rows CSV)</li><li>SQLite database + datasheet with sources</li>
 <li>Elevation, slope, rain features</li><li>Rain-rule baseline + gradient boosting + random forest</li>
 <li>ROC-AUC, recall, F1 evaluation</li><li>Command-line tool, safe on bad input</li>
 <li>Interactive risk map (folium)</li><li>Feature-importance chart</li><li>AI chatbot assistant (bottom-right)</li></ul></div>
 </div></div></section>
 <section class="alt" id="map"><div class="wrap reveal">
-<div class="kicker">Interactive Risk Map</div><h2 class="mapBigTitle" id="mapTitle">Where landslides have happened</h2>
+<div class="kicker" id="mapKicker">Interactive Risk Map</div><h2 class="mapBigTitle" id="mapTitle">Where landslides have happened</h2>
 <div class="grid g2">
-<div class="mapimg mapBlob"><img loading="lazy" src="assets/pakistan-map.webp" alt="Map of Pakistan showing mountain regions"><span class="mapPin" style="top:16%;left:44%">📍 Dasu · 12</span><span class="mapPin" style="top:26%;left:62%">📍 Athmuqam · 9</span><span class="mapPin" style="top:34%;left:24%">📍 Chitral · 9</span><span class="mapLegend">⛰️ Pakistan mountain areas<br><b>Gold pin</b> = most recorded landslides</span></div>
-<div class="card"><h3>Explore the data</h3><p>142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
-<p style="margin-top:12px"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
+<div class="mapimg mapBlob"><img loading="lazy" src="assets/pakistan-map.webp" alt="Map of Pakistan showing mountain regions"><span class="mapPin" style="top:16%;left:44%">📍 Dasu · 12</span><span class="mapPin" style="top:26%;left:62%">📍 Athmuqam · 9</span><span class="mapPin" style="top:34%;left:24%">📍 Chitral · 9</span><span class="mapLegend" id="mapLegend">⛰️ Pakistan mountain areas<br><b>Gold pin</b> = most recorded landslides</span><span class="mapPin" id="selectedMapPin" style="display:none;top:20%;left:50%;background:rgba(5,11,29,.95);color:#bfdbfe;border:1px solid #60a5fa">📍 Search your area</span></div>
+<div class="card"><h3 id="exploreTitle">Explore the data</h3><p id="exploreText">142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
+<p style="margin-top:12px" id="exploreList"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
 <div class="btns"><a class="btn" href="risk_map.html">Open folium risk map</a></div>
-<div class="slopeArch"><img class="slopePhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" alt="Dark navy mountain slope under a night sky" loading="lazy"><span class="mapPin" style="top:14px;left:16px">⚠️ Steep slope zone</span><span class="mapLegend">Rain + steep slope = higher risk</span></div></div>
+<div class="slopeArch"><img class="slopePhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" alt="Dark navy mountain slope under a night sky" loading="lazy"><span class="mapPin" id="slopePin" style="top:14px;left:16px">⚠️ Steep slope zone</span><span class="mapLegend" id="slopeLegend">Rain + steep slope = higher risk</span></div></div>
 </div>
-<div class="mapFrame"><div class="mapFrameHead"><b>🗺️ Live Risk Map</b><span>Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
+<div class="mapFrame"><div class="mapFrameHead"><b id="mapFrameTitle">🗺️ Live Risk Map</b><span id="mapFrameSub">Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
 <div class="btns"><a class="btn" href="risk_map.html" target="_blank" rel="noopener">Open full-screen risk map ↗</a></div>
 </div></section>
 <section id="areas"><div class="wrap reveal">
-<div class="kicker">High-Risk Areas in Pakistan</div><h2 id="areasTitle">Where is landslide risk high?</h2>
-<p class="lead">These are the real areas with the most recorded landslides in our NASA dataset (142 Pakistan events). If you live or travel near these areas, check the predictor above after heavy rain — select your area name and SlopeWatch fills its location for you.</p>
+<div class="kicker" id="areasKicker">High-Risk Areas in Pakistan</div><h2 id="areasTitle">Where is landslide risk high?</h2>
+<p class="lead" id="areasLead">These are the real areas with the most recorded landslides in our NASA dataset (142 Pakistan events). If you live or travel near these areas, check the predictor above after heavy rain — select your area name and SlopeWatch fills its location for you.</p>
 <div class="tableWrap"><table><tr><th>Area</th><th>Region</th><th>Recorded events</th><th>Why it matters</th></tr>
 <tr><td><b>Dasu, Kohistan</b></td><td>Khyber Pakhtunkhwa</td><td>12</td><td>Most events in dataset — steep Karakoram Highway slopes</td></tr>
 <tr><td><b>Athmuqam, Neelum Valley</b></td><td>Azad Kashmir</td><td>9</td><td>Neelum valley road slides after rain</td></tr>
@@ -633,32 +633,32 @@ body:before{display:none!important}
 <tr><td><b>Gakuch, Ghizer</b></td><td>Gilgit-Baltistan</td><td>3</td><td>Ghizer valley slopes</td></tr>
 <tr><td><b>Khapalu</b></td><td>Gilgit-Baltistan</td><td>3</td><td>Ghanche valley roads</td></tr>
 </table></div>
-<p class="note">Counts are nearest named places (gazetteer) for the 142 NASA catalog events in our dataset — media-reported records, so an area with fewer recorded events is not guaranteed safe. Region totals: Khyber Pakhtunkhwa 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2. See every real location on the <a href="risk_map.html">interactive risk map</a>.</p>
-<div class="btns"><a class="btn" href="#predictor">Check my area's risk</a><a class="btn ghost" href="risk_map.html">See real locations on map</a></div>
+<p class="note" id="areasNote">Counts are nearest named places (gazetteer) for the 142 NASA catalog events in our dataset — media-reported records, so an area with fewer recorded events is not guaranteed safe. Region totals: Khyber Pakhtunkhwa 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2. See every real location on the <a href="risk_map.html">interactive risk map</a>.</p>
+<div class="btns"><a class="btn" href="#predictor" id="areasCheckBtn">Check my area's risk</a><a class="btn ghost" href="risk_map.html">See real locations on map</a></div>
 </div></section>
 <section class="alt"><div class="wrap reveal">
-<div class="kicker">5 · Scope (MoSCoW)</div><h2>What we built — and what we won't</h2>
+<div class="kicker" id="scopeKicker">5 · Scope (MoSCoW)</div><h2 id="scopeTitle">What we built — and what we won't</h2>
 <div class="grid g3 moscow">
 <div class="card must"><h3>MUST ✓</h3><ul><li>Labelled landslide data</li><li>Elevation, slope, rain features</li><li>Rain-rule baseline</li><li>Gradient boosting classifier</li><li>ROC-AUC, recall, F1</li><li>Command-line tool, safe on bad input</li></ul></div>
 <div class="card should"><h3>SHOULD ✓</h3><ul><li>Interactive risk map (folium)</li><li>Feature-importance chart</li><li>Web dashboard + AI chatbot</li></ul></div>
 <div class="card wont"><h3>WON'T</h3><ul><li>Live sensors or SMS alerts</li><li>Whole-world coverage</li></ul></div>
 </div>
 <div class="grid g2">
-<div class="card"><h3>How to use SlopeWatch</h3><ol class="plan">
+<div class="card"><h3 id="howUseTitle">How to use SlopeWatch</h3><ol class="plan">
 <li>Open the <b>Risk Predictor</b> above.</li>
 <li>Select your <b>area name</b> — that is all you need to do.</li>
 <li>SlopeWatch automatically fetches <b>today's live weather and recent rain</b> for your area.</li>
 <li>You get <b>Low, Medium or High</b> risk, the chance, top reasons and safety advice.</li>
 <li>Or ask the <b>AI assistant</b> (bottom-right) — just type your area name.</li></ol></div>
-<div class="card"><h3>How SlopeWatch stays updated</h3><ol class="plan">
+<div class="card"><h3 id="howUpdatedTitle">How SlopeWatch stays updated</h3><ol class="plan">
 <li><b>Live weather, automatically:</b> every day, when you open this page or select an area, SlopeWatch fetches fresh weather and recent rainfall for that area (current temperature from wttr.in, rain history and next-24-hours hourly forecast from Open-Meteo, wttr.in hourly as backup) — no manual data entry.</li>
 <li><b>Trained on real data:</b> the model was trained on 142 real NASA-recorded Pakistan landslide events, SRTM elevation/slope and rainfall data.</li>
 <li><b>Model updates:</b> when new landslide records are added to the dataset, the training script (<b>train.py</b>) retrains the model and updates its metrics. The website prediction uses the trained model, so results improve as data grows.</li>
 <li><b>Honest limit:</b> this page fetches live weather daily; it does not retrain the machine-learning model inside your browser. Retraining happens with the project training script when new data is added.</li></ol></div>
 </div></div></section>
 <section id="datasources"><div class="wrap reveal">
-<div class="kicker">Real Data Sources</div><h2>Where does the data come from?</h2>
-<p class="lead">SlopeWatch does not ask you for latitude, longitude or rain. You only select your area name — the system itself takes the location, terrain and daily live weather. All data is real, from these sources:</p>
+<div class="kicker" id="dataKicker">Real Data Sources</div><h2 id="dataTitle">Where does the data come from?</h2>
+<p class="lead" id="dataLead">SlopeWatch does not ask you for latitude, longitude or rain. You only select your area name — the system itself takes the location, terrain and daily live weather. All data is real, from these sources:</p>
 <div class="grid g3">
 <div class="card"><h3>🛰️ NASA Global Landslide Catalog</h3><p><b>Real past landslides.</b> 142 actual recorded landslide events in Pakistan — where and when they happened. This teaches the model which areas slide.</p></div>
 <div class="card"><h3>🏔️ SRTM Elevation Data</h3><p><b>Mountain height and steepness.</b> Satellite terrain data gives each area's elevation and slope — steep, high slopes are more dangerous.</p></div>
@@ -668,23 +668,25 @@ body:before{display:none!important}
 <div class="card"><h3>📍 Area Locations (Built-in)</h3><p><b>Location taken automatically.</b> Each area name (Gilgit, Swat, Abbottabad…) already carries its real latitude, longitude, elevation and slope inside SlopeWatch — you never type coordinates.</p></div>
 </div>
 <div class="grid g2" style="margin-top:18px">
-<div class="card"><h3>🐍 Built with Python</h3><p>The AI model is built and trained in <b>Python</b> with <b>scikit-learn</b> (Random Forest + Gradient Boosting). The project training script <b>train.py</b> trains the model on the real dataset, and <b>predict.py</b> runs predictions. The website uses that trained model together with live weather fetched daily from the weather APIs above.</p></div>
-<div class="card"><h3>🔄 How it works every day</h3><ol class="plan"><li>You select only your <b>area name</b>.</li><li>SlopeWatch itself takes the area's <b>location, elevation and slope</b>.</li><li>It fetches <b>today's live weather and recent rain</b> automatically.</li><li>The Python-trained model combines terrain + rain and gives <b>today's risk: Low, Medium or High</b>, with reasons and safety advice.</li></ol></div>
+<div class="card"><h3 id="pythonTitle">🐍 Built with Python</h3><p id="pythonText">The AI model is built and trained in <b>Python</b> with <b>scikit-learn</b> (Random Forest + Gradient Boosting). The project training script <b>train.py</b> trains the model on the real dataset, and <b>predict.py</b> runs predictions. The website uses that trained model together with live weather fetched daily from the weather APIs above.</p></div>
+<div class="card"><h3 id="dailyTitle">🔄 How it works every day</h3><ol class="plan"><li>You select only your <b>area name</b>.</li><li>SlopeWatch itself takes the area's <b>location, elevation and slope</b>.</li><li>It fetches <b>today's live weather and recent rain</b> automatically.</li><li>The Python-trained model combines terrain + rain and gives <b>today's risk: Low, Medium or High</b>, with reasons and safety advice.</li></ol></div>
 </div></div></section>
 <section id="team"><div class="wrap reveal">
-<div class="kicker">Team</div><h2>AI Lab course project team</h2>
+<div class="kicker" id="teamKicker">Team</div><h2 id="teamTitle">AI Lab course project team</h2>
 <div class="grid g3">
 <div class="card team"><div class="avatar">ZS</div><h3>Zaneera Shah</h3><div class="role">M1 · Data Engineer</div><div class="reg">B24S0371CS020</div></div>
 <div class="card team"><div class="avatar">SK</div><h3>Sana Khan</h3><div class="role">M2 · Model Developer</div><div class="reg">B24S0972CS009</div></div>
 <div class="card team"><div class="avatar">IU</div><h3>Imdad Ullah</h3><div class="role">M3 · Evaluation &amp; Maps</div><div class="reg">B24S0743CS051</div></div>
 </div></div></section>
-<footer><div class="wrap"><b>SlopeWatch Pakistan</b> · Landslide Risk AI · AI Lab Course Project<br>
+<footer><div class="wrap" id="footerText"><b>SlopeWatch Pakistan</b> · Landslide Risk AI · AI Lab Course Project<br>
 Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations documented in datasheet</div></footer>
 <button type="button" id="chatBtn" onclick="toggleChat()" aria-expanded="false" aria-label="Open SlopeWatch AI assistant">💬</button>
 <div id="chatBox" role="dialog" aria-label="SlopeWatch Assistant">
-<div class="chatHead"><div class="t"><b>SlopeWatch Assistant</b><small>Check landslide risk in your area and get safety advice</small></div><button type="button" id="chatClose" aria-label="Close chat" onclick="toggleChat()">✕</button></div>
+<div class="chatHead"><div class="t"><b id="chatTitle">SlopeWatch Assistant</b><small id="chatSub">Check landslide risk in your area and get safety advice</small></div><button type="button" id="chatClose" aria-label="Close chat" onclick="toggleChat()">✕</button></div>
 <div id="chatLog"></div>
 <div id="chatChips">
+<button type="button" onclick="askChip(this)">What is showing on this page?</button>
+<button type="button" onclick="askChip(this)">Today's weather and hourly risk?</button>
 <button type="button" onclick="askChip(this)">Check risk in my area</button>
 <button type="button" onclick="askChip(this)">How much rain is dangerous?</button>
 <button type="button" onclick="askChip(this)">Which areas are high risk?</button>
@@ -787,12 +789,236 @@ function highlightSelectedArea(a){
     c.classList.toggle('selectedTodayCard',!!a&&c.getAttribute('data-area')===a.name);
   });
 }
+/* ===== Dynamic writing: EVERY heading/description changes with the searched area ===== */
+function setTxt(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+function setHtml(id,t){var e=document.getElementById(id);if(e)e.innerHTML=t;}
+function areaEvents(a){try{if(typeof AREA_EVENTS!=='undefined'&&a&&AREA_EVENTS[a.name]!=null)return AREA_EVENTS[a.name];}catch(e){}return null;}
+function hourlyMini(a,w,n){
+  if(!a||!w||!w.hourly||!w.hourly.length)return "";
+  var cum=0,out=[];
+  for(var i=0;i<Math.min(n||4,w.hourly.length);i++){var h=w.hourly[i];
+    cum=Math.round((cum+(parseFloat(h.rain)||0))*10)/10;
+    var hr=predictRisk(a.lat,a.lon,(parseFloat(w.rain3)||0)+cum,a.elev,a.slope);
+    out.push(hourLabel(h.time)+" "+h.temp+"°C, rain "+h.rain+" mm, "+hr.label+" risk "+Math.round(hr.p*100)+"%");}
+  return out.join(" · ");
+}
+function syncDynamicWriting(a,w,r){
+  var pin=document.getElementById('selectedMapPin');
+  if(!a){
+    setTxt('navPredictor','Risk Predictor');setTxt('navMap','Map');setTxt('navAreas','High-Risk Areas');
+    setTxt('heroEyebrow','⚠ Landslide Risk Predictor · Pakistan Mountain Areas');
+    setTxt('heroTitle','SlopeWatch — Landslide Risk Predictor');
+    setTxt('heroMainBtn','Check landslide risk');
+    setTxt('heroCheckerTitle','🌦️ Check Weather & Landslide Risk — Right Here');
+    setTxt('heroCheckerSub','Search or select your area. SlopeWatch itself fetches today\'s live weather, recent rain and terrain — you enter nothing else.');
+    setTxt('heroFullLink','See full details, terrain and safety advice ↓');
+    setTxt('heroHourlyLink','🕐 Next 24 hours: weather & risk every hour ↓');
+    setHtml('floatEvents','<b>142 events</b><small>real NASA records</small>');
+    setHtml('floatArea','<b>Dasu · 12</b><small>highest recorded area</small>');
+    setTxt('statEventsVal','142');setTxt('statEventsLab','real Pakistan landslide events (NASA catalog)');
+    setTxt('statRowsVal','284');setTxt('statRowsLab','labelled dataset rows + SQLite database');
+    setTxt('statAucVal','0.682');setTxt('statAucLab','Random Forest ROC-AUC (unseen regions)');
+    setTxt('statRiskVal','3');setTxt('statRiskLab','models compared vs rain-rule baseline');
+    setTxt('problemKicker','1 · The Problem');setTxt('problemTitle','No warning for a specific slope');
+    setTxt('problemLead','Mountain road users and hill villages get no warning for a specific slope. Forecasts only say “heavy rain”. Search your area and this whole page will change to that area.');
+    setTxt('probCard1Title','⚠ No early warning');setTxt('probCard1Text','Mountain slopes can become risky after heavy rain, but travellers often get no warning before they start their journey.');
+    setTxt('probCard2Title','🌧 Rain makes slopes weak');setTxt('probCard2Text','Steep slopes, loose soil and several days of rain together increase the chance of a landslide.');
+    setTxt('probCard3Title','📍 Risk by area');setTxt('probCard3Text','SlopeWatch lets anyone select an area and check today\'s weather, recent rain and landslide risk in simple words.');
+    setHtml('hmwText','How might we warn mountain road users which slopes are most likely to slide after heavy rain, <b>before it happens?</b>');
+    setTxt('solutionKicker','3 · How SlopeWatch Helps You');setTxt('solutionTitle','Know your area\'s landslide risk before you travel');
+    setTxt('solutionLead','Select your area and SlopeWatch checks the terrain and recent rain for you, then tells you the landslide risk — Low, Medium or High — with the main reasons in simple words.');
+    setTxt('solCard1Title','Technique');setHtml('solCard1Text','Random forest, then <b>gradient boosting</b> (scikit-learn). Features: elevation, slope, rain_3d, rain_7d, latitude, longitude.');
+    setTxt('solCard2Title','Real data');setHtml('solCard2Text','<b>NASA Global Landslide Catalog</b> — 142 Pakistan events (KP 53, Gilgit-Baltistan 41, Azad Kashmir 23). <b>SRTM</b> elevation/slope. Rainfall: CHIRPS alternative <b>NASA POWER</b> (named honestly in datasheet).');
+    setTxt('solCard3Title','Honest evaluation');setHtml('solCard3Text','ROC-AUC, recall and F1 on a <b>spatial split</b> — Gilgit-Baltistan + Azad Kashmir held out as unseen regions. Baseline: warn if 3-day rain passes a limit.');
+    setTxt('flowInputTitle','INPUT');setHtml('flowInputText','lat, lon, rain<br><small>Sample: 35.90, 74.30, rain3d 120 mm</small>');
+    setTxt('flowAiTitle','AI');setHtml('flowAiText','Gradient boosting<br><small>+ random forest comparison</small>');
+    setTxt('flowOutputTitle','OUTPUT');setHtml('flowOutputText','risk + chance + top reasons<br><small>Real CLI run: MEDIUM, p = 0.62</small>');
+    setHtml('solutionNote','Poster sample was illustrative (HIGH, p = 0.82). The real trained model gives <b>MEDIUM, p = 0.62</b> for the same input — we show the real result, not the poster number.');
+    setTxt('predictorKicker','4 · How It Works — Live Demo');
+    setHtml('predictorLead','Just <b>select your area name</b> — you do not need latitude, longitude or rain numbers. SlopeWatch automatically fetches today\'s live weather for that area, checks the recent rain, and tells you the landslide risk.');
+    setTxt('areaSearchLabel','Search your area');setTxt('areaSelectLabel','Select your area');
+    setTxt('checkBtn','Check today\'s landslide risk');
+    setTxt('chatNote','Try it in chat too — just type your area name and ask if it is safe today.');
+    setTxt('resultKicker','Today\'s predicted landslide risk');
+    setTxt('resultNote','AI estimate from live weather + terrain — not an official warning. In an emergency call Rescue 1122 and follow local authorities.');
+    setTxt('hourlySub','Search your area to see real hourly weather — temperature (°C), rain (mm), condition — and the landslide risk for every hour.');
+    setTxt('todayKicker','Daily Auto Dashboard');
+    setTxt('resultsKicker','Results · Spatial Split (128 unseen-region rows)');setTxt('resultsTitle','ML beats the rain rule on ROC-AUC');
+    setTxt('resultsLead','Search your area and this section will explain what the model results mean for that area.');
+    setTxt('featureTitle','Feature importance');
+    setTxt('featureNote','Elevation (0.32) and slope (0.22) matter most, then location and 7-day rain.');
+    setTxt('projectTitle','What is in the project');
+    setTxt('mapKicker','Interactive Risk Map');
+    setHtml('mapLegend','⛰️ Pakistan mountain areas<br><b>Gold pin</b> = most recorded landslides');
+    setTxt('exploreTitle','Explore the data');
+    setTxt('exploreText','142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.');
+    setHtml('exploreList','<b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.');
+    setTxt('slopePin','⚠️ Steep slope zone');setTxt('slopeLegend','Rain + steep slope = higher risk');
+    setTxt('mapFrameTitle','🗺️ Live Risk Map');setTxt('mapFrameSub','Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point');
+    if(pin)pin.style.display='none';
+    setTxt('areasKicker','High-Risk Areas in Pakistan');
+    setTxt('areasLead','These are the real areas with the most recorded landslides in our NASA dataset (142 Pakistan events). Search your area and your area will be highlighted here.');
+    setTxt('areasCheckBtn','Check my area\'s risk');
+    setTxt('scopeKicker','5 · Scope (MoSCoW)');setTxt('scopeTitle','What we built — and what we won\'t');
+    setTxt('howUseTitle','How to use SlopeWatch');setTxt('howUpdatedTitle','How SlopeWatch stays updated');
+    setTxt('dataKicker','Real Data Sources');setTxt('dataTitle','Where does the data come from?');
+    setTxt('dataLead','SlopeWatch does not ask you for latitude, longitude or rain. You only select your area name — the system itself takes the location, terrain and daily live weather. All data is real.');
+    setTxt('pythonTitle','🐍 Built with Python');setTxt('dailyTitle','🔄 How it works every day');
+    setTxt('teamKicker','Team');setTxt('teamTitle','AI Lab course project team');
+    setHtml('footerText','<b>SlopeWatch Pakistan</b> · Landslide Risk AI · AI Lab Course Project<br>Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations documented in datasheet');
+    setTxt('chatTitle','SlopeWatch Assistant');setTxt('chatSub','Search your area, or ask what is showing on this page');
+    return;
+  }
+  var t=terrainInfo(a),ev=areaEvents(a);
+  var wx=w?(w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")):"live weather loading";
+  var riskTxt=r?(r.label+" risk · "+Math.round(r.p*100)+"%"):"risk loading";
+  var rainTxt=w?("rain last 3 days "+w.rain3+" mm, last 7 days "+w.rain7+" mm"):"recent rain loading";
+  var hourlyTxt=w?hourlyMini(a,w,4):"";
+  setTxt('navPredictor',a.name+' Risk');setTxt('navMap',a.name+' Map');setTxt('navAreas',a.name+' in High-Risk Areas');
+  setTxt('heroEyebrow','⚠ Landslide Risk Predictor · '+a.name+', '+a.region);
+  setTxt('heroTitle','SlopeWatch — '+a.name+' Landslide Risk');
+  setTxt('heroMainBtn','Check '+a.name+' landslide risk');
+  setTxt('heroCheckerTitle','🌦️ '+a.name+' Weather & Landslide Risk — Right Here');
+  setTxt('heroCheckerSub','Showing '+a.name+', '+a.region+': '+wx+'; '+rainTxt+'; today\'s landslide risk is '+riskTxt+'. Search another area and everything changes to that area.');
+  setTxt('heroFullLink','See full '+a.name+' details, terrain and safety advice ↓');
+  setTxt('heroHourlyLink','🕐 '+a.name+' next 24 hours: weather & risk every hour ↓');
+  setHtml('floatEvents','<b>'+(ev!=null?ev+' events':'142 events')+'</b><small>'+(ev!=null?'recorded near '+escHtml(a.name):'real NASA records · '+escHtml(a.name)+' selected')+'</small>');
+  setHtml('floatArea','<b>'+escHtml(a.name)+'</b><small>'+escHtml(t.type)+' · slope '+a.slope+'°</small>');
+  setTxt('statEventsVal',ev!=null?String(ev):'142');setTxt('statEventsLab',ev!=null?('recorded landslides near '+a.name+' (NASA catalog)'):'real Pakistan landslide events (NASA catalog)');
+  setTxt('statRowsVal',a.elev.toLocaleString()+' m');setTxt('statRowsLab',a.name+' elevation · slope '+a.slope+'°');
+  setTxt('statAucVal',w&&w.temp!=null?w.temp+'°C':'—');setTxt('statAucLab',a.name+' today: '+wx);
+  setTxt('statRiskVal',r?Math.round(r.p*100)+'%':'—');setTxt('statRiskLab',a.name+' today: '+riskTxt);
+  setTxt('problemKicker','1 · The Problem in '+a.name);setTxt('problemTitle','No warning for a specific slope in '+a.name);
+  setTxt('problemLead','People travelling in '+a.name+', '+a.region+' need a warning for their own slope, not only “heavy rain”. Today in '+a.name+': '+wx+'; '+rainTxt+'; landslide risk '+riskTxt+'.');
+  setTxt('probCard1Title','⚠ No early warning in '+a.name);setTxt('probCard1Text','Slopes around '+a.name+' ('+t.steep.toLowerCase()+', '+a.slope+'°) can become risky after heavy rain, but travellers often get no warning before they start.');
+  setTxt('probCard2Title','🌧 Rain makes '+a.name+' slopes weak');setTxt('probCard2Text','In '+a.name+', '+rainTxt+'. Steep slopes, loose soil and several days of rain together increase the chance of a landslide.');
+  setTxt('probCard3Title','📍 Risk in '+a.name+' today');setTxt('probCard3Text','SlopeWatch is now showing '+a.name+': '+wx+', '+riskTxt+(r?'. Top reasons: '+r.reasons.join(', ')+'.':'.'));
+  setHtml('hmwText','How might we warn people in <b>'+escHtml(a.name)+'</b> which slopes are most likely to slide after heavy rain, <b>before it happens?</b>');
+  setTxt('solutionKicker','3 · How SlopeWatch Helps '+a.name);setTxt('solutionTitle','Know '+a.name+'\'s landslide risk before you travel');
+  setTxt('solutionLead','For '+a.name+', SlopeWatch checks '+t.type.toLowerCase()+', slope '+a.slope+'°, elevation '+a.elev.toLocaleString()+' m and recent rain, then gives '+riskTxt+' with the main reasons in simple words.');
+  setTxt('solCard1Title','Technique for '+a.name);setHtml('solCard1Text','Random forest, then <b>gradient boosting</b> (scikit-learn) uses '+escHtml(a.name)+' elevation '+a.elev+' m, slope '+a.slope+'°, rain_3d, rain_7d, latitude '+a.lat+' and longitude '+a.lon+'.');
+  setTxt('solCard2Title','Real data behind '+a.name);setHtml('solCard2Text','<b>NASA Global Landslide Catalog</b> — 142 Pakistan events'+(ev!=null?', including <b>'+ev+' recorded near '+escHtml(a.name)+'</b>':'')+'. <b>SRTM</b> gives '+escHtml(a.name)+' elevation/slope. Rainfall training data: <b>NASA POWER</b>.');
+  setTxt('solCard3Title','Honest evaluation for '+a.name);setHtml('solCard3Text','The '+escHtml(a.name)+' prediction is an AI estimate ('+riskTxt+'), evaluated honestly with ROC-AUC, recall and F1 on a <b>spatial split</b> of unseen regions — not an official warning.');
+  setTxt('flowInputTitle','INPUT — '+a.name);setHtml('flowInputText',escHtml(a.name)+' lat '+a.lat+', lon '+a.lon+'<br><small>'+(w?'rain3d '+w.rain3+' mm · '+escHtml(wx):'fetching live rain…')+'</small>');
+  setTxt('flowAiTitle','AI — '+a.name);setHtml('flowAiText','Gradient boosting + terrain<br><small>'+escHtml(t.type)+' · slope '+a.slope+'° · elevation '+a.elev+' m</small>');
+  setTxt('flowOutputTitle','OUTPUT — '+a.name);setHtml('flowOutputText',escHtml(riskTxt)+'<br><small>'+(r?'Top reasons: '+escHtml(r.reasons.join(', ')):'calculating…')+'</small>');
+  setHtml('solutionNote','Everything above is now for <b>'+escHtml(a.name)+', '+escHtml(a.region)+'</b>: '+escHtml(wx)+'; '+escHtml(rainTxt)+'; '+escHtml(riskTxt)+'. Search another area and all of this writing changes to that area.');
+  setTxt('predictorKicker','4 · How It Works — '+a.name+' Live Demo');
+  setHtml('predictorLead','Showing <b>'+escHtml(a.name)+', '+escHtml(a.region)+'</b> — today: '+escHtml(wx)+'; '+escHtml(rainTxt)+'; landslide risk <b>'+escHtml(riskTxt)+'</b>. Search another area and the predictor, hourly forecast, map and chatbot all change to that area.');
+  setTxt('areaSearchLabel','Search your area — now showing '+a.name);setTxt('areaSelectLabel','Select your area — now showing '+a.name);
+  setTxt('checkBtn','Check today\'s landslide risk in '+a.name);
+  setTxt('chatNote','Try it in chat too — ask “What is showing on this page?” for '+a.name+', or type another area name to change everything.');
+  setTxt('resultKicker','Today\'s predicted landslide risk in '+a.name);
+  setTxt('resultNote','AI estimate for '+a.name+' from live weather + terrain — not an official warning. In an emergency call Rescue 1122 and follow local authorities.');
+  setTxt('hourlySub','Next hours in '+a.name+': real temperature (°C), rain (mm) and condition every hour, with the landslide risk for each hour'+(hourlyTxt?'. Next: '+hourlyTxt+'.':'.'));
+  setTxt('todayKicker','Daily Auto Dashboard — '+a.name);
+  setTxt('resultsKicker','Results · Model behind the '+a.name+' prediction');setTxt('resultsTitle','What the model results mean for '+a.name);
+  setTxt('resultsLead','For '+a.name+' today the model gives '+riskTxt+' from '+wx+' and '+rainTxt+'. Model quality on unseen regions: Random Forest ROC-AUC 0.682, Gradient Boosting 0.663, rain-rule baseline 0.490.');
+  setTxt('featureTitle','Feature importance for '+a.name);
+  setTxt('featureNote','For '+a.name+', elevation '+a.elev+' m (importance 0.32) and slope '+a.slope+'° (0.22) matter most, then location and recent rain ('+rainTxt+').');
+  setTxt('projectTitle','What is in the project — showing '+a.name);
+  setTxt('mapKicker','Interactive Risk Map — '+a.name);
+  setHtml('mapLegend','📍 Selected: <b>'+escHtml(a.name)+'</b><br>'+(ev!=null?ev+' recorded landslides near '+escHtml(a.name):'Gold pin = most recorded landslides'));
+  setTxt('exploreTitle','Explore '+a.name+' on the data');
+  setTxt('exploreText',a.name+', '+a.region+' — lat '+a.lat+', lon '+a.lon+', elevation '+a.elev.toLocaleString()+' m, slope '+a.slope+'° ('+t.type+', '+t.steep.toLowerCase()+'). '+(ev!=null?ev+' landslide event(s) were recorded near '+a.name+' in the NASA dataset. ':'')+'Today: '+wx+'; '+riskTxt+'.');
+  setHtml('exploreList','<b>'+escHtml(a.name)+' is highlighted on the map and in the high-risk table below.</b> Real landslide areas on the map: Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.');
+  setTxt('slopePin','⚠️ '+a.name+' slope zone · '+a.slope+'°');
+  setTxt('slopeLegend',a.name+': rain + '+a.slope+'° slope = '+riskTxt);
+  setTxt('mapFrameTitle','🗺️ Live Risk Map — '+a.name);
+  setTxt('mapFrameSub','Selected area: '+a.name+' ('+riskTxt+') · Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point');
+  if(pin){pin.style.display='block';
+    pin.style.left=Math.max(4,Math.min(92,((a.lon-61)/(77.5-61))*100))+'%';
+    pin.style.top=Math.max(4,Math.min(88,((37.2-a.lat)/(37.2-23.5))*100))+'%';
+    pin.textContent='📍 '+a.name+' · '+(r?r.label+' '+Math.round(r.p*100)+'%':'selected');}
+  setTxt('areasKicker','High-Risk Areas — '+a.name+' highlighted');
+  setTxt('areasLead','Your selected area is '+a.name+', '+a.region+' — today '+wx+', '+riskTxt+'. '+(ev!=null?a.name+' has '+ev+' recorded landslide event(s) in the NASA dataset and its row is highlighted below.':a.name+' is not among the highest-recorded areas in the table below; fewer recorded events does not guarantee safety.')+' These are the real areas with the most recorded landslides (142 Pakistan events).');
+  setTxt('areasCheckBtn','Check '+a.name+' risk again');
+  setTxt('scopeKicker','5 · Scope (MoSCoW) — '+a.name);setTxt('scopeTitle','What we built for '+a.name+' — and what we won\'t');
+  setTxt('howUseTitle','How to use SlopeWatch in '+a.name);setTxt('howUpdatedTitle','How '+a.name+' data stays updated');
+  setTxt('dataKicker','Real Data Sources — '+a.name);setTxt('dataTitle','Where does the '+a.name+' data come from?');
+  setTxt('dataLead','For '+a.name+', SlopeWatch itself took location '+a.lat+', '+a.lon+', elevation '+a.elev.toLocaleString()+' m, slope '+a.slope+'° and today\'s live weather ('+wx+'). You only searched the area name. All data is real.');
+  setTxt('pythonTitle','🐍 Built with Python — '+a.name+' prediction');setTxt('dailyTitle','🔄 How '+a.name+' works every day');
+  setTxt('teamKicker','Team — SlopeWatch for '+a.name);setTxt('teamTitle','AI Lab course project team — showing '+a.name);
+  setHtml('footerText','<b>SlopeWatch Pakistan</b> · '+escHtml(a.name)+' Landslide Risk AI · Today: '+escHtml(wx)+' · '+escHtml(riskTxt)+'<br>Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations documented in datasheet');
+  setTxt('chatTitle','SlopeWatch Assistant — '+a.name);
+  setTxt('chatSub','Selected area: '+a.name+' — '+wx+' · '+riskTxt+' · ask what is showing');
+}
+
+/* ===== Chatbot page context: answers from the visuals/data actually on the page ===== */
+function visibleText(id,max){var e=document.getElementById(id);if(!e)return "";
+  var t=(e.innerText||e.textContent||"").replace(/\s+/g,' ').trim();
+  return t.slice(0,max||600);}
+function highRiskListText(){
+  return "Dasu, Kohistan 12 events; Athmuqam, Neelum 9; Chitral 9; Muzaffarabad 8; Baffa, Mansehra 8; Chilas 7; Skardu 6; Gilgit 6; Bagh 5; Alpuri, Shangla 4; Murree 3; Gakuch, Ghizer 3; Khapalu 3. Region totals: Khyber Pakhtunkhwa 53, Gilgit-Baltistan 41, Azad Kashmir 23, Punjab 10, Balochistan 5, former FATA 4, Sindh 4, Islamabad 2 (142 real NASA events).";
+}
+function selectedAreaSummary(){
+  if(!currentArea)return "No area is selected yet. The page is showing “Search your area” everywhere — no default area, no weather and no risk until the user searches an area or types an area name in chat.";
+  var a=currentArea,t=terrainInfo(a),ev=areaEvents(a),w=selectedWeather,r=selectedRisk;
+  var base=a.name+", "+a.region+" — lat "+a.lat+", lon "+a.lon+", elevation "+a.elev.toLocaleString()+" m, slope "+a.slope+"° ("+t.type+", "+t.steep.toLowerCase()+")"+
+    (ev!=null?". Recorded landslides near "+a.name+" in the NASA dataset: "+ev+".":". "+a.name+" is not among the highest-recorded areas in the high-risk table.");
+  if(!w)return base+" Live weather for "+a.name+" is still loading / not loaded yet — do not invent it; the user can press Check or type the area name again.";
+  var risk=r||predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
+  return base+"\nToday's weather in "+a.name+": "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+
+    ". Rain last 3 days: "+w.rain3+" mm. Rain last 7 days: "+w.rain7+" mm."+
+    (w.rainyDays3!=null?" Rainy days: "+w.rainyDays3+" of last 3, "+w.rainyDays7+" of last 7.":" Rainy-days history unavailable from the backup source.")+
+    " Rain expected today: "+w.todayRain+" mm. Tomorrow: "+w.tomorrowRain+" mm."+
+    "\nToday's landslide risk in "+a.name+": "+risk.label+" · "+Math.round(risk.p*100)+"% (p = "+risk.p.toFixed(2)+"). Top reasons: "+risk.reasons.join(", ")+"."+
+    (w.hourly&&w.hourly.length?"\nNext hours in "+a.name+": "+hourlyMini(a,w,6)+". Full next-24-hours cards are on the page.":"\nHourly forecast is unavailable right now; the page says so honestly and never invents hourly data.")+
+    "\nSource: "+w.source+", updated "+w.updated+". AI estimate, not an official warning. Emergency: Rescue 1122.";
+}
+function buildChatContext(){
+  return "SELECTED AREA / LIVE PAGE DATA (use exactly this; never use a default area):\n"+selectedAreaSummary()+
+  "\n\nHIGH-RISK AREAS ON THE PAGE: "+highRiskListText()+
+  "\n\nMAP ON THE PAGE: Pakistan map with gold pins Dasu 12, Athmuqam 9, Chitral 9, plus a selected-area pin for the searched area; interactive folium risk map (risk_map.html) with gold points = 142 real recorded landslides and blue points = comparison points."+
+  "\n\nDATA/MODEL ON THE PAGE: 142 real Pakistan events from NASA Global Landslide Catalog; SRTM elevation/slope; NASA POWER rainfall for training; 284 labelled rows + SQLite; Random Forest ROC-AUC 0.682, Gradient Boosting 0.663, rain-rule baseline 0.490 on a spatial split (Gilgit-Baltistan + Azad Kashmir unseen); feature importance elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain_7d 0.10, rain_3d 0.03; Python + scikit-learn (train.py / predict.py)."+
+  "\n\nVISIBLE PAGE TEXT RIGHT NOW:\nHero: "+visibleText('heroWrap',500)+
+  "\nWeather banner: "+visibleText('weatherBanner',400)+
+  "\nPredictor: "+visibleText('predictor',900)+
+  "\nToday dashboard: "+visibleText('today',400)+
+  "\nMap section: "+visibleText('map',500)+
+  "\nHigh-risk section: "+visibleText('areas',600);
+}
+function pageContextAnswer(q){
+  var s=q.toLowerCase();
+  var pageQ=/what is showing|what'?s showing|showing on (this|the) page|on (this|the) page|page (summary|par|pe)|visual|screen par|summary of (this|the) page|explain (this|the) page|project (summary|explain)/.test(s);
+  if(pageQ){
+    if(!currentArea)return "Right now the page is showing “Search your area” everywhere — hero checker, weather banner, predictor, hourly forecast, today dashboard, map and high-risk section have no default area. Search an area above, or type an area name here (for example: Gilgit or Abbottabad), and every heading, description, weather, risk, hourly forecast, terrain, map highlight and this chatbot will change to that area.\nProject visuals on the page: 142 real NASA landslide events, Dasu · 12 highest recorded area, Pakistan map with Dasu/Athmuqam/Chitral pins, interactive folium risk map, model results (Random Forest ROC-AUC 0.682) and high-risk areas table.";
+    return "This page is now showing "+currentArea.name+", "+currentArea.region+" everywhere — headings, descriptions, weather banner, predictor, hourly cards, terrain, today dashboard, map pin, high-risk highlight and chatbot.\n"+selectedAreaSummary()+"\nMap: "+currentArea.name+" is pinned/highlighted; gold points are the 142 real recorded landslides. High-risk areas: "+highRiskListText();
+  }
+  if(/high.?risk areas|which areas are high|areas are high/.test(s)){
+    return "High-risk areas on this page (real NASA dataset): "+highRiskListText()+
+      (currentArea?"\nYour selected area is "+currentArea.name+" — "+(areaEvents(currentArea)!=null?areaEvents(currentArea)+" recorded event(s) near it, and its row is highlighted on the page.":"it is not among the highest-recorded areas in the table, and fewer recorded events does not guarantee safety."):"\nSearch your area and it will be highlighted in this table.");
+  }
+  if(/map|naksha|folium/.test(s)){
+    return "The map section shows a Pakistan map with gold pins for Dasu · 12, Athmuqam · 9 and Chitral · 9, plus the interactive folium risk map where gold points are the 142 real recorded landslides and blue points are comparison points."+
+      (currentArea?" Your selected area "+currentArea.name+" is pinned on the map and highlighted in the high-risk table; today's risk there is "+(selectedRisk?selectedRisk.label+" · "+Math.round(selectedRisk.p*100)+"%":"loading")+".":" Search your area and its pin will appear on the map.");
+  }
+  if(/data|dataset|nasa|srtm|model|gradient|random forest|roc|auc|feature importance|accuracy|result/.test(s)&&!/weather|rain today|hourly/.test(s)){
+    return "Data and model shown on this page: 142 real Pakistan landslide events from the NASA Global Landslide Catalog, SRTM elevation/slope, NASA POWER rainfall for training, 284 labelled rows + SQLite database. Python + scikit-learn: Random Forest ROC-AUC 0.682, Gradient Boosting 0.663, rain-rule baseline 0.490 on unseen regions. Feature importance: elevation 0.32, slope 0.22, latitude 0.17, longitude 0.16, rain_7d 0.10, rain_3d 0.03."+
+      (currentArea?" For your selected area "+currentArea.name+", this model is using elevation "+currentArea.elev+" m, slope "+currentArea.slope+"°"+(selectedWeather?", rain last 3 days "+selectedWeather.rain3+" mm":"")+(selectedRisk?", giving "+selectedRisk.label+" risk · "+Math.round(selectedRisk.p*100)+"%":"")+".":"");
+  }
+  var areaQ=/weather|mausam|temperature|temp|degree|feels|hourly|next hours|ghante|ghanta|today|aaj|risk|safe|travel|safar|terrain|slope|elevation|location|lat|lon|rain|barish|my area|mera area|mere area/.test(s);
+  if(!areaQ)return null;
+  if(!currentArea){
+    return "Please search your area first — type the area name here (for example: Gilgit or Abbottabad) or search it in the checker above. Then today's weather, hourly forecast, landslide risk, terrain, map highlight and every heading on this page will change to your area. I will not show a default area.";
+  }
+  if(/hourly|next hours|ghante|ghanta/.test(s)&&selectedWeather&&selectedWeather.hourly&&selectedWeather.hourly.length){
+    return "🕐 Next hours in "+currentArea.name+": "+hourlyMini(currentArea,selectedWeather,8)+".\nFull next-24-hours weather and risk cards for "+currentArea.name+" are in the predictor section. Source: "+(selectedWeather.hourlySource||selectedWeather.source)+", updated "+selectedWeather.updated+".";
+  }
+  if(/terrain|slope|elevation|location|lat|lon/.test(s)&&!/weather|risk|hourly/.test(s)){
+    var t2=terrainInfo(currentArea);
+    return currentArea.name+", "+currentArea.region+" terrain on this page: "+t2.type+", "+t2.steep.toLowerCase()+" ("+currentArea.slope+"°), elevation "+currentArea.elev.toLocaleString()+" m, location lat "+currentArea.lat+", lon "+currentArea.lon+"."+
+      (selectedRisk?" Today's landslide risk: "+selectedRisk.label+" · "+Math.round(selectedRisk.p*100)+"%. Top reasons: "+selectedRisk.reasons.join(", ")+".":"");
+  }
+  return selectedAreaSummary()+(selectedRisk?"\n"+safetyAdvice(selectedRisk.label):"");
+}
+
 function syncProjectArea(a,w,r){
   selectedWeather=w||null;selectedRisk=r||null;
   var heroSub=document.getElementById('heroSub'),predT=document.getElementById('predictorTitle'),
       todayT=document.getElementById('todayTitle'),todayLead=document.getElementById('todayLead'),
       mapT=document.getElementById('mapTitle'),areasT=document.getElementById('areasTitle'),
-      floatR=document.getElementById('floatRisk'),chatSub=document.querySelector('.chatHead small');
+      floatR=document.getElementById('floatRisk'),chatSub=document.getElementById('chatSub');
   if(!a){
     document.title='SlopeWatch Pakistan — Landslide Risk AI';
     if(heroSub)heroSub.innerHTML='Search your area to see today\'s weather and landslide risk before you travel.';
@@ -801,7 +1027,7 @@ function syncProjectArea(a,w,r){
     if(mapT)mapT.textContent='Where landslides have happened';
     if(areasT)areasT.textContent='Where is landslide risk high?';
     if(floatR)floatR.innerHTML='<b>Search your area</b><small>weather &amp; risk will appear here</small>';
-    highlightSelectedArea(null);return;
+    highlightSelectedArea(null);syncDynamicWriting(null,null,null);return;
   }
   document.title='SlopeWatch — '+a.name+' Landslide Risk';
   if(heroSub)heroSub.innerHTML='Showing <b>'+escHtml(a.name)+', '+escHtml(a.region)+'</b> — live weather, recent rain, terrain, hourly forecast and landslide risk for this area.';
@@ -815,7 +1041,7 @@ function syncProjectArea(a,w,r){
     if(w&&r)floatR.innerHTML='<b>'+r.label+' · '+Math.round(r.p*100)+'%</b><small>'+escHtml(a.name)+' · '+w.rain3+' mm rain (3 days)</small>';
     else floatR.innerHTML='<b>'+escHtml(a.name)+'</b><small>fetching live weather…</small>';
   }
-  highlightSelectedArea(a);
+  highlightSelectedArea(a);syncDynamicWriting(a,w,r);
 }
 function renderSelectedToday(a,w,r){
   var grid=document.getElementById('todayGrid'),note=document.getElementById('todayNote');if(!grid)return;
@@ -1169,21 +1395,21 @@ var chatOpened=false;
 function toggleChat(){var b=document.getElementById('chatBox'),btn=document.getElementById('chatBtn');var open=b.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'💬';
   if(open){setTimeout(function(){var i=document.getElementById('chatInput');if(i&&window.innerWidth>640)i.focus();},60);}
   if(open&&!chatOpened){chatOpened=true;
-    botSay(currentArea?("Hello! I am the SlopeWatch Assistant. Your selected area is "+currentArea.name+" — ask me about its weather, hourly risk or safety, or type another area name to change everything to that area."):"Hello! I am the SlopeWatch Assistant. Search your area above, or just type your area name here, and I will fetch today's live weather and check the landslide risk for you.");}}
+    botSay(currentArea?("Hello! I am the SlopeWatch Assistant. This page is showing "+currentArea.name+" — ask me what is showing on this page, its today's weather, hourly risk, terrain, map or safety, or type another area name to change everything to that area."):"Hello! I am the SlopeWatch Assistant. Search your area above, or just type your area name here, and I will fetch today's live weather and change the whole page to that area. You can also ask: What is showing on this page?");}}
 function addMsg(text,who){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function showTyping(){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg bot typing';d.setAttribute('aria-label','Assistant is typing');d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function hideTyping(d){if(d&&d.parentNode)d.parentNode.removeChild(d);}
 function botSay(t){addMsg(t,'bot');}
 function askChip(btn){document.getElementById('chatInput').value=btn.textContent;sendChat();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.getElementById('chatBox');if(b.classList.contains('open'))toggleChat();}});
-var AI_CONTEXT="You are SlopeWatch Assistant, a helpful English chatbot on the SlopeWatch Pakistan landslide-risk AI project website. Answer the user question correctly, clearly and briefly (under 160 words unless they ask for detail). Always reply in English, even if the user writes Roman Urdu. Real project facts you must not contradict: SlopeWatch predicts Low/Medium/High landslide risk from location, elevation, slope and recent rainfall. Data: 142 real Pakistan landslide events from NASA Global Landslide Catalog (Khyber Pakhtunkhwa 53, Gilgit-Baltistan 41, Azad Kashmir 23, Punjab 10, Balochistan 5, former FATA 4, Sindh 4, Islamabad 2), elevation/slope from SRTM 30m, rainfall from NASA POWER. Highest recorded areas in the dataset: Dasu Kohistan 12 events, Athmuqam Neelum 9, Chitral 9, Muzaffarabad 8, Baffa Mansehra 8, Chilas 7, Skardu 6, Gilgit 6. Models: rain-rule baseline ROC-AUC 0.490, Random Forest 0.682, Gradient Boosting 0.663, spatial split on unseen Gilgit-Baltistan and Azad Kashmir. Rain guide over 3 days: 0-20mm usually low, 20-50 be careful, 50-100 danger rises on steep slopes, 100mm+ very high danger. Emergency in Pakistan: Rescue 1122. This is an AI estimate, not an official warning; for live weather or official warnings tell the user to check Pakistan Meteorological Department and local authorities, do not invent live weather. If the user wants a risk check, the website fetches live weather automatically when they type an area name; never invent live conditions yourself.";
+var AI_CONTEXT="You are SlopeWatch Assistant, a helpful English chatbot on the SlopeWatch Pakistan landslide-risk AI project website. Answer correctly, clearly and briefly (under 220 words unless the user asks for detail or a page summary). Always reply in English, even if the user writes Roman Urdu. You must answer from the LIVE PAGE CONTEXT below — the searched area, today's weather, hourly forecast, risk, terrain, map, high-risk areas, data and model actually showing on the page. Never use a default area: if no area is selected, ask the user to search/type their area name. Never invent live weather, hourly data or risk; use only the page context. Rain guide over 3 days: 0-20mm usually low, 20-50 be careful, 50-100 danger rises on steep slopes, 100mm+ very high danger. Emergency in Pakistan: Rescue 1122. This is an AI estimate, not an official warning.";
 function isLocalIntent(q){
   var s=q.toLowerCase();
   if(chatFlow)return true;
   if(/^(cancel|ruko|stop|band karo)$/.test(s.trim()))return true;
-  if(/check risk in my area|how much rain is dangerous|which areas are high risk|can i travel safely|warning signs before a landslide|what should i do if risk is high/.test(s))return true;
+  if(/check risk in my area|how much rain is dangerous|which areas are high risk|can i travel safely|warning signs before a landslide|what should i do if risk is high|what is showing|showing on (this|the) page|today'?s weather and hourly/.test(s))return true;
   if(/mere area|mera area|risk check karo|barish kitni|kitni barish|nishaniyan|risk high ho|kya karoon/.test(s))return true;
-  if(/landslide|slopewatch|barish|rain|slope|elevation|monsoon|rescue|1122|emergency|travel safely|warning signs|high.?risk areas|dataset|gradient boosting|random forest/.test(s))return true;
+  if(/landslide|slopewatch|barish|rain|slope|elevation|monsoon|rescue|1122|emergency|travel safely|warning signs|high.?risk areas|dataset|gradient boosting|random forest|weather|mausam|hourly|temperature|terrain|map|today|aaj|showing|visual|page summary/.test(s))return true;
   var nums=q.match(/-?\d+(\.\d+)?/g);
   if((s.indexOf('risk')>-1||s.indexOf('check')>-1||s.indexOf('predict')>-1)&&nums&&nums.length>=3)return true;
   var named=(typeof findArea==='function')?findArea(s):null;
@@ -1199,7 +1425,7 @@ function looksLikeAiError(t){
   return false;
 }
 function askPollinations(q){
-  var prompt=AI_CONTEXT+(currentArea?("\nSelected area on the page right now: "+currentArea.name+", "+currentArea.region+" (lat "+currentArea.lat+", lon "+currentArea.lon+", elevation "+currentArea.elev+" m, slope "+currentArea.slope+" degrees)."+(selectedWeather?(" Live weather already fetched: "+selectedWeather.condition+", "+selectedWeather.temp+"°C, rain last 3 days "+selectedWeather.rain3+" mm, updated "+selectedWeather.updated+"."):"")+(selectedRisk?(" Current landslide risk: "+selectedRisk.label+" "+Math.round(selectedRisk.p*100)+"%."):"")):"\nNo area is selected on the page yet; if the user asks about their area, ask them to search/type their area name.")+"\n\nUser question: "+q+"\nAnswer in English:";
+  var prompt=AI_CONTEXT+"\n\n"+buildChatContext()+"\n\nUser question: "+q+"\nAnswer in English, using the live page context above:";
   var url="https://text.pollinations.ai/"+encodeURIComponent(prompt);
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},18000):null;
@@ -1222,6 +1448,11 @@ function sendChat(){var inp=document.getElementById('chatInput'),q=inp.value.tri
   if(chatFlow&&chatFlow.step==="area"){var fa2=findArea(q.toLowerCase());if(fa2){chatFlow=null;autoArea=fa2;}}
   if(!autoArea)autoArea=chatAutoArea(q);
   if(autoArea){chatWeatherAnswer(autoArea).then(done).catch(function(){done(answer(q));});return;}
+  var namedOther=(typeof findArea==='function')?findArea(q.toLowerCase()):null;
+  if(currentArea&&!selectedWeather&&(!namedOther||namedOther===currentArea)&&/weather|risk|hourly|today|aaj|safe|travel|temperature|rain|barish|showing|page|summary/.test(q.toLowerCase())){
+    chatWeatherAnswer(currentArea).then(function(){var pc=pageContextAnswer(q);done(pc||selectedAreaSummary());}).catch(function(){done(pageContextAnswer(q)||answer(q));});return;}
+  var pageAns=pageContextAnswer(q);
+  if(pageAns){setTimeout(function(){done(pageAns);},350);return;}
   if(isLocalIntent(q)){setTimeout(function(){done(answer(q));},450);return;}
   askPollinations(q).then(function(text){done(text);}).catch(function(){done(answer(q));});}
 
@@ -1245,13 +1476,13 @@ function chatWeatherAnswer(a){
     var r=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
     var hourlyLine="";
     if(w.hourly&&w.hourly.length){var cumH=0;
-      hourlyLine="\n🕐 Next hours in "+a.name+": "+w.hourly.slice(0,4).map(function(h){
+      hourlyLine="\n🕐 Next hours in "+a.name+": "+w.hourly.slice(0,6).map(function(h){
         cumH=Math.round((cumH+(parseFloat(h.rain)||0))*10)/10;
         var hr=predictRisk(a.lat,a.lon,(parseFloat(w.rain3)||0)+cumH,a.elev,a.slope);
         return hourLabel(h.time)+" "+h.temp+"°C, rain "+h.rain+" mm, "+hr.label+" risk "+Math.round(hr.p*100)+"%";
       }).join(" · ")+"\nFull next-24-hours cards are in the predictor section (🕐 Next 24 Hours).";
     }
-    return "📍 "+a.name+", "+a.region+" — live weather today: "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+
+    return "📍 "+a.name+", "+a.region+" — the whole page is now showing "+a.name+". Live weather today: "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+
     "\nTerrain: "+terrainInfo(a).type+", "+terrainInfo(a).steep.toLowerCase()+" ("+a.slope+"°), elevation "+a.elev+" m · Location auto-taken: "+a.lat+", "+a.lon+
     "\nRain last 3 days: "+w.rain3+" mm · Rain last 7 days: "+w.rain7+" mm"+(w.rainyDays7!=null?" · Rainy days: "+w.rainyDays7+" of last 7":"")+" · Rain expected today: "+w.todayRain+" mm · Tomorrow: "+w.tomorrowRain+" mm"+
     "\nLandslide risk today: "+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)"+
@@ -1335,7 +1566,7 @@ function answer(q){
   if(/travel|safar|ja sakta|ja sakti|road.*safe|safe.*road/.test(s)){
     var ta=findArea(s);
     if(ta&&nums)return guidedResult(ta,Math.min(600,Math.max(0,+nums[nums.length-1])))+"\nBase your travel decision on this risk — if it is HIGH, postpone your journey.";
-    if(ta){chatFlow={step:"rain",area:ta};return "Safe travel to "+ta.name+", "+ta.region+" depends on the recent rain there. About how much rain has fallen in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
+    if(ta){return "Type just the area name — "+ta.name+" — and I will fetch today's live weather, hourly forecast and landslide risk for "+ta.name+" before you travel.";}
     return "Safe travel depends on your area and the recent rain. I will check it step by step — first, tell me your area.\n"+startGuided();
   }
   if((s.indexOf('risk')>-1||s.indexOf('check')>-1||s.indexOf('predict')>-1)&&nums&&nums.length>=3){
@@ -1345,8 +1576,8 @@ function answer(q){
     return "Risk check — "+na.area.name+", "+na.area.region+" ("+na.distance.toFixed(1)+" km from the nearest area):\n"+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)\nTop reasons: "+r.reasons.join(", ");
   }
   var named=findArea(s);
-  if(named&&/safe|travel|safar/.test(s)&&!(nums&&nums.length)){chatFlow={step:"rain",area:named};return "I can check that for "+named.name+", "+named.region+". About how much rain has fallen there in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
-  if(named&&(/risk|check|predict|barish|rain|khatra/.test(s))&&!(nums&&nums.length)){chatFlow={step:"rain",area:named};return "Let us check "+named.name+", "+named.region+". About how much rain has fallen in the last 3 days (mm)? Light 10–20, moderate 50, heavy 100 or more. Just type the number.";}
+  if(named&&/safe|travel|safar/.test(s)&&!(nums&&nums.length)){return "Type just the area name — "+named.name+" — and I will fetch today's live weather, hourly forecast and landslide risk for "+named.name+" and change the whole page to that area.";}
+  if(named&&(/risk|check|predict|barish|rain|khatra/.test(s))&&!(nums&&nums.length)){return "Type just the area name — "+named.name+" — and I will fetch today's live weather, hourly forecast and landslide risk for "+named.name+" and change the whole page to that area.";}
   if(named&&(/risk|check|predict|barish|rain|khatra/.test(s)||nums)){
     var nrain=(nums&&nums.length)?+nums[nums.length-1]:120;if(!(nrain>=0&&nrain<=600))nrain=120;
     var nr=predictRisk(named.lat,named.lon,nrain,named.elev,named.slope);
