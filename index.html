@@ -615,7 +615,7 @@ body:before{display:none!important}
 <li>You get <b>Low, Medium or High</b> risk, the chance, top reasons and safety advice.</li>
 <li>Or ask the <b>AI assistant</b> (bottom-right) — just type your area name.</li></ol></div>
 <div class="card"><h3>How SlopeWatch stays updated</h3><ol class="plan">
-<li><b>Live weather, automatically:</b> every day, when you open this page or select an area, SlopeWatch fetches fresh weather and recent rainfall for that area (Open-Meteo, with wttr.in as backup) — no manual data entry.</li>
+<li><b>Live weather, automatically:</b> every day, when you open this page or select an area, SlopeWatch fetches fresh weather and recent rainfall for that area (current temperature from wttr.in, rain history from Open-Meteo) — no manual data entry.</li>
 <li><b>Trained on real data:</b> the model was trained on 142 real NASA-recorded Pakistan landslide events, SRTM elevation/slope and rainfall data.</li>
 <li><b>Model updates:</b> when new landslide records are added to the dataset, the training script (<b>train.py</b>) retrains the model and updates its metrics. The website prediction uses the trained model, so results improve as data grows.</li>
 <li><b>Honest limit:</b> this page fetches live weather daily; it does not retrain the machine-learning model inside your browser. Retraining happens with the project training script when new data is added.</li></ol></div>
@@ -627,8 +627,8 @@ body:before{display:none!important}
 <div class="card"><h3>🛰️ NASA Global Landslide Catalog</h3><p><b>Real past landslides.</b> 142 actual recorded landslide events in Pakistan — where and when they happened. This teaches the model which areas slide.</p></div>
 <div class="card"><h3>🏔️ SRTM Elevation Data</h3><p><b>Mountain height and steepness.</b> Satellite terrain data gives each area's elevation and slope — steep, high slopes are more dangerous.</p></div>
 <div class="card"><h3>🌧️ NASA POWER Rainfall</h3><p><b>Past rainfall for training.</b> Historical rain data matched to each landslide event, so the model learns how much rain triggers slides.</p></div>
-<div class="card"><h3>🌦️ Open-Meteo Live Weather</h3><p><b>Today's real weather, daily.</b> When you select an area, SlopeWatch automatically fetches today's temperature, condition, rain in the last 3 and 7 days, and rain expected today and tomorrow.</p></div>
-<div class="card"><h3>☁️ wttr.in (Backup Weather)</h3><p><b>Backup live weather.</b> If the main weather service is busy, SlopeWatch automatically uses this second live source — it never invents weather.</p></div>
+<div class="card"><h3>🌦️ Open-Meteo Rain History</h3><p><b>Real recent rainfall.</b> When you select an area, SlopeWatch automatically fetches rain in the last 3 and 7 days, and rain expected today and tomorrow.</p></div>
+<div class="card"><h3>☁️ wttr.in Live Current Weather</h3><p><b>Real current temperature.</b> The temperature and condition shown are the live current reading for your selected area — never the day's maximum or minimum. SlopeWatch never invents weather.</p></div>
 <div class="card"><h3>📍 Area Locations (Built-in)</h3><p><b>Location taken automatically.</b> Each area name (Gilgit, Swat, Abbottabad…) already carries its real latitude, longitude, elevation and slope inside SlopeWatch — you never type coordinates.</p></div>
 </div>
 <div class="grid g2" style="margin-top:18px">
@@ -768,7 +768,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}
 setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},1600);
 
-/* ===== Live weather auto-fetch (Open-Meteo primary, wttr.in fallback) ===== */
+/* ===== Live weather: wttr.in CURRENT temp/condition primary + Open-Meteo rain history. Current temp is NEVER daily max/min. ===== */
 var WMO={0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light rain showers",81:"Rain showers",82:"Violent rain showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"};
 function openMeteoUrl(a){return "https://api.open-meteo.com/v1/forecast?latitude="+a.lat+"&longitude="+a.lon+"&current=temperature_2m,weather_code,precipitation&daily=precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min&past_days=7&forecast_days=3&timezone=Asia%2FKarachi";}
 function wttrUrl(a){return "https://wttr.in/"+a.lat+","+a.lon+"?format=j1";}
@@ -778,7 +778,7 @@ function parseOpenMeteo(j){
   var d=j.daily.precipitation_sum,today=7; /* past_days=7, forecast_days=3: index 7 = today */
   if(d.length<today+2)throw new Error("openmeteo_short");
   var cur=j.current||{};
-  return {source:"Open-Meteo live weather",temp:(cur.temperature_2m!=null?Math.round(cur.temperature_2m):null),
+  return {source:"Open-Meteo current weather + rain history",temp:(cur.temperature_2m!=null?Math.round(cur.temperature_2m):null),
     condition:WMO[cur.weather_code]||"—",rain3:sumRange(d,today-2,today),rain7:sumRange(d,today-6,today),
     todayRain:Math.round((parseFloat(d[today])||0)*10)/10,tomorrowRain:Math.round((parseFloat(d[today+1])||0)*10)/10,rainyDays3:rainyDaysCount(d,today-2,today),rainyDays7:rainyDaysCount(d,today-6,today),
     updated:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
@@ -789,10 +789,10 @@ function parseWttr(j){
   try{(j.weather[0].hourly||[]).forEach(function(h){todayTotal+=parseFloat(h.precipMM)||0;});}catch(e){}
   var tom=0;try{(j.weather[1].hourly||[]).forEach(function(h){tom+=parseFloat(h.precipMM)||0;});}catch(e){}
   todayTotal=Math.round(todayTotal*10)/10;
-  return {source:"wttr.in live weather (backup)",temp:parseInt(c.temp_C,10),
+  return {source:"wttr.in live current weather",temp:parseInt(c.temp_C,10),feels:(c.FeelsLikeC!=null?parseInt(c.FeelsLikeC,10):null),observed:c.observation_time||null,
     condition:(c.weatherDesc&&c.weatherDesc[0]&&c.weatherDesc[0].value.trim())||"—",
     rain3:todayTotal,rain7:todayTotal,todayRain:todayTotal,tomorrowRain:Math.round(tom*10)/10,rainyDays3:null,rainyDays7:null,
-    note:"Backup source gives today's rain; past-days rain was unavailable, so the estimate uses today's rainfall.",
+    note:"Rain history service was unavailable, so the rain estimate uses today's rainfall from wttr.in (labelled estimate).",
     updated:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
 }
 function fetchJsonTimeout(url,ms){
@@ -802,23 +802,36 @@ function fetchJsonTimeout(url,ms){
     if(timer)clearTimeout(timer);if(!r.ok)throw new Error("http_"+r.status);return r.json();
   }).catch(function(e){if(timer)clearTimeout(timer);throw e;});
 }
-function weatherCacheGet(a){try{var raw=localStorage.getItem("sw_weather_v2_"+a.name);if(!raw)return null;var o=JSON.parse(raw);
-  if(Date.now()-o.at<3600000)return o.w;}catch(e){}return null;}
-function weatherCacheSet(a,w){try{localStorage.setItem("sw_weather_v2_"+a.name,JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
+function weatherCacheGet(a){try{localStorage.removeItem("sw_weather_v2_"+a.name);
+  var raw=localStorage.getItem("sw_weather_v3_"+a.name);if(!raw)return null;var o=JSON.parse(raw);
+  if(Date.now()-o.at<900000)return o.w;localStorage.removeItem("sw_weather_v3_"+a.name);}catch(e){}return null;}
+function weatherCacheSet(a,w){try{localStorage.setItem("sw_weather_v3_"+a.name,JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
 function fetchWeather(a){
   var cached=weatherCacheGet(a);if(cached)return Promise.resolve(cached);
-  return fetchJsonTimeout(openMeteoUrl(a)).then(function(j){var w=parseOpenMeteo(j);weatherCacheSet(a,w);return w;})
-  .catch(function(){return fetchJsonTimeout(wttrUrl(a)).then(function(j){var w=parseWttr(j);weatherCacheSet(a,w);return w;});});
+  /* wttr.in = live CURRENT temperature/condition (primary). Open-Meteo = rain history.
+     Both fetched together; current temp never comes from daily max/min. */
+  var wttrP=fetchJsonTimeout(wttrUrl(a)).then(parseWttr).catch(function(){return null;});
+  var omP=fetchJsonTimeout(openMeteoUrl(a)).then(parseOpenMeteo).catch(function(){return null;});
+  return Promise.all([wttrP,omP]).then(function(res){
+    var cur=res[0],rain=res[1],w;
+    if(cur&&rain){w=cur;w.rain3=rain.rain3;w.rain7=rain.rain7;w.todayRain=rain.todayRain;
+      w.tomorrowRain=rain.tomorrowRain;w.rainyDays3=rain.rainyDays3;w.rainyDays7=rain.rainyDays7;
+      w.note=null;w.source="wttr.in live current weather + Open-Meteo rain history";}
+    else if(cur){w=cur;}
+    else if(rain){w=rain;}
+    else throw new Error("weather_unavailable");
+    w.updated=new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    weatherCacheSet(a,w);return w;});
 }
 function weatherHtml(a,w){
   var rainy=/rain|drizzle|shower|thunderstorm/i.test(w.condition||"")||w.todayRain>0;
   var fx=rainy?"<div class=\"rainFx\" aria-hidden=\"true\"><i style=\"left:12%;animation-duration:.9s\"></i><i style=\"left:28%;animation-duration:1.2s;animation-delay:.2s\"></i><i style=\"left:47%;animation-duration:.8s;animation-delay:.4s\"></i><i style=\"left:66%;animation-duration:1.1s;animation-delay:.1s\"></i><i style=\"left:84%;animation-duration:.95s;animation-delay:.3s\"></i></div>":"";
-  return fx+"<div class=\"weatherTitle\">🌦️ Today's Weather — "+a.name+"</div><div class=\"weatherBigLine\">"+w.condition+(w.temp!=null?" · "+w.temp+"°C":"")+"</div>"+
+  return fx+"<div class=\"weatherTitle\">🌦️ Today's Weather — "+a.name+"</div><div class=\"weatherBigLine\">"+w.condition+(w.temp!=null?" · "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+"</div>"+
   "<div class=\"weatherGrid\">"+
   "<div><small>Rain last 3 days</small><b>"+w.rain3+" mm</b></div>"+
   "<div><small>Rain last 7 days</small><b>"+w.rain7+" mm</b></div>"+
-  "<div><small>Rainy days (last 7)</small><b>"+(w.rainyDays7!=null?w.rainyDays7+" days":"Unavailable (backup)")+"</b></div>"+
-  "<div><small>Rainy days (last 3)</small><b>"+(w.rainyDays3!=null?w.rainyDays3+" days":"Unavailable (backup)")+"</b></div>"+
+  "<div><small>Rainy days (last 7)</small><b>"+(w.rainyDays7!=null?w.rainyDays7+" days":"Unavailable")+"</b></div>"+
+  "<div><small>Rainy days (last 3)</small><b>"+(w.rainyDays3!=null?w.rainyDays3+" days":"Unavailable")+"</b></div>"+
   "<div><small>Rain expected today</small><b>"+w.todayRain+" mm</b></div>"+
   "<div><small>Rain expected tomorrow</small><b>"+w.tomorrowRain+" mm</b></div></div>"+
   "<small>Source: "+w.source+" · Updated: "+w.updated+(w.note?"<br>"+w.note:"")+"</small>";
@@ -829,10 +842,10 @@ function updateWeatherBanner(a,w,r){
       ic=document.getElementById('wbIcon'),rk=document.getElementById('wbRisk'),rv=document.getElementById('wbRiskVal');
   if(!b)return;
   if(t)t.textContent="Today's Weather — "+a.name+", "+a.region;
-  b.textContent=w.condition+(w.temp!=null?" · "+w.temp+"°C":"");
+  b.textContent=w.condition+(w.temp!=null?" · "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"");
   if(ic)ic.textContent=weatherIcon(w.condition);
   if(sub)sub.textContent="Rain last 3 days: "+w.rain3+" mm · Rain last 7 days: "+w.rain7+" mm · Rainy days: "+
-    (w.rainyDays7!=null?w.rainyDays7+" of last 7 days":"past-days unavailable from backup source")+
+    (w.rainyDays7!=null?w.rainyDays7+" of last 7 days":"past-days rain unavailable")+
     " · Rain expected today: "+w.todayRain+" mm · Terrain: "+terrainInfo(a).type+", "+terrainInfo(a).steep.toLowerCase()+
     " · Updated "+w.updated+" ("+w.source+")";
   if(r&&rv){rv.textContent=r.label+" · "+Math.round(r.p*100)+"%";
@@ -871,12 +884,12 @@ function loadTodayDashboard(){
   grid.innerHTML=list.map(function(a,i){return "<button type=\"button\" class=\"card todayCard\" id=\"todayCard"+i+"\" onclick=\"selectTodayArea("+AREAS.indexOf(a)+")\"><b>"+a.name+"</b><br><small>"+a.region+"</small><br><span class=\"badge wait\"><span class=\"spin\"></span>Loading…</span></button>";}).join('');
   var done=0;
   function next(i){
-    if(i>=list.length){if(note)note.textContent="Updated "+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+" · Live weather auto-fetched (cached up to 1 hour to respect free API limits). AI estimate, not an official warning.";return;}
+    if(i>=list.length){if(note)note.textContent="Updated "+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+" · Live weather auto-fetched (current weather cached max 15 minutes). AI estimate, not an official warning.";return;}
     var a=list[i],card=document.getElementById('todayCard'+i);
     fetchWeather(a).then(function(w){
       var r=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
       var cls=r.label==='HIGH'?'high':(r.label==='MEDIUM'?'med':'low');
-      if(card)card.innerHTML="<b>"+a.name+"</b><br><small>"+a.region+" · "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+"</small><br><span class=\"badge "+cls+"\">"+r.label+" · "+Math.round(r.p*100)+"%</span><br><small>Rain last 3 days: "+w.rain3+" mm"+(w.rainyDays7!=null?" · Rainy "+w.rainyDays7+"/7 days":"")+" · Today: "+w.todayRain+" mm</small>";
+      if(card)card.innerHTML="<b>"+a.name+"</b><br><small>"+a.region+" · "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+"</small><br><span class=\"badge "+cls+"\">"+r.label+" · "+Math.round(r.p*100)+"%</span><br><small>Rain last 3 days: "+w.rain3+" mm"+(w.rainyDays7!=null?" · Rainy "+w.rainyDays7+"/7 days":"")+" · Today: "+w.todayRain+" mm</small>";
     }).catch(function(){
       if(card)card.innerHTML="<b>"+a.name+"</b><br><small>"+a.region+"</small><br><span class=\"badge wait\">Weather unavailable</span><br><small>Tap to retry in the predictor</small>";
     }).then(function(){done++;next(i+1);});
@@ -912,9 +925,9 @@ function syncHeroChecker(a,w,r){
   var rainy=/rain|drizzle|shower|thunderstorm/i.test(w.condition||"")||w.todayRain>0;
   box.className='heroResult '+(r.label==='HIGH'?'high':(r.label==='MEDIUM'?'med':'low'))+(rainy?' rainy':'');
   if(icon)icon.textContent=weatherIcon(w.condition);
-  if(txt)txt.textContent=a.name+": "+w.condition+(w.temp!=null?" · "+w.temp+"°C":"");
+  if(txt)txt.textContent=a.name+": "+w.condition+(w.temp!=null?" · "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"");
   if(sub)sub.textContent="Rain last 3 days: "+w.rain3+" mm · Rain last 7 days: "+w.rain7+" mm · Rainy days: "+
-    (w.rainyDays7!=null?w.rainyDays7+" of last 7":"past-days unavailable (backup)")+
+    (w.rainyDays7!=null?w.rainyDays7+" of last 7":"past-days rain unavailable")+
     " · Rain expected today: "+w.todayRain+" mm · Updated "+w.updated;
   if(gauge)gauge.style.setProperty('--pct',pct);
   if(gv)gv.textContent=pct+"%";
@@ -1021,7 +1034,7 @@ function chatAutoArea(q){
 function chatWeatherAnswer(a){
   return fetchWeather(a).then(function(w){
     var r=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
-    return "📍 "+a.name+", "+a.region+" — live weather today: "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+
+    return "📍 "+a.name+", "+a.region+" — live weather today: "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+
     "\nTerrain: "+terrainInfo(a).type+", "+terrainInfo(a).steep.toLowerCase()+" ("+a.slope+"°), elevation "+a.elev+" m · Location auto-taken: "+a.lat+", "+a.lon+
     "\nRain last 3 days: "+w.rain3+" mm · Rain last 7 days: "+w.rain7+" mm"+(w.rainyDays7!=null?" · Rainy days: "+w.rainyDays7+" of last 7":"")+" · Rain expected today: "+w.todayRain+" mm · Tomorrow: "+w.tomorrowRain+" mm"+
     "\nLandslide risk today: "+r.label+"  p = "+r.p.toFixed(2)+" ("+Math.round(r.p*100)+"%)"+
