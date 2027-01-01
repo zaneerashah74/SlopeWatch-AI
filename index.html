@@ -1130,10 +1130,11 @@ function renderHourly(a,w){
    - Each model temperature is elevation-corrected toward the area elevation
      (partial lapse rate 3.25C per 1000 m, capped at +/-2.5C, because the
      models already downscale part of the way).
-   - Cold-valley regime: if GFS is >=4C colder than the other models in a
-     northern high area, the valley is holding cold air that the warm models
-     miss, so GFS + wttr.in carry most weight (wttr clamped near GFS so a
-     far-off station cannot drag the result).
+   - Cold-valley regimes: if GFS is >=4C colder than the other models in a
+     northern high area, GFS carries 92% (wttr clamped to GFS +/-2). If the
+     wttr.in station is >=6C colder than every model (or Open-Meteo failed
+     in the browser, leaving only wttr + MET), wttr carries 96% with an
+     elevation warm correction for areas below 1500 m. See ensembleWeather.
    - Normal regime: weighted blend, sources >6C from the median rejected.
    - Current temperature is interpolated to the exact Pakistan-time minute;
      hourly cards are the ensemble at each exact hour. */
@@ -1167,7 +1168,9 @@ function parseOpenMeteo(j,a){
   if(!Object.keys(models).length)throw new Error("openmeteo_nomodels");
   var dtimes=(j.daily&&j.daily.time)||[],today=dtimes.indexOf(karachiDateStr(0));
   function dailyMedian(idx){var vals=OM_MODELS.map(function(m){var arr=j.daily&&j.daily["precipitation_sum_"+m];
-    return arr?parseFloat(arr[idx]):NaN;});var med=medianOf(vals);return med==null?null:Math.round(med*10)/10;}
+    return arr?parseFloat(arr[idx]):NaN;});var med=medianOf(vals);
+    if(med==null&&j.daily&&j.daily.precipitation_sum)med=parseFloat(j.daily.precipitation_sum[idx]);
+    return med==null||!isFinite(med)?null:Math.round(med*10)/10;}
   var rainOk=today>=7&&dtimes.length>=today+2,rain3=null,rain7=null,rd3=null,rd7=null;
   if(rainOk){var d7=[],d3=[],i,v;
     for(i=today-7;i<=today-1;i++){v=dailyMedian(i);if(v==null){rainOk=false;break;}d7.push(v);}
@@ -1264,8 +1267,8 @@ function fetchJsonRetry(url,ms,delays){
     .catch(function(e){if(i+1<delays.length)return attempt(i+1);throw e;});}
   return attempt(0);
 }
-function weatherCacheKey(a){return "sw_weather_v8_"+a.name+"|"+a.lat+","+a.lon;}
-function weatherCacheGet(a){try{["v2","v3","v4","v5","v6","v7"].forEach(function(v){localStorage.removeItem("sw_weather_"+v+"_"+a.name);localStorage.removeItem("sw_weather_"+v+"_"+a.name+"|"+a.lat+","+a.lon);});
+function weatherCacheKey(a){return "sw_weather_v9_"+a.name+"|"+a.lat+","+a.lon;}
+function weatherCacheGet(a){try{["v2","v3","v4","v5","v6","v7","v8"].forEach(function(v){localStorage.removeItem("sw_weather_"+v+"_"+a.name);localStorage.removeItem("sw_weather_"+v+"_"+a.name+"|"+a.lat+","+a.lon);});
   var raw=localStorage.getItem(weatherCacheKey(a));if(!raw)return null;var o=JSON.parse(raw);
   if(Date.now()-o.at<600000&&o.w&&o.w.rainKnown)return o.w;localStorage.removeItem(weatherCacheKey(a));}catch(e){}return null;}
 function weatherCacheSet(a,w){try{if(w&&w.rainKnown&&w.temp!=null)localStorage.setItem(weatherCacheKey(a),JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
@@ -1282,6 +1285,19 @@ function fetchWttr(a){
   }).catch(function(){return null;});
 }
 function fetchMet(a){return fetchJsonRetry(metUrl(a),10000,[0,1500]).then(function(j){return parseMet(j,a);}).catch(function(){return null;});}
+function fetchOpenMeteo(a){
+  return fetchJsonRetry(openMeteoUrl(a),10000,[0,1500]).then(function(j){return parseOpenMeteo(j,a);})
+  .catch(function(){
+    /* Multi-model call can fail (rate-limit/timeout in some browsers) while a
+       small GFS-only call still answers. GFS is the cold-valley model, so
+       recovering it matters more than the warm models. */
+    var gfsUrl="https://api.open-meteo.com/v1/gfs?latitude="+a.lat+"&longitude="+a.lon+
+      "&current=temperature_2m,weather_code,precipitation,apparent_temperature,relative_humidity_2m,wind_speed_10m"+
+      "&hourly=temperature_2m,precipitation,weather_code,precipitation_probability"+
+      "&daily=precipitation_sum,weather_code&past_days=7&forecast_days=3&timezone=Asia%2FKarachi";
+    return fetchJsonRetry(gfsUrl,10000,[0]).then(function(j){return parseOpenMeteo(j,a);});
+  }).catch(function(){return null;});
+}
 function fetchWeather(a){
   var cached=weatherCacheGet(a);if(cached)return Promise.resolve(cached);
   /* Sequential ensemble fetch (never a parallel burst, so no rate-limit storms):
@@ -1291,7 +1307,7 @@ function fetchWeather(a){
      4) Open-Meteo ERA5 archive rain history only if rain is still missing.
      The displayed temperature/hourly are the calibrated ensemble of every
      source that answered; risk uses ensemble rain + terrain. */
-  return fetchJsonRetry(openMeteoUrl(a),10000,[0,1500]).then(function(j){return parseOpenMeteo(j,a);}).catch(function(){return null;})
+  return fetchOpenMeteo(a)
   .then(function(om){return fetchWttr(a).then(function(wt){return {om:om,wt:wt};});})
   .then(function(r){return fetchMet(a).then(function(met){r.met=met;return r;});})
   .then(function(r){
@@ -1312,15 +1328,37 @@ function ensembleWeather(a,om,wt,met,arch){
   if(wt&&wt.temp!=null)curSrc.wttr=wt.temp;
   var otherModels=["ecmwf_ifs025","icon_seamless","gem_seamless","met"].map(function(k){return curSrc[k];});
   var otherMed=medianOf(otherModels);
-  var coldPool=!!(a.lat>=34.8&&a.elev>=850&&curSrc.gfs_seamless!=null&&otherMed!=null&&(otherMed-curSrc.gfs_seamless)>=4);
-  var baseWeights=coldPool?
-    {gfs_seamless:0.82,wttr:0.12,ecmwf_ifs025:0.02,icon_seamless:0.02,gem_seamless:0.01,met:0.01}:
+  /* Cold-valley regimes (northern high valleys only; Swat/Murree unaffected).
+     BUG FIXED: the old regime required GFS, so when the Open-Meteo call failed
+     in the browser (daily limit) only wttr.in (-5C) + MET (+6C) remained and
+     the NORMAL weights renormalised to wttr 0.05 vs MET 0.10, showing +3C
+     for Chilas/Gilgit. The station regime below needs no GFS.
+     - gfsCold: GFS >=4C colder than warm models (Chilas GFS -1 vs +5..6):
+       trust GFS almost fully; wttr (-5, coarse grid) clamped to GFS +/-2.
+     - stationCold: wttr >=6C colder than warm models AND (no GFS, or GFS
+       also >=6C warmer than wttr, e.g. Gilgit wttr -5 vs models +6): the
+       live station is seeing a cold pool every model misses, so wttr
+       carries 96%. wttr's coarse grid represents a ~1500 m valley, so
+       lower areas get an elevation warm correction (Chilas 1265 m: +4C,
+       turning wttr -5 into -1; Gilgit 1500 m: no correction, stays -5). */
+  var northernHigh=(a.lat>=34.8&&a.elev>=850);
+  var gfsCold=!!(northernHigh&&curSrc.gfs_seamless!=null&&otherMed!=null&&(otherMed-curSrc.gfs_seamless)>=4);
+  var stationCold=!!(northernHigh&&curSrc.wttr!=null&&otherMed!=null&&(otherMed-curSrc.wttr)>=6&&
+    (curSrc.gfs_seamless==null||(curSrc.gfs_seamless-curSrc.wttr)>=6));
+  var coldPool=gfsCold||stationCold;
+  var wttrCorr=stationCold?Math.min(4,Math.max(0,(1500-a.elev)*0.017)):0;
+  var baseWeights=stationCold?
+    {wttr:0.96,gfs_seamless:0.01,ecmwf_ifs025:0.01,icon_seamless:0.01,gem_seamless:0.005,met:0.005}:
+    gfsCold?
+    {gfs_seamless:0.92,wttr:0.02,ecmwf_ifs025:0.02,icon_seamless:0.02,gem_seamless:0.01,met:0.01}:
     {gfs_seamless:0.30,ecmwf_ifs025:0.25,icon_seamless:0.20,gem_seamless:0.10,met:0.10,wttr:0.05};
-  function ensembleAt(ms){
+  function ensembleAt(ms,isNow){
     var src=sourcesAt(ms),keys=Object.keys(src);
     if(!keys.length)return null;
-    if(coldPool&&src.wttr!=null&&src.gfs_seamless!=null)
-      src.wttr=Math.max(src.gfs_seamless-4,Math.min(src.gfs_seamless+4,src.wttr));
+    if(isNow&&wt&&wt.temp!=null)src.wttr=wt.temp;
+    if(stationCold&&src.wttr!=null)src.wttr=src.wttr+wttrCorr;
+    if(gfsCold&&src.wttr!=null&&src.gfs_seamless!=null)
+      src.wttr=Math.max(src.gfs_seamless-2,Math.min(src.gfs_seamless+2,src.wttr));
     if(!coldPool&&keys.length>=4){
       var med=medianOf(keys.map(function(k){return src[k];}));
       var kept=keys.filter(function(k){return Math.abs(src[k]-med)<=6;});
@@ -1328,7 +1366,7 @@ function ensembleWeather(a,om,wt,met,arch){
     var tw=0,sum=0;
     keys.forEach(function(k){var wgt=baseWeights[k]||0.05;tw+=wgt;sum+=wgt*src[k];});
     return tw?sum/tw:null;}
-  var ensNow=ensembleAt(nowMs);
+  var ensNow=ensembleAt(nowMs,true);
   if(ensNow==null)throw new Error("weather_unavailable");
   var srcVals=Object.keys(curSrc).map(function(k){return curSrc[k];});
   var rangeLo=Math.round(Math.min.apply(null,srcVals)),rangeHi=Math.round(Math.max.apply(null,srcVals));
@@ -1358,8 +1396,10 @@ function ensembleWeather(a,om,wt,met,arch){
     rainyDays3:null,rainyDays7:null,hourly:hourly.length?hourly:null,
     hourlySource:"SlopeWatch weather ensemble (GFS/ECMWF/ICON/GEM + wttr.in + MET Norway)",hourlyStep:null,
     tempRange:(rangeLo===rangeHi?rangeLo+"°C":rangeLo+"°C to "+rangeHi+"°C"),
-    ensembleNote:(coldPool?
-      "Cold-valley calibration: models disagreed here (source range "+rangeLo+"°C to "+rangeHi+"°C), so the ensemble weighted the cold-valley GFS model and the live wttr.in reading most, elevation-corrected for "+a.name+" ("+a.elev+" m).":
+    ensembleNote:(stationCold?
+      "Cold-valley calibration: models disagreed here (source range "+rangeLo+"°C to "+rangeHi+"°C), so the ensemble weighted the live wttr.in station reading most, elevation-corrected for "+a.name+" ("+a.elev+" m).":
+      gfsCold?
+      "Cold-valley calibration: models disagreed here (source range "+rangeLo+"°C to "+rangeHi+"°C), so the ensemble weighted the cold-valley GFS model most, elevation-corrected for "+a.name+" ("+a.elev+" m).":
       "Ensemble of "+srcVals.length+" weather sources (range "+rangeLo+"°C to "+rangeHi+"°C), elevation-corrected for "+a.name+" ("+a.elev+" m), far-outlier readings rejected."),
     note:null,updated:new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
   if(om&&om.feelsOffset!=null)w.feels=Math.round(ensNow+om.feelsOffset);
