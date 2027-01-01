@@ -398,6 +398,51 @@ section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#d
 .hero{background:radial-gradient(900px 500px at 85% 15%,rgba(37,99,235,.18),transparent 60%),linear-gradient(100deg,rgba(2,4,10,.97) 30%,rgba(3,7,20,.88) 62%,rgba(2,4,10,.82)),var(--sw-bg) center/cover fixed!important}
 section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#datasources,#team{background-image:linear-gradient(rgba(2,4,10,.98),rgba(3,7,20,.97)),var(--sw-bg)!important;background-size:cover;background-position:center;background-attachment:fixed}
 </style>
+
+<style>
+/* Zaneera final: dark navy + black map pictures, no green UI, same blurred transparent landslide background on every section */
+:root{--teal:#60a5fa;--teal2:#1d4ed8;--line:rgba(96,165,250,.28)}
+body{background:#02040a}
+body:before{content:"";position:fixed;inset:-48px;z-index:0;background:var(--sw-bg) center/cover no-repeat;filter:blur(16px) brightness(.5) saturate(.65);opacity:.42;pointer-events:none}
+.hero{background:radial-gradient(900px 500px at 85% 15%,rgba(37,99,235,.20),transparent 60%),linear-gradient(100deg,rgba(2,4,10,.93) 28%,rgba(3,7,20,.80) 62%,rgba(2,4,10,.72))!important}
+section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#datasources,#team,.weatherBanner{background-image:linear-gradient(rgba(2,4,10,.92),rgba(5,11,29,.90))!important;background-color:transparent!important}
+footer{background:rgba(1,2,8,.92)!important}
+.hero,section,.weatherBanner,footer{position:relative;z-index:1}
+nav{position:fixed;z-index:50}
+/* green UI -> dark navy blue (buttons, badges, kickers, LOW risk, gauges, bars) */
+.btn,#heroCheckBtn,#checkBtn,.chatIn button{background:linear-gradient(120deg,#0a1a3f,#1d4ed8 58%,#2563eb)!important;color:#fff!important;box-shadow:0 16px 36px rgba(29,78,216,.42)!important}
+.btn.ghost{background:rgba(3,7,20,.66)!important;border-color:rgba(147,197,253,.6)!important;color:#dbeafe!important}
+.kicker,.eyebrow,.wbTitle,.weatherBox b,.role,.who,details.advanced summary{color:#93c5fd!important}
+.badge.low{background:#0a1a3f!important;color:#bfdbfe!important}
+.wbRisk.low b,.heroResult.low #heroRiskVal{color:#60a5fa!important}
+.heroResult.low{border-color:rgba(96,165,250,.65)!important}
+.heroResult.low .hcGauge{background:conic-gradient(#2563eb calc(var(--pct)*1%),rgba(96,165,250,.16) 0)!important}
+.bar i,.terrainBar{background:linear-gradient(90deg,#2563eb,#fbbf24,#ef4444)!important}
+.gaugeArc{background:conic-gradient(from 270deg at 50% 100%,#2563eb 0deg 60deg,#fbbf24 60deg 120deg,#ef4444 120deg 180deg,transparent 180deg)!important}
+#chatBtn{background:linear-gradient(140deg,#1d4ed8,#0a1a3f)!important}
+#chatChips button{border-color:#2563eb!important;color:#93c5fd!important;background:#050b1d!important}
+#chatChips button:hover{background:#1d4ed8!important;color:#fff!important}
+.msg.user{background:#1d4ed8!important}
+.spin{border-top-color:#60a5fa!important}
+.card.must{border-top-color:#2563eb!important}
+/* 1st picture: Pakistan map Dasu/Chitral pins - dark navy + black, slight transparent */
+.mapimg.mapBlob{background:linear-gradient(135deg,rgba(212,175,55,.9),rgba(29,78,216,.95) 45%,#02040a 75%,rgba(37,99,235,.85))!important;background-color:#02040a}
+.mapimg.mapBlob img{opacity:.86;filter:grayscale(.72) sepia(.55) hue-rotate(178deg) saturate(1.15) brightness(.58) contrast(1.12)}
+.mapimg.mapBlob:after{content:"";position:absolute;inset:3px;border-radius:25px;background:linear-gradient(160deg,rgba(3,7,20,.42),rgba(2,4,10,.18) 45%,rgba(5,11,29,.5));pointer-events:none;z-index:1}
+.mapimg.mapBlob .mapPin,.mapimg.mapBlob .mapLegend{z-index:3}
+.mapPin{background:rgba(2,4,10,.88)!important;border-color:rgba(96,165,250,.85)!important;color:#dbeafe!important}
+.mapLegend{background:rgba(2,4,10,.88)!important;border-color:rgba(96,165,250,.65)!important;color:#dbeafe!important}
+/* 2nd picture: changed dark navy mountain, blurred + slight transparent */
+.slopeArch{background:linear-gradient(135deg,rgba(37,99,235,.95),#02040a 55%,rgba(29,78,216,.9))!important;background-color:#02040a}
+.slopeArch .slopePhoto{opacity:.84;filter:blur(1.4px) brightness(.62) saturate(.68) hue-rotate(8deg) contrast(1.06);transform:scale(1.03)}
+.slopeArch:after{content:"";position:absolute;inset:3px;border-radius:25px;background:linear-gradient(160deg,rgba(5,11,29,.46),rgba(2,4,10,.16) 48%,rgba(3,7,20,.55));pointer-events:none;z-index:1}
+.slopeArch .mapPin,.slopeArch .mapLegend{z-index:3}
+/* live folium frame dark navy/black, iframe slightly transparent over black */
+.mapFrame{background:linear-gradient(135deg,rgba(37,99,235,.95),#02040a 55%,rgba(212,175,55,.75))!important;background-color:#02040a}
+.mapFrameHead{background:rgba(2,4,10,.97)!important}
+.mapFrame iframe{background:#02040a!important;opacity:.94}
+@media(prefers-reduced-motion:reduce){body:before{filter:blur(16px) brightness(.5) saturate(.65)}}
+</style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
@@ -443,7 +488,7 @@ section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#d
 <div class="card"><p class="quote">“We learn of slides when the road is blocked.”</p><div class="who">Ahmed — villager</div></div>
 <div class="card"><p class="quote">“No simple tool to check risk by location.”</p><div class="who">Sara — civil engineering student</div></div>
 </div>
-<div class="hmw" style="margin-top:34px"><div class="kicker" style="color:#7dd3d8">2 · How Might We…?</div>
+<div class="hmw" style="margin-top:34px"><div class="kicker" style="color:#93c5fd">2 · How Might We…?</div>
 <p>How might we warn mountain road users which slopes are most likely to slide after heavy rain, <b>before it happens?</b></p></div>
 </div></section>
 <section id="solution"><div class="wrap reveal">
@@ -486,7 +531,7 @@ section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#d
 <p class="note">Try it in chat too — just type your area name, for example: “Gilgit” or “Is Swat safe today?”</p>
 </div>
 <div class="result" id="resultCard">
-<div class="kicker" style="color:#7dd3d8">Today's predicted landslide risk</div>
+<div class="kicker" style="color:#93c5fd">Today's predicted landslide risk</div>
 <div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Loading live weather…</div>
 <div class="prob" id="riskArea" style="font-weight:700;margin-top:8px"></div>
 <div class="bar"><i id="riskBar"></i></div><div class="gaugeWrap"><div class="gauge" aria-hidden="true"><div class="gaugeArc"></div><div class="gaugeNeedle" id="gaugeNeedle"></div><div class="gaugeHub"></div></div><div class="gaugeLab">Risk gauge<br><b id="gaugeVal">—</b><br>Low · Medium · High</div></div>
@@ -522,7 +567,7 @@ section,section.alt,#problem,#solution,#predictor,#today,#results,#map,#areas,#d
 <div class="card"><h3>Explore the data</h3><p>142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
 <p style="margin-top:12px"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
 <div class="btns"><a class="btn" href="risk_map.html">Open folium risk map</a></div>
-<div class="slopeArch"><img class="slopePhoto" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2400&q=88" alt="Steep foggy mountain slope above a winding mountain road" loading="lazy"><span class="mapPin" style="top:14px;left:16px">⚠️ Steep slope zone</span><span class="mapLegend">Rain + steep slope = higher risk</span></div></div>
+<div class="slopeArch"><img class="slopePhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" alt="Dark navy mountain slope under a night sky" loading="lazy"><span class="mapPin" style="top:14px;left:16px">⚠️ Steep slope zone</span><span class="mapLegend">Rain + steep slope = higher risk</span></div></div>
 </div></div>
 <div class="mapFrame"><div class="mapFrameHead"><b>🗺️ Live Risk Map</b><span>Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
 <div class="btns"><a class="btn" href="risk_map.html" target="_blank" rel="noopener">Open full-screen risk map ↗</a></div>
