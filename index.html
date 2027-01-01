@@ -484,27 +484,27 @@ body:before{display:none!important}
 <body>
 <nav><div class="wrap"><div class="logo">Slope<span>Watch</span></div>
 <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="links" id="navLinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#predictor">Risk Predictor</a><a href="#results">Results</a><a href="#map">Map</a><a href="#areas">High-Risk Areas</a><a href="#datasources">Data Sources</a><a href="#team">Team</a></div></div></nav>
-<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1"><b>MEDIUM · 62%</b><small>Gilgit · 120 mm rain</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
+<header class="hero"><div class="particles" aria-hidden="true"><i style="left:8%;top:72%;animation-duration:9s"></i><i style="left:18%;top:82%;animation-duration:12s;animation-delay:1s"></i><i style="left:46%;top:78%;animation-duration:10s;animation-delay:2s"></i><i style="left:68%;top:86%;animation-duration:13s;animation-delay:.5s"></i><i style="left:88%;top:70%;animation-duration:11s;animation-delay:1.6s"></i><i style="left:58%;top:62%;animation-duration:14s;animation-delay:2.6s"></i></div><div class="heroScene" aria-hidden="true"><div class="earthWrap"><div class="orbitRing"><i class="satellite"></i></div><div class="earthGlobe"></div><div class="earthGlow"></div></div><div class="floatCard fc1" id="floatRisk"><b>Search your area</b><small>weather &amp; risk will appear here</small></div><div class="floatCard fc2"><b>142 events</b><small>real NASA records</small></div><div class="floatCard fc3"><b>Dasu · 12</b><small>highest recorded area</small></div></div><div class="slopeScene" aria-hidden="true"><div class="slopeHill"></div><div class="slopeRoad"></div><div class="slopeSign">⚠<small>LANDSLIDE<br>ZONE</small></div><div class="slopeRocks"><i></i><i></i><i></i></div></div><div class="mtnLayer mtnBack" aria-hidden="true"></div><div class="mtnLayer mtnFront" aria-hidden="true"></div><div class="wrap" id="heroWrap">
 <div class="eyebrow">⚠ Landslide Risk Predictor · Pakistan Mountain Areas</div>
 <h1>SlopeWatch — Landslide Risk Predictor</h1>
-<p class="heroSub">Check today's weather and landslide risk in your area before you travel. Just select your area — SlopeWatch fetches live weather and recent rain itself, then tells you <b>Low, Medium or High</b> risk with the main reasons.</p>
+<p class="heroSub" id="heroSub">Check today's weather and landslide risk in your area before you travel. Just select your area — SlopeWatch fetches live weather and recent rain itself, then tells you <b>Low, Medium or High</b> risk with the main reasons.</p>
 <div class="btns"><a class="btn" href="#predictor">Check landslide risk</a><a class="btn ghost" href="risk_map.html">Open interactive risk map</a></div>
 <div class="heroChecker" id="heroChecker">
 <h2>🌦️ Check Weather &amp; Landslide Risk — Right Here</h2>
 <p class="hcSub">Search or select your area. SlopeWatch itself fetches today's live weather, recent rain and terrain — you enter nothing else.</p>
 <div class="hcRow">
 <div><label for="heroAreaSearch">Search your area</label>
-<input id="heroAreaSearch" type="search" placeholder="Type area… e.g. Abbottabad" list="heroAreaList" autocomplete="off" oninput="heroFilterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();heroCheck();}">
+<input id="heroAreaSearch" type="search" placeholder="Search your area" list="heroAreaList" autocomplete="off" oninput="heroFilterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();heroCheck();}">
 <datalist id="heroAreaList"></datalist></div>
 <div><label for="heroAreaSelect">Or select your area</label>
 <select id="heroAreaSelect" onchange="heroFillArea()"></select></div>
 <button type="button" id="heroCheckBtn" onclick="heroCheck()">Check Weather &amp; Landslide Risk</button>
 </div>
-<p id="heroHint" aria-live="polite">Live weather loads automatically for the selected area.</p>
+<p id="heroHint" aria-live="polite">Search your area to see weather and landslide risk.</p>
 <div class="heroResult" id="heroResult" role="button" tabindex="0" title="Open full predictor" onclick="document.getElementById('predictor').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'){document.getElementById('predictor').scrollIntoView({behavior:'smooth'});}">
 <div class="hcIconWrap"><span id="heroWxIcon">🌦️</span><span class="heroRain" aria-hidden="true"><i style="left:18%"></i><i style="left:38%;animation-delay:.2s"></i><i style="left:58%;animation-delay:.45s"></i><i style="left:78%;animation-delay:.1s"></i></span></div>
-<div><div id="heroWxText">Loading live weather…</div><div id="heroWxSub">Weather, rain and risk will appear here.</div></div>
-<div class="hcGaugeWrap"><div class="hcGauge" id="heroGauge"><b id="heroGaugeVal">—</b></div><div id="heroRiskVal">CHECKING…</div></div>
+<div><div id="heroWxText">Search your area</div><div id="heroWxSub">Search your area to see weather and landslide risk.</div></div>
+<div class="hcGaugeWrap"><div class="hcGauge" id="heroGauge"><b id="heroGaugeVal">—</b></div><div id="heroRiskVal">SEARCH AREA</div></div>
 </div>
 <a class="hcFull" href="#predictor">See full details, terrain and safety advice ↓</a> · <a class="hcFull" href="#hourlyForecast">🕐 Next 24 hours: weather &amp; risk every hour ↓</a>
 </div>
@@ -515,7 +515,7 @@ body:before{display:none!important}
 <div class="stat"><b>0.682</b><small>Random Forest ROC-AUC (unseen regions)</small></div>
 <div class="stat"><b>3</b><small>models compared vs rain-rule baseline</small></div>
 </div></div></header>
-<div class="weatherBanner" id="weatherBanner" aria-live="polite"><div class="wrap"><div class="wbInner"><div class="wbIcon" id="wbIcon">🌦️</div><div class="wbMain"><div class="wbTitle" id="wbTitle">Today's Weather</div><div class="wbBig" id="wbBig">Loading live weather…</div><div class="wbSub" id="wbSub">Select your area below — weather, rain and landslide risk update automatically.</div></div><div class="wbRisk" id="wbRisk"><small>Today's landslide risk</small><b id="wbRiskVal">—</b></div></div></div></div>
+<div class="weatherBanner" id="weatherBanner" aria-live="polite"><div class="wrap"><div class="wbInner"><div class="wbIcon" id="wbIcon">🌦️</div><div class="wbMain"><div class="wbTitle" id="wbTitle">Today's Weather</div><div class="wbBig" id="wbBig">Search your area</div><div class="wbSub" id="wbSub">Search your area to see weather and landslide risk.</div></div><div class="wbRisk" id="wbRisk"><small>Today's landslide risk</small><b id="wbRiskVal">—</b></div></div></div></div>
 
 <section id="problem"><div class="wrap reveal">
 <div class="kicker">1 · The Problem</div><h2>No warning for a specific slope</h2>
@@ -544,32 +544,32 @@ body:before{display:none!important}
 <p class="note">Poster sample was illustrative (HIGH, p = 0.82). The real trained model gives <b>MEDIUM, p = 0.62</b> for the same input — we show the real result, not the poster number.</p>
 </div></section>
 <section class="alt" id="predictor"><div class="wrap reveal">
-<div class="kicker">4 · How It Works — Live Demo</div><h2>Check today's landslide risk in your area</h2>
+<div class="kicker">4 · How It Works — Live Demo</div><h2 id="predictorTitle">Check today's landslide risk in your area</h2>
 <p class="lead">Just <b>select your area name</b> — you do not need latitude, longitude or rain numbers. SlopeWatch automatically fetches today's live weather for that area, checks the recent rain, and tells you the landslide risk.</p>
 <div class="pred">
 <div class="card">
 <label for="areaSearch">Search your area</label>
-<input id="areaSearch" class="areaSearch" type="search" placeholder="Type area name… e.g. Gilgit, Swat, Abbottabad" oninput="filterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAreaNow();}" list="areaList" autocomplete="off">
+<input id="areaSearch" class="areaSearch" type="search" placeholder="Search your area" oninput="filterAreas()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchAreaNow();}" list="areaList" autocomplete="off">
 <datalist id="areaList"></datalist>
 <label for="areaSelect">Select your area</label>
 <select id="areaSelect" onchange="fillArea()"></select>
-<p class="note" id="areaHint">SlopeWatch will fetch live weather automatically.</p>
-<div class="weatherBox" id="weatherBox"><div class="weatherTitle">🌦️ Today's Weather</div><span class="spin"></span>Loading live weather…</div>
-<div class="autoPanel" id="autoPanel" aria-live="polite"></div>
+<p class="note" id="areaHint">Search your area to see weather and landslide risk.</p>
+<div class="weatherBox" id="weatherBox"><div class="weatherTitle">🌦️ Today's Weather</div><div class="weatherBigLine">Search your area</div><small>Search your area to see weather and landslide risk.</small></div>
+<div class="autoPanel" id="autoPanel" aria-live="polite"><h3>🏔️ Terrain &amp; location</h3><div class="autoSub">Search your area — terrain, elevation, slope and location will appear here automatically.</div></div>
 <button type="button" class="btn" id="checkBtn" style="margin-top:18px;width:100%;font-size:1.05rem" onclick="checkToday()">Check today's landslide risk</button>
 <details class="advanced" id="advancedBox"><summary>Advanced (optional) — manual location &amp; rain</summary>
-<label for="lat">Latitude (Pakistan: 23–38)</label><input id="lat" type="number" step="0.01" value="35.92">
-<label for="lon">Longitude (Pakistan: 60–78)</label><input id="lon" type="number" step="0.01" value="74.31">
-<label for="rain">Rain last 3 days (mm) — auto-filled from live weather</label><input id="rain" type="number" step="1" value="0">
-<label for="elev">Elevation (m)</label><input id="elev" type="number" step="1" value="1500">
-<label for="slope">Slope (degrees)</label><input id="slope" type="number" step="0.1" value="24">
+<label for="lat">Latitude (Pakistan: 23–38)</label><input id="lat" type="number" step="0.01" placeholder="Search your area first">
+<label for="lon">Longitude (Pakistan: 60–78)</label><input id="lon" type="number" step="0.01" placeholder="Search your area first">
+<label for="rain">Rain last 3 days (mm) — auto-filled from live weather</label><input id="rain" type="number" step="1" placeholder="Search your area first">
+<label for="elev">Elevation (m)</label><input id="elev" type="number" step="1" placeholder="Search your area first">
+<label for="slope">Slope (degrees)</label><input id="slope" type="number" step="0.1" placeholder="Search your area first">
 <button type="button" class="btn ghost" style="margin-top:16px;width:100%" onclick="runPredict()">Predict with manual values</button>
 </details>
-<p class="note">Try it in chat too — just type your area name, for example: “Gilgit” or “Is Swat safe today?”</p>
+<p class="note">Try it in chat too — just type your area name and ask if it is safe today.</p>
 </div>
 <div class="result" id="resultCard">
 <div class="kicker" style="color:#93c5fd">Today's predicted landslide risk</div>
-<div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Loading live weather…</div>
+<div class="risk" id="riskLabel">—</div><div class="prob" id="riskProb">Search your area to see weather and landslide risk.</div>
 <div class="prob" id="riskArea" style="font-weight:700;margin-top:8px"></div>
 <div class="bar"><i id="riskBar"></i></div><div class="gaugeWrap"><div class="gauge" aria-hidden="true"><div class="gaugeArc"></div><div class="gaugeNeedle" id="gaugeNeedle"></div><div class="gaugeHub"></div></div><div class="gaugeLab">Risk gauge<br><b id="gaugeVal">—</b><br>Low · Medium · High</div></div>
 <div><b>Top reasons</b><div class="chips" id="riskReasons"></div></div>
@@ -579,14 +579,14 @@ body:before{display:none!important}
 <div class="hourlyPanel" id="hourlyForecast" aria-live="polite">
 <h3 id="hourlyTitle">🕐 Next 24 Hours — Weather &amp; Landslide Risk Every Hour</h3>
 <p class="hourlySub">Har ghante ka real weather: temperature (°C), rain (mm), condition — aur us ghante ka landslide risk. Risk har ghante barhti hui (cumulative) forecast rain + aap ke area ki terrain (slope/elevation) se calculate hota hai.</p>
-<div class="hourlyScroll" id="hourlyScroll"><div class="hourCard"><div class="hTime">Loading…</div><div class="hCond">Fetching hourly live weather…</div></div></div>
-<p class="hourlyMeta" id="hourlyMeta">Hourly data loads automatically for the selected area.</p>
+<div class="hourlyScroll" id="hourlyScroll"><div class="hourCard"><div class="hTime">Search your area</div><div class="hCond">Search your area to see hourly weather and landslide risk.</div></div></div>
+<p class="hourlyMeta" id="hourlyMeta">Search your area to see hourly weather and landslide risk.</p>
 </div></div></section>
 <section id="today"><div class="wrap reveal">
-<div class="kicker">Daily Auto Dashboard</div><h2>Today's risk by area</h2>
-<p class="lead">SlopeWatch automatically checks live weather for the highest-risk areas every time this page opens. Tap any area to see its full result above.</p>
-<div class="todayGrid" id="todayGrid"></div>
-<p class="note" id="todayNote">Loading today's weather for high-risk areas…</p>
+<div class="kicker">Daily Auto Dashboard</div><h2 id="todayTitle">Today's risk in your area</h2>
+<p class="lead" id="todayLead">Search your area above — this dashboard, the predictor, hourly forecast and map will all change to your area.</p>
+<div class="todayGrid" id="todayGrid"><div class="card todayCard"><b>Search your area</b><br><small>Search your area to see weather and landslide risk.</small></div></div>
+<p class="note" id="todayNote">No area selected yet.</p>
 </div></section>
 <section id="results"><div class="wrap reveal">
 <div class="kicker">Results · Spatial Split (128 unseen-region rows)</div><h2>ML beats the rain rule on ROC-AUC</h2>
@@ -604,19 +604,19 @@ body:before{display:none!important}
 <li>Interactive risk map (folium)</li><li>Feature-importance chart</li><li>AI chatbot assistant (bottom-right)</li></ul></div>
 </div></div></section>
 <section class="alt" id="map"><div class="wrap reveal">
-<div class="kicker">Interactive Risk Map</div><h2 class="mapBigTitle">Where landslides have happened</h2>
+<div class="kicker">Interactive Risk Map</div><h2 class="mapBigTitle" id="mapTitle">Where landslides have happened</h2>
 <div class="grid g2">
 <div class="mapimg mapBlob"><img loading="lazy" src="assets/pakistan-map.webp" alt="Map of Pakistan showing mountain regions"><span class="mapPin" style="top:16%;left:44%">📍 Dasu · 12</span><span class="mapPin" style="top:26%;left:62%">📍 Athmuqam · 9</span><span class="mapPin" style="top:34%;left:24%">📍 Chitral · 9</span><span class="mapLegend">⛰️ Pakistan mountain areas<br><b>Gold pin</b> = most recorded landslides</span></div>
 <div class="card"><h3>Explore the data</h3><p>142 real events: KP 53 · Gilgit-Baltistan 41 · Azad Kashmir 23 · Punjab 10 · Balochistan 5 · FATA 4 · Sindh 4 · Islamabad 2.</p>
 <p style="margin-top:12px"><b>Real landslide areas on the map:</b> Dasu (Kohistan), Athmuqam (Neelum), Chitral, Muzaffarabad, Baffa (Mansehra), Chilas, Skardu, Gilgit, Bagh, Alpuri (Shangla), Murree, Gakuch (Ghizer), Khapalu.</p>
 <div class="btns"><a class="btn" href="risk_map.html">Open folium risk map</a></div>
 <div class="slopeArch"><img class="slopePhoto" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" alt="Dark navy mountain slope under a night sky" loading="lazy"><span class="mapPin" style="top:14px;left:16px">⚠️ Steep slope zone</span><span class="mapLegend">Rain + steep slope = higher risk</span></div></div>
-</div></div>
+</div>
 <div class="mapFrame"><div class="mapFrameHead"><b>🗺️ Live Risk Map</b><span>Gold points = 142 real recorded landslides · Blue points = comparison points · Click any point</span></div><iframe src="risk_map.html" title="SlopeWatch interactive landslide risk map of Pakistan" loading="lazy"></iframe></div>
 <div class="btns"><a class="btn" href="risk_map.html" target="_blank" rel="noopener">Open full-screen risk map ↗</a></div>
 </div></section>
 <section id="areas"><div class="wrap reveal">
-<div class="kicker">High-Risk Areas in Pakistan</div><h2>Where is landslide risk high?</h2>
+<div class="kicker">High-Risk Areas in Pakistan</div><h2 id="areasTitle">Where is landslide risk high?</h2>
 <p class="lead">These are the real areas with the most recorded landslides in our NASA dataset (142 Pakistan events). If you live or travel near these areas, check the predictor above after heavy rain — select your area name and SlopeWatch fills its location for you.</p>
 <div class="tableWrap"><table><tr><th>Area</th><th>Region</th><th>Recorded events</th><th>Why it matters</th></tr>
 <tr><td><b>Dasu, Kohistan</b></td><td>Khyber Pakhtunkhwa</td><td>12</td><td>Most events in dataset — steep Karakoram Highway slopes</td></tr>
@@ -723,11 +723,12 @@ a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.
 return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
 function nearestArea(lat,lon){var best=null,bd=1e9;AREAS.forEach(function(a){var d=distKm(lat,lon,a.lat,a.lon);if(d<bd){bd=d;best=a;}});
 return {area:best,distance:bd};}
-var currentArea=AREAS[0];
-function buildAreaOptions(filter){var sel=document.getElementById('areaSelect');if(!sel)return;var keep=currentArea?AREAS.indexOf(currentArea):0;sel.innerHTML='';
+var currentArea=null;var selectedWeather=null;var selectedRisk=null;
+function buildAreaOptions(filter){var sel=document.getElementById('areaSelect');if(!sel)return;var keep=currentArea?AREAS.indexOf(currentArea):-1;sel.innerHTML='';
+var ph=document.createElement('option');ph.value='';ph.textContent='Search your area';sel.appendChild(ph);
 AREAS.forEach(function(a,i){if(filter&&a.name.toLowerCase().indexOf(filter)===-1&&a.region.toLowerCase().indexOf(filter)===-1)return;
 var o=document.createElement('option');o.value=i;o.textContent=a.name+" — "+a.region;sel.appendChild(o);});
-if(sel.options.length){var found=false;for(var j=0;j<sel.options.length;j++){if(+sel.options[j].value===keep){sel.selectedIndex=j;found=true;break;}}if(!found)sel.selectedIndex=0;}}
+sel.value=(keep>=0?String(keep):'');}
 var searchTimer=null;
 function findAreaBySearch(q){q=(q||'').trim().toLowerCase();if(!q)return null;
   var exact=null,starts=null,contains=null;
@@ -736,11 +737,12 @@ function findAreaBySearch(q){q=(q||'').trim().toLowerCase();if(!q)return null;
     else if(n.indexOf(q)===0)starts=starts||a;
     else if(n.indexOf(q)>-1||r.indexOf(q)>-1)contains=contains||a;});
   return exact||starts||contains;}
-function selectSearchedArea(a){if(!a)return false;buildAreaOptions('');var sel=document.getElementById('areaSelect');
-  var hs2=document.getElementById('heroAreaSearch');if(hs2&&document.activeElement!==hs2)hs2.value='';
+function selectSearchedArea(a){if(!a)return false;buildAreaOptions('');buildHeroAreaOptions('');var sel=document.getElementById('areaSelect');
+  var hs2=document.getElementById('heroAreaSearch');if(hs2)hs2.value=a.name;
+  var ms2=document.getElementById('areaSearch');if(ms2)ms2.value=a.name;
   if(sel)sel.value=AREAS.indexOf(a);setAreaFields(a);checkToday();return true;}
 function searchAreaNow(){var q=document.getElementById('areaSearch').value;var a=findAreaBySearch(q);
-  if(a){selectSearchedArea(a);}else{document.getElementById('areaHint').textContent='Area not found — try Gilgit, Swat, Abbottabad, Murree or Skardu.';}}
+  if(a){selectSearchedArea(a);}else{document.getElementById('areaHint').textContent='Area not found — please search a mountain area name from the list.';}}
 function filterAreas(){var q=document.getElementById('areaSearch').value.trim().toLowerCase();buildAreaOptions(q);
   if(q.length>=4){var a=findAreaBySearch(q);if(a&&a!==currentArea){clearTimeout(searchTimer);
     searchTimer=setTimeout(function(){selectSearchedArea(a);},550);}}}
@@ -768,10 +770,113 @@ function renderAutoPanel(a,w){
   "<div><small>Recent rainy days</small><b>"+rainy3+"</b></div></div>"+
   "<div class=\"terrainBar\" aria-hidden=\"true\"><i style=\"left:"+pct+"%\"></i></div><small>Gentle slope → steep slope danger</small>";
 }
-function setAreaFields(a){currentArea=a;document.getElementById('lat').value=a.lat;document.getElementById('lon').value=a.lon;
+
+function areaKey(name){return (name||'').toLowerCase().split('(')[0].split(',')[0].trim();}
+function highlightSelectedArea(a){
+  document.querySelectorAll('#areas table tr').forEach(function(tr){
+    var first=tr.querySelector('td');if(!first)return;
+    var match=!!a&&areaKey(first.textContent)===areaKey(a.name);
+    tr.classList.toggle('selectedAreaRow',match);
+    if(match)tr.setAttribute('aria-current','true');else tr.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.mapPin').forEach(function(pin){
+    var match=!!a&&pin.textContent.toLowerCase().indexOf(areaKey(a.name))>-1;
+    pin.classList.toggle('selectedMapPin',match);
+  });
+  document.querySelectorAll('.todayCard').forEach(function(c){
+    c.classList.toggle('selectedTodayCard',!!a&&c.getAttribute('data-area')===a.name);
+  });
+}
+function syncProjectArea(a,w,r){
+  selectedWeather=w||null;selectedRisk=r||null;
+  var heroSub=document.getElementById('heroSub'),predT=document.getElementById('predictorTitle'),
+      todayT=document.getElementById('todayTitle'),todayLead=document.getElementById('todayLead'),
+      mapT=document.getElementById('mapTitle'),areasT=document.getElementById('areasTitle'),
+      floatR=document.getElementById('floatRisk'),chatSub=document.querySelector('.chatHead small');
+  if(!a){
+    document.title='SlopeWatch Pakistan — Landslide Risk AI';
+    if(heroSub)heroSub.innerHTML='Search your area to see today\'s weather and landslide risk before you travel.';
+    if(predT)predT.textContent='Check today\'s landslide risk in your area';
+    if(todayT)todayT.textContent='Today\'s risk in your area';
+    if(mapT)mapT.textContent='Where landslides have happened';
+    if(areasT)areasT.textContent='Where is landslide risk high?';
+    if(floatR)floatR.innerHTML='<b>Search your area</b><small>weather &amp; risk will appear here</small>';
+    highlightSelectedArea(null);return;
+  }
+  document.title='SlopeWatch — '+a.name+' Landslide Risk';
+  if(heroSub)heroSub.innerHTML='Showing <b>'+escHtml(a.name)+', '+escHtml(a.region)+'</b> — live weather, recent rain, terrain, hourly forecast and landslide risk for this area.';
+  if(predT)predT.textContent='Today\'s landslide risk in '+a.name;
+  if(todayT)todayT.textContent='Today\'s risk in '+a.name;
+  if(todayLead)todayLead.textContent='Everything on this page is now showing '+a.name+', '+a.region+'. Search another area and the whole project changes to that area.';
+  if(mapT)mapT.textContent='Where landslides have happened — near '+a.name;
+  if(areasT)areasT.textContent='High-risk areas — your selected area: '+a.name;
+  if(chatSub)chatSub.textContent='Selected area: '+a.name+' — ask about its weather, hourly risk or safety';
+  if(floatR){
+    if(w&&r)floatR.innerHTML='<b>'+r.label+' · '+Math.round(r.p*100)+'%</b><small>'+escHtml(a.name)+' · '+w.rain3+' mm rain (3 days)</small>';
+    else floatR.innerHTML='<b>'+escHtml(a.name)+'</b><small>fetching live weather…</small>';
+  }
+  highlightSelectedArea(a);
+}
+function renderSelectedToday(a,w,r){
+  var grid=document.getElementById('todayGrid'),note=document.getElementById('todayNote');if(!grid)return;
+  if(!a){grid.innerHTML='<div class="card todayCard"><b>Search your area</b><br><small>Search your area to see weather and landslide risk.</small></div>';
+    if(note)note.textContent='No area selected yet.';return;}
+  if(!w||!r){grid.innerHTML='<button type="button" class="card todayCard selectedTodayCard" data-area="'+escHtml(a.name)+'"><b>'+escHtml(a.name)+'</b><br><small>'+escHtml(a.region)+'</small><br><span class="badge wait"><span class="spin"></span>Loading live weather…</span></button>';
+    if(note)note.textContent='Fetching live weather for '+a.name+'…';return;}
+  var cls=r.label==='HIGH'?'high':(r.label==='MEDIUM'?'med':'low');
+  grid.innerHTML='<button type="button" class="card todayCard selectedTodayCard" data-area="'+escHtml(a.name)+'" onclick="document.getElementById(\'predictor\').scrollIntoView({behavior:\'smooth\'})"><b>'+escHtml(a.name)+'</b><br><small>'+escHtml(a.region)+' · '+escHtml(w.condition)+(w.temp!=null?', '+w.temp+'°C':'')+(w.feels!=null&&w.feels!==w.temp?' (feels '+w.feels+'°C)':'')+'</small><br><span class="badge '+cls+'">'+r.label+' · '+Math.round(r.p*100)+'%</span><br><small>Rain last 3 days: '+w.rain3+' mm'+(w.rainyDays7!=null?' · Rainy '+w.rainyDays7+'/7 days':'')+' · Today: '+w.todayRain+' mm</small></button>';
+  if(note)note.textContent='Updated '+w.updated+' · '+w.source+'. AI estimate, not an official warning.';
+}
+function resetToSearchState(){
+  currentArea=null;selectedWeather=null;selectedRisk=null;
+  buildAreaOptions('');buildHeroAreaOptions('');
+  ['heroAreaSearch','areaSearch'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['lat','lon','rain','elev','slope'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  var hint=document.getElementById('areaHint');if(hint)hint.textContent='Search your area to see weather and landslide risk.';
+  var hh=document.getElementById('heroHint');if(hh)hh.textContent='Search your area to see weather and landslide risk.';
+  var box=document.getElementById('weatherBox');
+  if(box)box.innerHTML='<div class="weatherTitle">🌦️ Today\'s Weather</div><div class="weatherBigLine">Search your area</div><small>Search your area to see weather and landslide risk.</small>';
+  var ap=document.getElementById('autoPanel');
+  if(ap)ap.innerHTML='<h3>🏔️ Terrain &amp; location</h3><div class="autoSub">Search your area — terrain, elevation, slope and location will appear here automatically.</div>';
+  var lab=document.getElementById('riskLabel'),prob=document.getElementById('riskProb'),ar=document.getElementById('riskArea'),
+      bar=document.getElementById('riskBar'),rs=document.getElementById('riskReasons'),sf=document.getElementById('riskSafety'),
+      card=document.getElementById('resultCard');
+  if(lab)lab.textContent='—';if(prob)prob.textContent='Search your area to see weather and landslide risk.';
+  if(ar)ar.textContent='';if(bar)bar.style.width='0';if(rs)rs.innerHTML='';if(sf)sf.textContent='';
+  if(card)card.className='result';
+  var wbT=document.getElementById('wbTitle'),wbB=document.getElementById('wbBig'),wbS=document.getElementById('wbSub'),
+      wbR=document.getElementById('wbRisk'),wbV=document.getElementById('wbRiskVal'),wbI=document.getElementById('wbIcon');
+  if(wbT)wbT.textContent='Today\'s Weather';if(wbB)wbB.textContent='Search your area';
+  if(wbS)wbS.textContent='Search your area to see weather and landslide risk.';
+  if(wbV)wbV.textContent='—';if(wbR)wbR.className='wbRisk';if(wbI)wbI.textContent='🌦️';
+  var hr=document.getElementById('heroResult'),ht=document.getElementById('heroWxText'),hs=document.getElementById('heroWxSub'),
+      hv=document.getElementById('heroRiskVal'),hg=document.getElementById('heroGauge'),hgv=document.getElementById('heroGaugeVal');
+  if(hr)hr.className='heroResult';if(ht)ht.textContent='Search your area';
+  if(hs)hs.textContent='Search your area to see weather and landslide risk.';
+  if(hv)hv.textContent='SEARCH AREA';if(hgv)hgv.textContent='—';if(hg)hg.style.setProperty('--pct',0);
+  var hT=document.getElementById('hourlyTitle'),hS=document.getElementById('hourlyScroll'),hM=document.getElementById('hourlyMeta');
+  if(hT)hT.textContent='🕐 Next 24 Hours — Weather & Landslide Risk Every Hour';
+  if(hS)hS.innerHTML='<div class="hourCard"><div class="hTime">Search your area</div><div class="hCond">Search your area to see hourly weather and landslide risk.</div></div>';
+  if(hM)hM.textContent='Search your area to see hourly weather and landslide risk.';
+  syncProjectArea(null,null,null);renderSelectedToday(null,null,null);
+}
+function setAreaFields(a){currentArea=a;selectedWeather=null;selectedRisk=null;
+document.getElementById('lat').value=a.lat;document.getElementById('lon').value=a.lon;
 document.getElementById('elev').value=a.elev;document.getElementById('slope').value=a.slope;
-document.getElementById('areaHint').textContent="Selected area: "+a.name+", "+a.region+" — live weather loads automatically.";renderAutoPanel(a,null);if(typeof syncHeroChecker==='function')syncHeroChecker(a,null,null);}
-function fillArea(){var sel=document.getElementById('areaSelect'),a=AREAS[+sel.value];if(!a)return;setAreaFields(a);checkToday();}
+document.getElementById('areaHint').textContent="Selected area: "+a.name+", "+a.region+" — live weather loads automatically.";
+var ms=document.getElementById('areaSearch');if(ms)ms.value=a.name;
+var hs=document.getElementById('heroAreaSearch');if(hs)hs.value=a.name;
+buildAreaOptions('');buildHeroAreaOptions('');
+renderAutoPanel(a,null);syncProjectArea(a,null,null);renderSelectedToday(a,null,null);
+var wbT=document.getElementById('wbTitle'),wbB=document.getElementById('wbBig'),wbS=document.getElementById('wbSub'),wbV=document.getElementById('wbRiskVal');
+if(wbT)wbT.textContent="Today's Weather — "+a.name+", "+a.region;
+if(wbB)wbB.textContent="Loading live weather for "+a.name+"…";
+if(wbS)wbS.textContent="Fetching weather, rain and landslide risk for "+a.name+"…";
+if(wbV)wbV.textContent="—";
+var box=document.getElementById('weatherBox');
+if(box)box.innerHTML='<div class="weatherTitle">🌦️ Today\'s Weather — '+escHtml(a.name)+'</div><span class="spin"></span>Fetching live weather for '+escHtml(a.name)+'…';
+if(typeof syncHeroChecker==='function')syncHeroChecker(a,null,null);}
+function fillArea(){var sel=document.getElementById('areaSelect');if(!sel||sel.value===''){resetToSearchState();return;}var a=AREAS[+sel.value];if(!a)return;setAreaFields(a);checkToday();}
 buildAreaOptions('');
 (function(){var dl=document.getElementById('areaList');if(dl)dl.innerHTML=AREAS.map(function(a){return '<option value="'+a.name+'">';}).join('');})();
 function predictRisk(lat,lon,rain,elev,slope){
@@ -916,7 +1021,7 @@ function fetchJsonTimeout(url,ms){
     if(timer)clearTimeout(timer);if(!r.ok)throw new Error("http_"+r.status);return r.json();
   }).catch(function(e){if(timer)clearTimeout(timer);throw e;});
 }
-function weatherCacheGet(a){try{localStorage.removeItem("sw_weather_v2_"+a.name);localStorage.removeItem("sw_weather_v4_"+a.name);
+function weatherCacheGet(a){try{localStorage.removeItem("sw_weather_v2_"+a.name);localStorage.removeItem("sw_weather_v3_"+a.name);
   var raw=localStorage.getItem("sw_weather_v4_"+a.name);if(!raw)return null;var o=JSON.parse(raw);
   if(Date.now()-o.at<900000)return o.w;localStorage.removeItem("sw_weather_v4_"+a.name);}catch(e){}return null;}
 function weatherCacheSet(a,w){try{localStorage.setItem("sw_weather_v4_"+a.name,JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
@@ -973,12 +1078,14 @@ function applyWeather(a,w){
   runPredict();
   var hr=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
   updateWeatherBanner(a,w,hr);
+  syncProjectArea(a,w,hr);renderSelectedToday(a,w,hr);
   if(typeof syncHeroChecker==='function')syncHeroChecker(a,w,hr);
   var ar=document.getElementById('riskArea');
   if(ar)ar.textContent="📍 "+a.name+", "+a.region+" — live weather, rain last 3 days "+w.rain3+" mm";
 }
 function checkToday(){
-  var a=currentArea||AREAS[0],box=document.getElementById('weatherBox'),btn=document.getElementById('checkBtn'),hbtn=document.getElementById('heroCheckBtn');
+  var a=currentArea,box=document.getElementById('weatherBox'),btn=document.getElementById('checkBtn'),hbtn=document.getElementById('heroCheckBtn');
+  if(!a){resetToSearchState();var si=document.getElementById('areaSearch');if(si)si.focus();return Promise.resolve(null);}
   if(box)box.innerHTML="<span class=\"spin\"></span>Fetching live weather for "+a.name+"…";renderHourlyLoading(a);
   if(btn)btn.disabled=true;if(hbtn)hbtn.disabled=true;
   if(typeof syncHeroChecker==='function')syncHeroChecker(a,null,null);
@@ -993,32 +1100,14 @@ function checkToday(){
     renderHourly(a,null);var prob=document.getElementById('riskProb');if(prob)prob.textContent="Waiting for live weather or manual rain";
     return null;});
 }
-var TODAY_AREAS=["Dasu, Kohistan","Athmuqam, Neelum","Chitral","Muzaffarabad","Gilgit","Abbottabad","Skardu","Murree"];
-function loadTodayDashboard(){
-  var grid=document.getElementById('todayGrid'),note=document.getElementById('todayNote');if(!grid)return;
-  var list=TODAY_AREAS.map(function(n){for(var i=0;i<AREAS.length;i++)if(AREAS[i].name===n)return AREAS[i];return null;}).filter(Boolean);
-  grid.innerHTML=list.map(function(a,i){return "<button type=\"button\" class=\"card todayCard\" id=\"todayCard"+i+"\" onclick=\"selectTodayArea("+AREAS.indexOf(a)+")\"><b>"+a.name+"</b><br><small>"+a.region+"</small><br><span class=\"badge wait\"><span class=\"spin\"></span>Loading…</span></button>";}).join('');
-  var done=0;
-  function next(i){
-    if(i>=list.length){if(note)note.textContent="Updated "+new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+" · Live weather auto-fetched (current weather cached max 15 minutes). AI estimate, not an official warning.";return;}
-    var a=list[i],card=document.getElementById('todayCard'+i);
-    fetchWeather(a).then(function(w){
-      var r=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
-      var cls=r.label==='HIGH'?'high':(r.label==='MEDIUM'?'med':'low');
-      if(card)card.innerHTML="<b>"+a.name+"</b><br><small>"+a.region+" · "+w.condition+(w.temp!=null?", "+w.temp+"°C":"")+(w.feels!=null&&w.feels!==w.temp?" (feels "+w.feels+"°C)":"")+"</small><br><span class=\"badge "+cls+"\">"+r.label+" · "+Math.round(r.p*100)+"%</span><br><small>Rain last 3 days: "+w.rain3+" mm"+(w.rainyDays7!=null?" · Rainy "+w.rainyDays7+"/7 days":"")+" · Today: "+w.todayRain+" mm</small>";
-    }).catch(function(){
-      if(card)card.innerHTML="<b>"+a.name+"</b><br><small>"+a.region+"</small><br><span class=\"badge wait\">Weather unavailable</span><br><small>Tap to retry in the predictor</small>";
-    }).then(function(){done++;next(i+1);});
-  }
-  next(0);
-}
 /* ===== First-page direct checker (reuses fetchWeather / predictRisk / checkToday) ===== */
 var heroSearchTimer=null;
 function buildHeroAreaOptions(filter){var sel=document.getElementById('heroAreaSelect');if(!sel)return;
-  var keep=currentArea?AREAS.indexOf(currentArea):0;sel.innerHTML='';
+  var keep=currentArea?AREAS.indexOf(currentArea):-1;sel.innerHTML='';
+  var ph=document.createElement('option');ph.value='';ph.textContent='Search your area';sel.appendChild(ph);
   AREAS.forEach(function(a,i){if(filter&&a.name.toLowerCase().indexOf(filter)===-1&&a.region.toLowerCase().indexOf(filter)===-1)return;
     var o=document.createElement('option');o.value=i;o.textContent=a.name+" — "+a.region;sel.appendChild(o);});
-  if(sel.options.length){var found=false;for(var j=0;j<sel.options.length;j++){if(+sel.options[j].value===keep){sel.selectedIndex=j;found=true;break;}}if(!found)sel.selectedIndex=0;}}
+  sel.value=(keep>=0?String(keep):'');}
 function syncHeroSelect(a){if(!a)return;buildHeroAreaOptions('');
   var sel=document.getElementById('heroAreaSelect');if(sel)sel.value=AREAS.indexOf(a);
   var dl=document.getElementById('heroAreaList');
@@ -1052,25 +1141,27 @@ function heroFilterAreas(){var q=document.getElementById('heroAreaSearch').value
   buildHeroAreaOptions(q);
   if(q.length>=4){var a=findAreaBySearch(q);if(a&&a!==currentArea){clearTimeout(heroSearchTimer);
     heroSearchTimer=setTimeout(function(){selectSearchedArea(a);},550);}}}
-function heroFillArea(){var sel=document.getElementById('heroAreaSelect'),a=AREAS[+sel.value];if(!a)return;
-  var hs=document.getElementById('heroAreaSearch');if(hs)hs.value='';
-  var ms=document.getElementById('areaSearch');if(ms)ms.value='';
-  buildAreaOptions('');var main=document.getElementById('areaSelect');if(main)main.value=AREAS.indexOf(a);
-  setAreaFields(a);checkToday();}
+function heroFillArea(){var sel=document.getElementById('heroAreaSelect');if(!sel||sel.value===''){resetToSearchState();return;}
+  var a=AREAS[+sel.value];if(!a)return;selectSearchedArea(a);}
 function heroCheck(){
   var q=document.getElementById('heroAreaSearch').value.trim();
   if(q){var a=findAreaBySearch(q);
     if(a){selectSearchedArea(a);return;}
     var hint=document.getElementById('heroHint');
-    if(hint)hint.textContent='Area not found — try Gilgit, Swat, Abbottabad, Murree or Skardu.';
+    if(hint)hint.textContent='Area not found — please search a mountain area name from the list.';
     return;}
-  var sel=document.getElementById('heroAreaSelect'),b=AREAS[+sel.value];
-  if(b&&b!==currentArea){heroFillArea();return;}
-  checkToday();}
+  var sel=document.getElementById('heroAreaSelect');
+  if(sel&&sel.value!==''){var b=AREAS[+sel.value];
+    if(b&&b!==currentArea){heroFillArea();return;}
+    if(b){checkToday();return;}}
+  var hint2=document.getElementById('heroHint');
+  if(hint2)hint2.textContent='Search your area to see weather and landslide risk.';
+  var hs3=document.getElementById('heroAreaSearch');if(hs3)hs3.focus();}
 
-buildHeroAreaOptions('');syncHeroSelect(AREAS[0]);
-setAreaFields(AREAS[0]);checkToday();loadTodayDashboard();
-function selectTodayArea(idx){var a=AREAS[idx];if(!a)return;buildAreaOptions('');var s=document.getElementById('areaSearch');if(s)s.value='';
+buildAreaOptions('');buildHeroAreaOptions('');
+(function(){var dl=document.getElementById('heroAreaList');if(dl)dl.innerHTML=AREAS.map(function(x){return '<option value="'+x.name+'">';}).join('');})();
+resetToSearchState();
+function selectTodayArea(idx){var a=AREAS[idx];if(!a)return;buildAreaOptions('');var s=document.getElementById('areaSearch');if(s)s.value=a.name;
   var sel=document.getElementById('areaSelect');if(sel)sel.value=idx;setAreaFields(a);
   document.getElementById('predictor').scrollIntoView({behavior:'smooth'});checkToday();}
 
@@ -1078,7 +1169,7 @@ var chatOpened=false;
 function toggleChat(){var b=document.getElementById('chatBox'),btn=document.getElementById('chatBtn');var open=b.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'💬';
   if(open){setTimeout(function(){var i=document.getElementById('chatInput');if(i&&window.innerWidth>640)i.focus();},60);}
   if(open&&!chatOpened){chatOpened=true;
-    botSay("Hello! I am the SlopeWatch Assistant. Just type your area name — for example Gilgit or Swat — and I will fetch today's live weather and check the landslide risk for you.");}}
+    botSay(currentArea?("Hello! I am the SlopeWatch Assistant. Your selected area is "+currentArea.name+" — ask me about its weather, hourly risk or safety, or type another area name to change everything to that area."):"Hello! I am the SlopeWatch Assistant. Search your area above, or just type your area name here, and I will fetch today's live weather and check the landslide risk for you.");}}
 function addMsg(text,who){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function showTyping(){var log=document.getElementById('chatLog'),d=document.createElement('div');d.className='msg bot typing';d.setAttribute('aria-label','Assistant is typing');d.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 function hideTyping(d){if(d&&d.parentNode)d.parentNode.removeChild(d);}
@@ -1108,7 +1199,7 @@ function looksLikeAiError(t){
   return false;
 }
 function askPollinations(q){
-  var prompt=AI_CONTEXT+"\n\nUser question: "+q+"\nAnswer in English:";
+  var prompt=AI_CONTEXT+(currentArea?("\nSelected area on the page right now: "+currentArea.name+", "+currentArea.region+" (lat "+currentArea.lat+", lon "+currentArea.lon+", elevation "+currentArea.elev+" m, slope "+currentArea.slope+" degrees)."+(selectedWeather?(" Live weather already fetched: "+selectedWeather.condition+", "+selectedWeather.temp+"°C, rain last 3 days "+selectedWeather.rain3+" mm, updated "+selectedWeather.updated+"."):"")+(selectedRisk?(" Current landslide risk: "+selectedRisk.label+" "+Math.round(selectedRisk.p*100)+"%."):"")):"\nNo area is selected on the page yet; if the user asks about their area, ask them to search/type their area name.")+"\n\nUser question: "+q+"\nAnswer in English:";
   var url="https://text.pollinations.ai/"+encodeURIComponent(prompt);
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort();},18000):null;
@@ -1150,8 +1241,7 @@ function chatAutoArea(q){
 function chatWeatherAnswer(a){
   return fetchWeather(a).then(function(w){
     /* Sync predictor + hourly panel with the chatbot area */
-    try{buildAreaOptions('');var sel=document.getElementById('areaSelect');if(sel)sel.value=AREAS.indexOf(a);
-      setAreaFields(a);applyWeather(a,w);}catch(e){}
+    try{setAreaFields(a);applyWeather(a,w);}catch(e){}
     var r=predictRisk(a.lat,a.lon,w.rain3,a.elev,a.slope);
     var hourlyLine="";
     if(w.hourly&&w.hourly.length){var cumH=0;
