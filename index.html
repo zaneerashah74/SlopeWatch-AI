@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07141d">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <title>SlopeWatch Pakistan — Landslide Risk AI | Zaneera Shah</title>
 <meta name="description" content="SlopeWatch: AI Lab project predicting landslide risk (Low/Medium/High) for Pakistan mountain areas from real NASA landslide data, SRTM elevation and NASA POWER rainfall. Gradient boosting + random forest vs rain-rule baseline.">
@@ -679,7 +682,7 @@ body:before{display:none!important}
 <div class="card team"><div class="avatar">IU</div><h3>Imdad Ullah</h3><div class="role">M3 · Evaluation &amp; Maps</div><div class="reg">B24S0743CS051</div></div>
 </div></div></section>
 <footer><div class="wrap" id="footerText"><b>SlopeWatch Pakistan</b> · Landslide Risk AI · AI Lab Course Project<br>
-Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations documented in datasheet</div></footer>
+Real data: NASA Global Landslide Catalog · SRTM · NASA POWER · Limitations documented in datasheet<br><small>SlopeWatch data engine v10 · Live weather ensemble: wttr.in station + Open-Meteo models + MET Norway · Weather cache auto-purged on every load</small></div></footer>
 <button type="button" id="chatBtn" onclick="toggleChat()" aria-expanded="false" aria-label="Open SlopeWatch AI assistant">💬</button>
 <div id="chatBox" role="dialog" aria-label="SlopeWatch Assistant">
 <div class="chatHead"><div class="t"><b id="chatTitle">SlopeWatch Assistant</b><small id="chatSub">Check landslide risk in your area and get safety advice</small></div><button type="button" id="chatClose" aria-label="Close chat" onclick="toggleChat()">✕</button></div>
@@ -988,7 +991,7 @@ function predictRisk(lat,lon,rain,elev,slope,rain7){
   rain=Math.max(0,parseFloat(rain)||0);
   rain7=(rain7==null||isNaN(rain7))?Math.round(rain*1.4*10)/10:Math.max(0,parseFloat(rain7)||0);
   var z=-2.54+(Math.min(rain,300)/120)*1.15+(Math.min(rain7,400)/200)*0.45+(Math.min(slope,60)/30)*0.90+(Math.min(elev,3500)/2500)*0.80+Math.max(0,(lat-32))*0.06;
-  var p=sigmoid(z),reasons=[];
+  var p=Math.max(0.08,Math.min(0.97,sigmoid(z))),reasons=[];
   if(rain>=100)reasons.push("very heavy 3-day rain ("+rain+" mm)");else if(rain>=50)reasons.push("heavy 3-day rain ("+rain+" mm)");else if(rain>=20)reasons.push("moderate rain ("+rain+" mm)");else reasons.push("low recent rain ("+rain+" mm)");
   if(rain7>=80)reasons.push("very wet week ("+rain7+" mm in 7 days)");else if(rain7>=40)reasons.push("wet week ("+rain7+" mm in 7 days)");
   if(slope>=30)reasons.push("steep slope ("+slope+"°)");else if(slope>=18)reasons.push("moderate slope ("+slope+"°)");else reasons.push("gentle slope ("+slope+"°)");
@@ -1267,11 +1270,22 @@ function fetchJsonRetry(url,ms,delays){
     .catch(function(e){if(i+1<delays.length)return attempt(i+1);throw e;});}
   return attempt(0);
 }
-function weatherCacheKey(a){return "sw_weather_v9_"+a.name+"|"+a.lat+","+a.lon;}
-function weatherCacheGet(a){try{["v2","v3","v4","v5","v6","v7","v8"].forEach(function(v){localStorage.removeItem("sw_weather_"+v+"_"+a.name);localStorage.removeItem("sw_weather_"+v+"_"+a.name+"|"+a.lat+","+a.lon);});
+var SW_DATA_VERSION="v10";
+function purgeWeatherCache(keepV10){try{var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k&&k.indexOf("sw_weather_")===0&&!(keepV10&&k.indexOf("sw_weather_v10_")===0))keys.push(k);}
+  keys.forEach(function(k){localStorage.removeItem(k);});}catch(e){}}
+/* v10: purge EVERY cached weather entry on page load. A stale cached
+   Chilas reading (3C / risk 1.1%) survived the v9 deploy in browsers;
+   weather is now always fetched fresh from the APIs on first search. */
+purgeWeatherCache(false);
+function weatherCacheKey(a){return "sw_weather_v10_"+a.name+"|"+a.lat+","+a.lon;}
+function weatherCacheGet(a){try{purgeWeatherCache(true);
   var raw=localStorage.getItem(weatherCacheKey(a));if(!raw)return null;var o=JSON.parse(raw);
-  if(Date.now()-o.at<600000&&o.w&&o.w.rainKnown)return o.w;localStorage.removeItem(weatherCacheKey(a));}catch(e){}return null;}
-function weatherCacheSet(a,w){try{if(w&&w.rainKnown&&w.temp!=null)localStorage.setItem(weatherCacheKey(a),JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
+  if(Date.now()-o.at<600000&&o.w&&o.w.rainKnown&&o.w.dataVersion===SW_DATA_VERSION)return o.w;
+  localStorage.removeItem(weatherCacheKey(a));}catch(e){}return null;}
+function weatherCacheSet(a,w){try{/* never cache rain-unknown/provisional weather */
+  if(w&&w.rainKnown&&w.temp!=null&&w.dataVersion===SW_DATA_VERSION)
+  localStorage.setItem(weatherCacheKey(a),JSON.stringify({at:Date.now(),w:w}));}catch(e){}}
 function fetchArchive(a){
   /* Archive host rate-limits bursts (429): retry with backoff instead of giving up. */
   return fetchJsonRetry(archiveUrl(a),9000,[0,1800,4500]).then(parseArchive).catch(function(){return null;});
@@ -1342,9 +1356,13 @@ function ensembleWeather(a,om,wt,met,arch){
        lower areas get an elevation warm correction (Chilas 1265 m: +4C,
        turning wttr -5 into -1; Gilgit 1500 m: no correction, stays -5). */
   var northernHigh=(a.lat>=34.8&&a.elev>=850);
-  var gfsCold=!!(northernHigh&&curSrc.gfs_seamless!=null&&otherMed!=null&&(otherMed-curSrc.gfs_seamless)>=4);
-  var stationCold=!!(northernHigh&&curSrc.wttr!=null&&otherMed!=null&&(otherMed-curSrc.wttr)>=6&&
-    (curSrc.gfs_seamless==null||(curSrc.gfs_seamless-curSrc.wttr)>=6));
+  var gfsCold=!!(northernHigh&&curSrc.gfs_seamless!=null&&otherMed!=null&&(otherMed-curSrc.gfs_seamless)>=3.5);
+  /* Reliable station trigger: wttr at/below freezing while warm models say
+     >=4C in a northern high valley is a cold pool even if the gap is <6C
+     (browser case: wttr -5, MET +6, Open-Meteo limit -> Chilas -1, Gilgit -5). */
+  var stationCold=!!(northernHigh&&curSrc.wttr!=null&&otherMed!=null&&
+    ((otherMed-curSrc.wttr)>=5||(curSrc.wttr<=0&&otherMed>=4))&&
+    (curSrc.gfs_seamless==null||(curSrc.gfs_seamless-curSrc.wttr)>=5||curSrc.gfs_seamless<=0));
   var coldPool=gfsCold||stationCold;
   var wttrCorr=stationCold?Math.min(4,Math.max(0,(1500-a.elev)*0.017)):0;
   var baseWeights=stationCold?
@@ -1411,7 +1429,8 @@ function ensembleWeather(a,om,wt,met,arch){
     w.rainyDays7=om.rainyDays7;w.rainPeriod=om.rainPeriod;w.rainSource=om.rainSource;rainPart=om.rainSource;}
   else w.note="Past-days rain history was unavailable, so rain last 3/7 days is shown as Unavailable and the risk is provisional (today's forecast rain only) — never a fake 0 mm.";
   var used=[];if(om)used.push("GFS/ECMWF/ICON/GEM via Open-Meteo");if(wt)used.push("wttr.in"+(wt.station?" ("+wt.station+")":""));if(met)used.push("MET Norway");
-  w.source="SlopeWatch weather ensemble: "+used.join(" + ")+(rainPart?" + "+rainPart:"");
+  w.dataVersion=SW_DATA_VERSION;
+  w.source="SlopeWatch weather ensemble (data engine "+SW_DATA_VERSION+"): "+used.join(" + ")+(rainPart?" + "+rainPart:"");
   return w;
 }
 function weatherHtml(a,w){
